@@ -50,11 +50,11 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[28px] border-2 border-foreground bg-card shadow-[8px_8px_0_0_var(--brand)] dark:border-[#F6F2EA]">
+              <div className="overflow-hidden rounded-[28px] border border-border bg-card shadow-[0_24px_50px_-30px_rgba(35,33,31,0.18)]">
                 <div className="relative aspect-[4/5] w-full">
                   <Image
                     src="/images/hero-editorial.jpg"
-                    alt="Sculptural studio artwork in black, cream, and signal orange"
+                    alt="Sculptural studio artwork in warm cream, graphite, and coral orange"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"

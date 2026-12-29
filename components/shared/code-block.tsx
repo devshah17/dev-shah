@@ -40,7 +40,7 @@ export function CodeBlock({
     >
       <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] px-4 py-2.5">
         <div className="flex items-center gap-2 text-xs text-[#D7D1C5]">
-          <span className="size-2 rounded-full bg-[#FF6333]" />
+          <span className="size-2 rounded-full bg-[#F2926E]" />
           <span className="font-semibold">{filename}</span>
           {language ? (
             <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#B8B2A6]">
@@ -52,11 +52,11 @@ export function CodeBlock({
           type="button"
           onClick={handleCopy}
           aria-label={`Copy ${filename}`}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/18 px-3 py-1 text-[11px] font-semibold text-[#F6F2EA] transition-colors hover:border-[#FF6333] hover:text-[#FF7A4D]"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/18 px-3 py-1 text-[11px] font-medium text-[#F5F0E8] transition-colors hover:border-[#F2926E] hover:text-[#F2926E]"
         >
           {copied ? (
             <>
-              <Check className="size-3 text-[#FF7A4D]" />
+              <Check className="size-3 text-[#F2926E]" />
               Copied
             </>
           ) : (

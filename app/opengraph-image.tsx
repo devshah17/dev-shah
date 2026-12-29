@@ -19,8 +19,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "76px",
-          background: "#0F0F0E",
-          color: "#F6F2EA",
+          background: "#FAF7F2",
+          color: "#23211F",
           fontFamily: "sans-serif",
         }}
       >
@@ -34,26 +34,21 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
             <div
               style={{
-                width: "58px",
-                height: "58px",
+                width: "56px",
+                height: "56px",
                 borderRadius: "14px",
-                background: "#FF5C26",
+                background: "#C8461A",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "23px",
-                fontWeight: 800,
-                color: "#111110",
+                fontSize: "22px",
+                fontWeight: 700,
+                color: "#FAF7F2",
               }}
             >
               DS
             </div>
-            <div
-              style={{
-                fontSize: "20px",
-                color: "#CBC5B9",
-              }}
-            >
+            <div style={{ fontSize: "20px", color: "#514D46" }}>
               Software Engineer | Full Stack Developer | Consultant
             </div>
           </div>
@@ -61,10 +56,11 @@ export default function OpenGraphImage() {
             style={{
               padding: "10px 22px",
               borderRadius: "999px",
-              background: "#FF5C26",
-              color: "#111110",
+              border: "1px solid #F3C8B6",
+              background: "#FFF1EB",
+              color: "#B93F16",
               fontSize: "17px",
-              fontWeight: 700,
+              fontWeight: 600,
             }}
           >
             ~3 Years · India
@@ -74,11 +70,11 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "96px",
-              fontWeight: 800,
-              letterSpacing: "-0.04em",
-              lineHeight: 0.96,
-              color: "#F6F2EA",
+              fontSize: "92px",
+              fontWeight: 700,
+              letterSpacing: "-0.035em",
+              lineHeight: 0.98,
+              color: "#23211F",
             }}
           >
             {siteConfig.name}
@@ -86,12 +82,12 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "30px",
-              color: "#D7D1C5",
+              color: "#514D46",
               maxWidth: "900px",
-              lineHeight: 1.35,
+              lineHeight: 1.38,
             }}
           >
-            Building bold, fast web apps, real-time platforms, and AI products that actually ship.
+            Building bright, thoughtful web apps, real-time platforms, and AI products that ship.
           </div>
         </div>
 
@@ -100,14 +96,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(246,242,234,0.16)",
+            borderTop: "1px solid #E6DFD5",
             paddingTop: "24px",
             fontSize: "18px",
-            color: "#A49E92",
+            color: "#767067",
           }}
         >
           <div>React · Next.js · Node.js · MongoDB · Cosmos DB · AI</div>
-          <div style={{ color: "#FF6A3D", fontWeight: 700 }}>Open for projects &amp; roles</div>
+          <div style={{ color: "#C8461A", fontWeight: 600 }}>Open for projects &amp; roles</div>
         </div>
       </div>
     ),

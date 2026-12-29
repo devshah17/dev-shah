@@ -25,22 +25,22 @@ export default function HomePage() {
 
   return (
     <div className="w-full">
-      {/* 1. Bold Agency Hero + Ticker */}
+      {/* 1. Refined New-Age Hero + Soft Ribbon */}
       <HeroSection />
 
       {/* 2. Quick Stats Strip */}
-      <section aria-label="Snapshot" className="border-b border-border bg-card">
+      <section aria-label="Snapshot" className="border-b border-border bg-card/75">
         <div className="mx-auto max-w-[1240px] px-5 py-12 sm:px-8">
           <div className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
             {profileStats.map((stat) => (
               <div
                 key={stat.id}
-                className="border-l-2 border-brand pl-5 first:border-l-2"
+                className="border-l-2 border-brand-border pl-5"
               >
                 <p className="font-editorial text-4xl font-bold leading-none text-foreground sm:text-[42px]">
                   {stat.value}
                 </p>
-                <p className="mt-2 text-sm font-bold text-foreground">
+                <p className="mt-2 text-sm font-semibold text-foreground">
                   {stat.label}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">
@@ -61,7 +61,7 @@ export default function HomePage() {
                 <p className="font-hand text-3xl font-semibold leading-none text-brand-ink">
                   things I&apos;ve built
                 </p>
-                <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.04] text-foreground sm:text-5xl">
+                <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.06] text-foreground sm:text-5xl">
                   Selected work &amp; real-world{" "}
                   <span className="text-brand">case studies.</span>
                 </h2>
@@ -72,7 +72,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/projects"
-                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-foreground underline decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand-ink"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-brand-border decoration-2 underline-offset-4 transition-colors hover:text-brand-ink hover:decoration-brand-bright"
               >
                 Explore all work ({projects.length})
                 <ArrowRight className="size-4" />
@@ -83,7 +83,7 @@ export default function HomePage() {
           <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, idx) => (
               <ScrollReveal key={project.slug} delay={idx * 0.04}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-border bg-card transition-all duration-200 hover:-translate-y-1 hover:border-foreground hover:shadow-[6px_6px_0_0_var(--brand)]">
+                <article className="shadow-soft group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-border">
                   <Link href={`/projects/${project.slug}`} className="block">
                     <ProjectCover theme={project.visualTheme} />
                   </Link>
@@ -91,12 +91,10 @@ export default function HomePage() {
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="rounded-full bg-brand-soft px-2.5 py-0.5 font-bold text-brand-ink">
+                        <span className="rounded-full bg-brand-soft px-2.5 py-0.5 font-medium text-brand-ink">
                           {project.category}
                         </span>
-                        <span className="font-medium text-ink-muted">
-                          {project.industry}
-                        </span>
+                        <span className="text-ink-muted">{project.industry}</span>
                       </div>
 
                       <h3 className="mt-3 font-editorial text-2xl font-bold leading-tight text-foreground">
@@ -116,12 +114,12 @@ export default function HomePage() {
                     <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-1.5 text-sm font-bold text-foreground transition-colors group-hover:text-brand-ink"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand-ink"
                       >
                         Read Case Study
                         <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </Link>
-                      <span className="text-xs font-semibold text-ink-muted">
+                      <span className="text-xs font-medium text-ink-muted">
                         {project.statusLabel}
                       </span>
                     </div>
@@ -134,7 +132,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. Personal Touch — Human Side & Online Presence */}
-      <section id="about" className="border-b border-border bg-surface/65 py-20 sm:py-28">
+      <section id="about" className="border-b border-border bg-surface/55 py-20 sm:py-28">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <ScrollReveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -142,13 +140,13 @@ export default function HomePage() {
                 <p className="font-hand text-3xl font-semibold leading-none text-brand-ink">
                   not just a résumé
                 </p>
-                <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.04] text-foreground sm:text-5xl">
+                <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.06] text-foreground sm:text-5xl">
                   A little more about <span className="text-brand">me.</span>
                 </h2>
               </div>
               <Link
                 href="/about"
-                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-foreground underline decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand-ink"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-brand-border decoration-2 underline-offset-4 transition-colors hover:text-brand-ink hover:decoration-brand-bright"
               >
                 Full story &amp; background
                 <ArrowRight className="size-4" />
@@ -171,13 +169,13 @@ export default function HomePage() {
                 <p className="font-hand text-3xl font-semibold leading-none text-brand-ink">
                   how I can help
                 </p>
-                <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.04] text-foreground sm:text-5xl">
+                <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.06] text-foreground sm:text-5xl">
                   Full-product craft, <span className="text-brand">zero fluff.</span>
                 </h2>
               </div>
               <Link
                 href="/expertise"
-                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-foreground underline decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand-ink"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-brand-border decoration-2 underline-offset-4 transition-colors hover:text-brand-ink hover:decoration-brand-bright"
               >
                 All 10 expertise areas
                 <ArrowRight className="size-4" />
@@ -190,14 +188,14 @@ export default function HomePage() {
               <ScrollReveal key={service.id} delay={idx * 0.04}>
                 <Link
                   href={`/expertise#${service.id}`}
-                  className="group flex h-full flex-col justify-between rounded-[26px] border border-border bg-card p-7 transition-all duration-200 hover:-translate-y-1 hover:border-foreground hover:shadow-[5px_5px_0_0_var(--brand)]"
+                  className="shadow-soft group flex h-full flex-col justify-between rounded-[24px] border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-border"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="flex size-11 items-center justify-center rounded-2xl border border-foreground/15 bg-brand-soft text-brand-ink transition-colors group-hover:bg-brand group-hover:text-brand-foreground">
+                      <span className="flex size-11 items-center justify-center rounded-2xl bg-brand-soft text-brand-ink transition-colors group-hover:bg-brand group-hover:text-brand-foreground">
                         <ServiceIcon icon={service.icon} className="size-5" />
                       </span>
-                      <span className="font-editorial text-2xl font-bold text-ink-muted/45 group-hover:text-brand">
+                      <span className="font-editorial text-2xl font-bold text-ink-muted/40 group-hover:text-brand-bright">
                         {service.index}
                       </span>
                     </div>
@@ -211,11 +209,11 @@ export default function HomePage() {
                   </div>
 
                   <div className="mt-7 flex items-center justify-between border-t border-border pt-4">
-                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-foreground transition-colors group-hover:text-brand-ink">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand-ink">
                       Learn more
                       <ArrowUpRight className="size-4" />
                     </span>
-                    <span className="text-xs font-medium text-ink-muted">
+                    <span className="text-xs text-ink-muted">
                       {service.tags[0]} · {service.tags[1]}
                     </span>
                   </div>
@@ -227,14 +225,14 @@ export default function HomePage() {
       </section>
 
       {/* 6. Interactive Work Flow */}
-      <section className="border-b border-border bg-surface/65 py-20 sm:py-28">
+      <section className="border-b border-border bg-surface/55 py-20 sm:py-28">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <ScrollReveal>
             <div className="max-w-2xl">
               <p className="font-hand text-3xl font-semibold leading-none text-brand-ink">
                 how we&apos;ll work together
               </p>
-              <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.04] text-foreground sm:text-5xl">
+              <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.06] text-foreground sm:text-5xl">
                 Pick a track, <span className="text-brand">see the playbook.</span>
               </h2>
             </div>
@@ -254,7 +252,7 @@ export default function HomePage() {
               <p className="font-hand text-3xl font-semibold leading-none text-brand-ink">
                 the toolbox
               </p>
-              <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.04] text-foreground sm:text-5xl">
+              <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.06] text-foreground sm:text-5xl">
                 Technologies I reach for <span className="text-brand">every day.</span>
               </h2>
               <p className="mt-3 text-base leading-relaxed text-ink-secondary">
@@ -273,7 +271,7 @@ export default function HomePage() {
       {/* 8. Insights */}
       <section
         id="insights"
-        className="border-b border-border bg-surface/65 py-20 sm:py-28"
+        className="border-b border-border bg-surface/55 py-20 sm:py-28"
       >
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <ScrollReveal>
@@ -282,13 +280,13 @@ export default function HomePage() {
                 <p className="font-hand text-3xl font-semibold leading-none text-brand-ink">
                   writing &amp; field notes
                 </p>
-                <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.04] text-foreground sm:text-5xl">
+                <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.06] text-foreground sm:text-5xl">
                   Thoughts on building <span className="text-brand">smart software.</span>
                 </h2>
               </div>
               <Link
                 href="/insights"
-                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-foreground underline decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand-ink"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-brand-border decoration-2 underline-offset-4 transition-colors hover:text-brand-ink hover:decoration-brand-bright"
               >
                 Read all insights
                 <ArrowRight className="size-4" />
@@ -300,7 +298,7 @@ export default function HomePage() {
             <ScrollReveal className="lg:col-span-7">
               <Link
                 href={`/insights/${featuredArticle.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-border bg-card transition-all hover:border-foreground hover:shadow-[6px_6px_0_0_var(--brand)]"
+                className="shadow-soft group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all hover:border-brand-border"
               >
                 <ArticleCover
                   variant={featuredArticle.coverVariant}
@@ -309,8 +307,9 @@ export default function HomePage() {
                 />
                 <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
                   <div>
-                    <p className="text-xs font-semibold text-ink-muted">
-                      <span className="text-brand-ink">Featured</span> ·{" "}
+                    <p className="text-xs font-medium text-ink-muted">
+                      <span className="font-semibold text-brand-ink">Featured</span>{" "}
+                      ·{" "}
                       <time dateTime={featuredArticle.publishedAt}>
                         {formatDisplayDate(featuredArticle.publishedAt)}
                       </time>
@@ -323,10 +322,10 @@ export default function HomePage() {
                     </p>
                   </div>
                   <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-                    <span className="text-xs font-semibold text-ink-secondary">
+                    <span className="text-xs font-medium text-ink-secondary">
                       By {featuredArticle.author.name}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-sm font-bold text-foreground group-hover:text-brand-ink">
+                    <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground group-hover:text-brand-ink">
                       Read article
                       <ArrowUpRight className="size-4" />
                     </span>
@@ -340,10 +339,10 @@ export default function HomePage() {
                 <ScrollReveal key={article.slug} delay={0.05 + idx * 0.05}>
                   <Link
                     href={`/insights/${article.slug}`}
-                    className="group block rounded-[22px] border border-border bg-card p-6 transition-all hover:border-foreground hover:shadow-[4px_4px_0_0_var(--brand)]"
+                    className="shadow-soft group block rounded-[22px] border border-border bg-card p-6 transition-all hover:border-brand-border"
                   >
                     <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
-                      <span className="font-bold text-brand-ink">
+                      <span className="font-semibold text-brand-ink">
                         {article.category}
                       </span>
                       <span>{article.readingTime}</span>
@@ -359,8 +358,8 @@ export default function HomePage() {
               ))}
 
               <ScrollReveal delay={0.14}>
-                <div className="rounded-[22px] border-2 border-foreground bg-brand-soft p-6">
-                  <p className="font-hand text-2xl font-bold text-brand-ink">
+                <div className="rounded-[22px] border border-brand-border bg-brand-soft/80 p-6">
+                  <p className="font-hand text-2xl font-semibold text-brand-ink">
                     join the mailing list
                   </p>
                   <h3 className="mt-1 font-editorial text-xl font-bold text-foreground">
@@ -376,30 +375,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Punchy Orange & Black Agency Closing CTA */}
+      {/* 9. Refined Warm Peach-Cream Closing CTA */}
       <section id="contact" className="py-20 sm:py-28">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <ScrollReveal>
-            <div className="relative overflow-hidden rounded-[32px] border-2 border-foreground bg-brand px-8 py-14 text-brand-foreground shadow-[10px_10px_0_0_var(--foreground)] sm:px-14 sm:py-20 dark:border-[#F6F2EA] dark:shadow-[10px_10px_0_0_#F6F2EA]">
+            <div className="shadow-soft relative overflow-hidden rounded-[32px] border border-brand-border bg-gradient-to-br from-[#FFF6F2] via-[#FFF0E8] to-[#FCE4D7] px-8 py-14 sm:px-14 sm:py-20 dark:border-brand-border dark:from-[#241B17] dark:via-[#1F1814] dark:to-[#1B1916]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-[#EA6A3E]/16 blur-3xl"
+              />
               <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-8">
-                  <p className="font-hand text-3xl font-bold text-[#111110]">
+                  <p className="font-hand text-3xl font-semibold text-brand-ink">
                     don&apos;t be a stranger —
                   </p>
-                  <h2 className="mt-2 font-editorial text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-[#111110] sm:text-6xl">
+                  <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-6xl">
                     Got an idea to build or a great team to join?
                   </h2>
-                  <p className="mt-5 max-w-xl text-[16px] font-medium leading-[1.65] text-[#111110]/85">
+                  <p className="mt-5 max-w-xl text-[16px] leading-[1.7] text-ink-secondary">
                     Drop me a line—whether you&apos;re a startup founder, business
-                    owner, recruiter, or fellow builder. I&apos;d genuinely love to hear
-                    what you&apos;re working on.
+                    owner, recruiter, or fellow builder. I&apos;d genuinely love to
+                    hear what you&apos;re working on.
                   </p>
                 </div>
 
                 <div className="flex flex-col gap-3.5 lg:col-span-4 lg:items-end">
                   <Link
                     href="/contact"
-                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#111110] px-7 text-sm font-bold text-[#F6F2EA] transition-transform hover:-translate-y-0.5 lg:w-auto"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-semibold text-brand-foreground shadow-[0_8px_22px_-10px_rgba(200,70,26,0.55)] transition-all hover:-translate-y-0.5 hover:opacity-94 lg:w-auto"
                   >
                     <Mail className="size-4" />
                     Let&apos;s Talk
@@ -407,9 +410,9 @@ export default function HomePage() {
                   </Link>
                   <InlineResumeButton
                     label="Request Resume"
-                    className="h-12 w-full border-2 border-[#111110] bg-white text-[#111110] hover:bg-[#F6F2EA] lg:w-auto"
+                    className="h-12 w-full bg-card/90 lg:w-auto"
                   />
-                  <p className="text-center text-xs font-semibold text-[#111110]/80 lg:text-right">
+                  <p className="text-center text-xs font-medium text-ink-muted lg:text-right">
                     {siteConfig.availability.label}
                   </p>
                 </div>

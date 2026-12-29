@@ -10,7 +10,7 @@ export function BackToTopButton({ className }: { className?: string }) {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-ink-secondary transition-colors hover:border-brand hover:text-foreground",
+        "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-brand-border hover:text-foreground",
         className,
       )}
     >
@@ -26,7 +26,7 @@ export function FooterResumeButton() {
     <button
       type="button"
       onClick={openResume}
-      className="inline-flex cursor-pointer items-center gap-1.5 text-sm text-[#D7D1C5] transition-colors hover:text-[#FF7A4D]"
+      className="inline-flex cursor-pointer items-center gap-1.5 text-sm text-ink-secondary transition-colors hover:text-brand-ink"
     >
       <Download className="size-3.5" />
       Request Resume
@@ -50,7 +50,7 @@ export function InlineResumeButton({
         type="button"
         onClick={openResume}
         className={cn(
-          "inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand-ink",
+          "inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-foreground underline decoration-brand-border decoration-2 underline-offset-4 transition-colors hover:decoration-brand-bright hover:text-brand-ink",
           className,
         )}
       >
@@ -64,14 +64,14 @@ export function InlineResumeButton({
       type="button"
       onClick={openResume}
       className={cn(
-        "inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         variant === "primary"
-          ? "border-2 border-foreground bg-brand font-bold text-brand-foreground shadow-[3px_3px_0_0_var(--foreground)] hover:-translate-y-0.5 dark:border-[#F6F2EA]"
-          : "border border-border bg-card text-foreground hover:border-foreground hover:bg-surface",
+          ? "bg-brand font-semibold text-brand-foreground shadow-xs hover:opacity-92"
+          : "border border-border bg-card text-foreground shadow-[0_1px_2px_rgba(35,33,31,0.03)] hover:border-brand-border hover:bg-brand-soft/60",
         className,
       )}
     >
-      <FileText className="size-4" strokeWidth={1.85} />
+      <FileText className="size-4" strokeWidth={1.75} />
       {label}
     </button>
   );

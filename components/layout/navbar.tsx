@@ -36,11 +36,11 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-40 w-full transition-all duration-200",
         scrolled
-          ? "border-b border-border bg-background/92 backdrop-blur-md"
-          : "border-b border-transparent bg-background/80 backdrop-blur-xs",
+          ? "border-b border-border bg-background/90 backdrop-blur-md"
+          : "border-b border-transparent bg-background/75 backdrop-blur-xs",
       )}
     >
-      <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-[74px] max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/"
           className="group flex shrink-0 items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -48,11 +48,11 @@ export function Navbar() {
         >
           <DsMonogram />
           <div className="min-w-0">
-            <span className="block font-editorial text-[20px] font-bold leading-none tracking-tight text-foreground">
+            <span className="block font-editorial text-[19px] font-bold leading-none tracking-tight text-foreground">
               {siteConfig.name}
             </span>
             <span className="mt-1 hidden items-center gap-1.5 text-[11px] font-medium text-ink-muted sm:flex">
-              <span className="inline-block size-1.5 rounded-full bg-brand animate-ds-signal" />
+              <span className="inline-block size-1.5 rounded-full bg-brand-bright animate-ds-signal" />
               Available for work
             </span>
           </div>
@@ -60,7 +60,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 rounded-full border border-border bg-card p-1 shadow-[0_2px_10px_-6px_rgba(0,0,0,0.12)] lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-border bg-card/85 p-1 shadow-[0_1px_2px_rgba(35,33,31,0.03)] lg:flex"
         >
           {navItems
             .filter((item) => item.href !== "/contact")
@@ -71,17 +71,17 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative rounded-full px-4 py-1.5 text-[13.5px] font-semibold transition-colors",
+                    "relative rounded-full px-4 py-1.5 text-[13.5px] font-medium transition-colors",
                     active
-                      ? "text-brand-foreground"
+                      ? "text-brand-ink"
                       : "text-ink-secondary hover:text-foreground",
                   )}
                 >
                   {active ? (
                     <motion.span
-                      layoutId="nav-orange-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-brand"
+                      layoutId="nav-soft-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                      className="absolute inset-0 -z-10 rounded-full bg-brand-soft"
                     />
                   ) : null}
                   {item.label}
@@ -94,16 +94,16 @@ export function Navbar() {
           <button
             type="button"
             onClick={openResume}
-            className="hidden h-9 cursor-pointer items-center rounded-full px-3.5 text-[13px] font-semibold text-ink-secondary transition-colors hover:bg-surface hover:text-foreground md:inline-flex"
+            className="hidden h-9 cursor-pointer items-center rounded-full px-3.5 text-[13px] font-medium text-ink-secondary transition-colors hover:bg-surface hover:text-foreground md:inline-flex"
           >
             Resume
           </button>
 
           <Link
             href="/contact"
-            className="hidden h-10 items-center rounded-full bg-primary px-5 text-[13px] font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-brand hover:text-brand-foreground sm:inline-flex"
+            className="hidden h-10 items-center rounded-full bg-brand px-5 text-[13px] font-semibold text-brand-foreground shadow-xs transition-all hover:opacity-92 sm:inline-flex"
           >
-            Say Hello ↗
+            Say Hello
           </Link>
 
           <ThemeToggle className="size-9 rounded-full" />
@@ -130,8 +130,8 @@ export function Navbar() {
             className="overflow-hidden border-t border-border bg-background lg:hidden"
           >
             <div className="mx-auto max-w-[1240px] space-y-4 px-5 py-6 sm:px-8">
-              <div className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 text-xs font-bold text-brand-foreground">
-                <span className="size-1.5 shrink-0 rounded-full bg-brand-foreground animate-ds-signal" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-soft px-4 py-1.5 text-xs font-medium text-brand-ink">
+                <span className="size-1.5 shrink-0 rounded-full bg-brand-bright animate-ds-signal" />
                 <span>{siteConfig.availability.label}</span>
               </div>
 
@@ -144,7 +144,7 @@ export function Navbar() {
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       className={cn(
-                        "rounded-xl px-4 py-3 text-[15px] font-semibold transition-colors",
+                        "rounded-xl px-4 py-3 text-[15px] font-medium transition-colors",
                         active
                           ? "bg-brand-soft text-brand-ink"
                           : "text-ink-secondary hover:bg-surface hover:text-foreground",
@@ -160,9 +160,9 @@ export function Navbar() {
                 <Link
                   href="/contact"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-brand px-5 text-sm font-bold text-brand-foreground"
+                  className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-brand px-5 text-sm font-semibold text-brand-foreground"
                 >
-                  Say Hello ↗
+                  Say Hello
                 </Link>
                 <button
                   type="button"
@@ -170,7 +170,7 @@ export function Navbar() {
                     setMobileOpen(false);
                     openResume();
                   }}
-                  className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card px-5 text-sm font-semibold text-foreground"
+                  className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground"
                 >
                   Resume
                 </button>

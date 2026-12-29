@@ -1,4 +1,14 @@
-import { ArrowUpRight, AtSign, Camera, GitBranch, Globe, Heart, MapPin, Sparkles, Zap } from "lucide-react";
+import {
+  ArrowUpRight,
+  AtSign,
+  Camera,
+  GitBranch,
+  Globe,
+  Heart,
+  MapPin,
+  Sparkles,
+  Zap,
+} from "lucide-react";
 import { siteConfig } from "@/lib/data/site";
 
 export function PersonalBento() {
@@ -31,44 +41,45 @@ export function PersonalBento() {
 
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
-      {/* Main personal note — Jet Black contrast card */}
-      <div className="flex flex-col justify-between rounded-[28px] bg-ink-block p-8 text-[#F6F2EA] md:col-span-7 sm:p-10">
+      {/* Main personal note — Warm white elevated card */}
+      <div className="shadow-soft flex flex-col justify-between rounded-[28px] border border-border bg-card p-8 sm:p-10 md:col-span-7">
         <div>
-          <span className="font-hand text-3xl text-[#FF7A4D]">
+          <span className="font-hand text-3xl text-brand-ink">
             the human behind the code
           </span>
-          <h3 className="mt-2 font-editorial text-3xl font-bold leading-[1.08] sm:text-4xl">
-            I care about how software <em className="not-italic text-[#FF6A3D]">feels</em>, not just that it compiles.
+          <h3 className="mt-2 font-editorial text-3xl font-bold leading-[1.1] text-foreground sm:text-4xl">
+            I care about how software{" "}
+            <span className="text-brand">feels</span>, not just that it compiles.
           </h3>
-          <p className="mt-4 max-w-xl text-[15px] leading-[1.75] text-[#D3CDC1]">
-            Most portfolios read like a stiff brochure. Truth is, I just genuinely
-            enjoy building useful things from scratch—untangling a tricky backend
-            bug, wiring up real-time Socket.IO events, getting payments right with
-            Stripe, and polishing the screen until a real user smiles and says
-            &ldquo;oh, that&apos;s smooth.&rdquo;
+          <p className="mt-4 max-w-xl text-[15px] leading-[1.78] text-ink-secondary">
+            Most portfolios read like a stiff brochure. Truth is, I just
+            genuinely enjoy building useful things from scratch—untangling a
+            tricky backend bug, wiring up real-time Socket.IO events, getting
+            payments right with Stripe, and polishing the screen until a real
+            user says &ldquo;oh, that&apos;s smooth.&rdquo;
           </p>
         </div>
-        <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-white/12 pt-5 text-xs font-medium text-[#B8B2A6]">
+        <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-border pt-5 text-xs font-medium text-ink-muted">
           <span className="inline-flex items-center gap-1.5">
-            <MapPin className="size-3.5 text-[#FF6A3D]" />
+            <MapPin className="size-3.5 text-brand-bright" />
             India · IST (async-friendly worldwide)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Zap className="size-3.5 text-[#FF6A3D]" />
+            <Zap className="size-3.5 text-brand-bright" />
             Direct communicator, zero buzzword fluff
           </span>
         </div>
       </div>
 
-      {/* Bright Signal Orange snapshot card */}
-      <div className="flex flex-col justify-between rounded-[28px] border-2 border-foreground bg-brand p-8 text-brand-foreground shadow-[6px_6px_0_0_var(--foreground)] md:col-span-5 dark:border-[#F6F2EA] dark:shadow-[6px_6px_0_0_#F6F2EA]">
+      {/* Soft warm apricot card — luminous & refined */}
+      <div className="flex flex-col justify-between rounded-[28px] border border-brand-border bg-gradient-to-br from-[#FFF4EF] via-[#FFF0E8] to-[#FDE4D8] p-8 text-foreground md:col-span-5 dark:border-brand-border dark:from-[#261B16] dark:via-[#221814] dark:to-[#1C1714]">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-[0.14em]">
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">
             Currently Into
           </span>
-          <Sparkles className="size-5" />
+          <Sparkles className="size-4 text-brand-ink" />
         </div>
-        <div className="my-6 space-y-2.5">
+        <div className="my-6 space-y-3">
           {[
             "Building AI-powered apps with OpenAI & Gemini",
             "Real-time chat & live location experiences",
@@ -77,41 +88,48 @@ export function PersonalBento() {
           ].map((item) => (
             <p
               key={item}
-              className="border-b border-black/15 pb-2.5 text-sm font-semibold last:border-b-0 last:pb-0"
+              className="flex items-start gap-2.5 border-b border-brand-border/55 pb-3 text-sm font-medium text-foreground/90 last:border-b-0 last:pb-0"
             >
-              → {item}
+              <span className="mt-0.5 text-brand-ink">→</span>
+              <span>{item}</span>
             </p>
           ))}
         </div>
-        <span className="font-hand text-2xl font-bold">
+        <span className="font-hand text-2xl font-semibold text-brand-ink">
           always learning something new
         </span>
       </div>
 
       {/* Working style card */}
-      <div className="rounded-[26px] border border-border bg-card p-7 md:col-span-5">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-brand-ink">
+      <div className="shadow-soft rounded-[26px] border border-border bg-card p-7 md:col-span-5">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink">
           <Heart className="size-4" />
           What It&apos;s Like Working With Me
         </div>
-        <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink-secondary">
+        <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-ink-secondary">
           <li>
-            <strong className="text-foreground">Plain English first.</strong> No
-            hiding behind jargon—clear milestones and honest trade-offs.
+            <strong className="font-semibold text-foreground">
+              Plain English first.
+            </strong>{" "}
+            Clear milestones and honest trade-offs instead of jargon.
           </li>
           <li>
-            <strong className="text-foreground">End-to-end ownership.</strong>{" "}
+            <strong className="font-semibold text-foreground">
+              End-to-end ownership.
+            </strong>{" "}
             UI, APIs, databases, payments, real-time, and deployment together.
           </li>
           <li>
-            <strong className="text-foreground">Built to be proud of.</strong>{" "}
+            <strong className="font-semibold text-foreground">
+              Built to be proud of.
+            </strong>{" "}
             Fast screens, thoughtful details, and maintainable code after launch.
           </li>
         </ul>
       </div>
 
-      {/* Social discovery card — real human online presence */}
-      <div className="flex flex-col justify-between rounded-[26px] border border-border bg-surface/85 p-7 md:col-span-7">
+      {/* Social discovery card */}
+      <div className="shadow-soft flex flex-col justify-between rounded-[26px] border border-border bg-card p-7 md:col-span-7">
         <div>
           <p className="font-hand text-2xl font-semibold text-brand-ink">
             come say hi online
@@ -120,8 +138,8 @@ export function PersonalBento() {
             Public work, updates &amp; everyday life.
           </h3>
           <p className="mt-2 text-sm text-ink-secondary">
-            Whether you want to browse code on GitHub, connect for roles on
-            LinkedIn, or catch casual updates on X and Instagram—I&apos;m right here.
+            Browse code on GitHub, connect for roles on LinkedIn, or catch
+            casual updates on X and Instagram.
           </p>
         </div>
 
@@ -134,14 +152,14 @@ export function PersonalBento() {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 transition-all hover:-translate-y-0.5 hover:border-foreground hover:shadow-[3px_3px_0_0_var(--brand)]"
+                className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface/55 px-4 py-3.5 transition-all hover:-translate-y-0.5 hover:border-brand-border hover:bg-brand-soft/65"
               >
                 <span className="flex items-center gap-3">
                   <span className="flex size-9 items-center justify-center rounded-xl bg-brand-soft text-brand-ink transition-colors group-hover:bg-brand group-hover:text-brand-foreground">
                     <Icon className="size-4" />
                   </span>
                   <span>
-                    <span className="block text-sm font-bold text-foreground">
+                    <span className="block text-sm font-semibold text-foreground">
                       {social.label}
                     </span>
                     <span className="block text-xs text-ink-muted">

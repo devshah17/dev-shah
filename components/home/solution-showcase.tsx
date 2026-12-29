@@ -85,13 +85,13 @@ export function SolutionShowcase() {
               type="button"
               onClick={() => setActiveId(track.id)}
               className={cn(
-                "inline-flex cursor-pointer items-center gap-2 rounded-full border-2 px-5 py-2 text-sm font-bold transition-all",
+                "inline-flex cursor-pointer items-center gap-2 rounded-full border px-5 py-2 text-sm font-medium transition-all",
                 isActive
-                  ? "border-foreground bg-brand text-brand-foreground shadow-[3px_3px_0_0_var(--foreground)] dark:border-[#F6F2EA]"
-                  : "border-border bg-card text-ink-secondary hover:border-foreground hover:text-foreground",
+                  ? "border-brand bg-brand text-brand-foreground shadow-xs"
+                  : "border-border bg-card text-ink-secondary hover:border-brand-border hover:text-foreground",
               )}
             >
-              <Icon className="size-4" strokeWidth={2} />
+              <Icon className="size-4" strokeWidth={1.8} />
               <span>{track.eyebrow}</span>
             </button>
           );
@@ -103,7 +103,7 @@ export function SolutionShowcase() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="grid grid-cols-1 gap-8 rounded-[28px] border border-border bg-card p-7 sm:p-10 lg:grid-cols-12"
+        className="shadow-soft grid grid-cols-1 gap-8 rounded-[28px] border border-border bg-card p-7 sm:p-10 lg:grid-cols-12"
       >
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
@@ -121,9 +121,9 @@ export function SolutionShowcase() {
               {active.outcomes.map((outcome) => (
                 <li
                   key={outcome}
-                  className="flex items-start gap-2.5 text-sm font-medium text-ink-secondary"
+                  className="flex items-start gap-2.5 text-sm text-ink-secondary"
                 >
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-ink" />
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-bright" />
                   <span>{outcome}</span>
                 </li>
               ))}
@@ -133,7 +133,7 @@ export function SolutionShowcase() {
           <div className="mt-8">
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center gap-2 rounded-full border-2 border-foreground bg-brand px-6 text-sm font-bold text-brand-foreground shadow-[3px_3px_0_0_var(--foreground)] transition-all hover:-translate-y-0.5 dark:border-[#F6F2EA]"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold text-brand-foreground shadow-xs transition-all hover:opacity-92"
             >
               {active.ctaLabel}
               <ArrowRight className="size-4" />
@@ -145,13 +145,13 @@ export function SolutionShowcase() {
           {active.phases.map((phase) => (
             <div
               key={phase.step}
-              className="flex flex-col justify-between rounded-2xl border border-border bg-surface/65 p-6"
+              className="flex flex-col justify-between rounded-2xl border border-border bg-surface/55 p-6"
             >
-              <span className="font-editorial text-3xl font-bold text-brand">
+              <span className="font-editorial text-3xl font-bold text-brand-bright">
                 {phase.step}
               </span>
               <div className="mt-6">
-                <h4 className="text-base font-bold text-foreground">
+                <h4 className="text-base font-semibold text-foreground">
                   {phase.label}
                 </h4>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
