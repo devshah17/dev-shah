@@ -19,8 +19,7 @@ import { navItems, siteConfig } from "@/lib/data/site";
 import { projects } from "@/lib/data/projects";
 import { insights } from "@/lib/data/insights";
 import { services } from "@/lib/data/services";
-import { applyPalette } from "@/components/brand/theme-toggle";
-import { PORTFOLIO_THEMES } from "@/lib/data/themes";
+import { toggleDocumentTheme } from "@/components/brand/theme-toggle";
 import { cn } from "@/lib/utils";
 
 interface CommandItem {
@@ -86,20 +85,18 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       href: `/expertise#${service.id}`,
     }));
 
-    const themeActionItems: CommandItem[] = PORTFOLIO_THEMES.map((theme) => ({
-      id: `action-theme-${theme.id}`,
-      group: "Quick Actions",
-      title: `Theme: ${theme.name}`,
-      subtitle: `${theme.finish} — ${theme.description}`,
-      keywords: `theme color palette ${theme.name} ${theme.finish} orange black white`,
-      icon: theme.isDark ? Moon : Sun,
-      action: () => {
-        applyPalette(theme.id);
-      },
-    }));
-
     const actionItems: CommandItem[] = [
-      ...themeActionItems,
+      {
+        id: "action-theme",
+        group: "Quick Actions",
+        title: "Switch Pure White / Obsidian Gloss Theme",
+        subtitle: "Toggle between Pure White light mode and Obsidian Gloss dark mode",
+        keywords: "theme dark light mode pure white obsidian gloss",
+        icon: Sun,
+        action: () => {
+          toggleDocumentTheme();
+        },
+      },
       {
         id: "action-resume",
         group: "Quick Actions",

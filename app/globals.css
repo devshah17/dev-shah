@@ -63,59 +63,8 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ── Theme 1: Matte Cream (Default · Matte · Light) ── */
+/* ── Light Theme: Pure White (Crisp · Bright) ── */
 :root,
-[data-palette="matte-cream"] {
-  color-scheme: light;
-  --background: #faf7f2;
-  --foreground: #1f1d1b;
-  --surface: #f1ebe1;
-  --surface-elevated: #ffffff;
-  --ink-secondary: #4e4a43;
-  --ink-muted: #706a61;
-  --brand: #cc4b1f;
-  --brand-bright: #df5b2c;
-  --brand-foreground: #ffffff;
-  --brand-ink: #b84017;
-  --brand-soft: #fcefE8;
-  --brand-border: #edc3b1;
-  --brass: #b84017;
-  --brass-soft: #fcf2ec;
-  --ink-block: #1f1d1b;
-  --ink-block-foreground: #faf7f2;
-  --card: #ffffff;
-  --card-foreground: #1f1d1b;
-  --popover: #ffffff;
-  --popover-foreground: #1f1d1b;
-  --primary: #1f1d1b;
-  --primary-foreground: #faf7f2;
-  --secondary: #f1ebe1;
-  --secondary-foreground: #1f1d1b;
-  --muted: #f1ebe1;
-  --muted-foreground: #6b655c;
-  --accent: #fcefe8;
-  --accent-foreground: #1f1d1b;
-  --destructive: #c43030;
-  --border: #e4ddd2;
-  --input: #d9d0c3;
-  --ring: #cc4b1f;
-  --chart-1: #cc4b1f;
-  --chart-2: #1f1d1b;
-  --chart-3: #e87c54;
-  --chart-4: #706a61;
-  --chart-5: #f2c4b0;
-  --radius: 0.75rem;
-  --sidebar: #faf7f2;
-  --sidebar-foreground: #1f1d1b;
-  --sidebar-primary: #cc4b1f;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1ebe1;
-  --sidebar-accent-foreground: #1f1d1b;
-  --sidebar-border: #e4ddd2;
-  --sidebar-ring: #cc4b1f;
-}
-
-/* ── Theme 2: Pure White (Bright · Light) ── */
 [data-palette="pure-white"] {
   color-scheme: light;
   --background: #ffffff;
@@ -150,9 +99,23 @@
   --border: #e5e5e3;
   --input: #d4d4d1;
   --ring: #e04a14;
+  --chart-1: #e04a14;
+  --chart-2: #121212;
+  --chart-3: #f47a4c;
+  --chart-4: #696966;
+  --chart-5: #fad0be;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #121212;
+  --sidebar-primary: #e04a14;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f4f2;
+  --sidebar-accent-foreground: #121212;
+  --sidebar-border: #e5e5e3;
+  --sidebar-ring: #e04a14;
 }
 
-/* ── Theme 3: Obsidian Gloss (Shiny · Dark) ── */
+/* ── Dark Theme: Obsidian Gloss (Shiny · Dark) ── */
 .dark,
 [data-palette="obsidian-gloss"] {
   color-scheme: dark;
@@ -188,80 +151,19 @@
   --border: #2a2a29;
   --input: #343432;
   --ring: #ff6a1a;
-}
-
-/* ── Theme 4: Matte Carbon (Matte · Dark) ── */
-[data-palette="matte-carbon"] {
-  color-scheme: dark;
-  --background: #181715;
-  --foreground: #f2ede6;
-  --surface: #21201d;
-  --surface-elevated: #282622;
-  --ink-secondary: #c9c2b8;
-  --ink-muted: #968f85;
-  --brand: #df7344;
-  --brand-bright: #e98a5f;
-  --brand-foreground: #181715;
-  --brand-ink: #ec9269;
-  --brand-soft: #291f1a;
-  --brand-border: #4e3427;
-  --brass: #ec9269;
-  --brass-soft: #291f1a;
-  --ink-block: #1f1e1b;
-  --ink-block-foreground: #f2ede6;
-  --card: #21201d;
-  --card-foreground: #f2ede6;
-  --popover: #262521;
-  --popover-foreground: #f2ede6;
-  --primary: #f2ede6;
-  --primary-foreground: #181715;
-  --secondary: #282622;
-  --secondary-foreground: #f2ede6;
-  --muted: #282622;
-  --muted-foreground: #9e978d;
-  --accent: #291f1a;
-  --accent-foreground: #f2ede6;
-  --destructive: #ea6c6c;
-  --border: #312f2a;
-  --input: #3c3933;
-  --ring: #df7344;
-}
-
-/* ── Theme 5: Solar Amber (Bold · Dark) ── */
-[data-palette="solar-amber"] {
-  color-scheme: dark;
-  --background: #0a0908;
-  --foreground: #faf6f0;
-  --surface: #141210;
-  --surface-elevated: #1c1916;
-  --ink-secondary: #d5cfc5;
-  --ink-muted: #9c9589;
-  --brand: #ff841f;
-  --brand-bright: #ff9c42;
-  --brand-foreground: #0a0908;
-  --brand-ink: #ffa047;
-  --brand-soft: #24180a;
-  --brand-border: #593917;
-  --brass: #ffa047;
-  --brass-soft: #24180a;
-  --ink-block: #12100d;
-  --ink-block-foreground: #faf6f0;
-  --card: #141210;
-  --card-foreground: #faf6f0;
-  --popover: #1a1714;
-  --popover-foreground: #faf6f0;
-  --primary: #faf6f0;
-  --primary-foreground: #0a0908;
-  --secondary: #1c1916;
-  --secondary-foreground: #faf6f0;
-  --muted: #1c1916;
-  --muted-foreground: #a39c90;
-  --accent: #24180a;
-  --accent-foreground: #faf6f0;
-  --destructive: #f46c6c;
-  --border: #2a2621;
-  --input: #36312a;
-  --ring: #ff841f;
+  --chart-1: #ff6a1a;
+  --chart-2: #f7f7f7;
+  --chart-3: #ff9c61;
+  --chart-4: #8f8f8a;
+  --chart-5: #ffcbb0;
+  --sidebar: #111111;
+  --sidebar-foreground: #f7f7f7;
+  --sidebar-primary: #ff6a1a;
+  --sidebar-primary-foreground: #0d0d0d;
+  --sidebar-accent: #1e1e1e;
+  --sidebar-accent-foreground: #f7f7f7;
+  --sidebar-border: #2a2a29;
+  --sidebar-ring: #ff6a1a;
 }
 
 @layer base {
@@ -293,7 +195,6 @@
   font-family: var(--font-caveat), cursive;
 }
 
-/* Crisp backgrounds — minimal fade, clean matte & shiny separation */
 .bg-paper-glow {
   background-color: var(--background);
 }
@@ -303,44 +204,29 @@
 }
 
 .dark .shadow-soft {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 24px -18px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 26px -18px rgba(0, 0, 0, 0.7);
 }
 
-/* Default matte solid brand button */
 .btn-brand-shiny {
   background-color: var(--brand);
   color: var(--brand-foreground);
   border: 1px solid transparent;
-  box-shadow: none;
+  box-shadow: 0 1px 2px rgba(224, 74, 20, 0.18);
 }
 
 .btn-brand-shiny:hover {
   background-color: var(--brand-bright);
 }
 
-/* Obsidian Gloss: crisp lacquer shine with zero muddy blur */
-[data-palette="obsidian-gloss"] .btn-brand-shiny {
+.dark .btn-brand-shiny {
   background-image: linear-gradient(180deg, #ff8a42 0%, #ff5e0f 100%);
   color: #0d0d0d;
   border-color: #ff9c61;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-[data-palette="obsidian-gloss"] .btn-brand-shiny:hover {
+.dark .btn-brand-shiny:hover {
   background-image: linear-gradient(180deg, #ff9957 0%, #ff6b22 100%);
-}
-
-[data-palette="obsidian-gloss"] .shadow-soft {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 26px -18px rgba(0, 0, 0, 0.7);
-}
-
-/* Pure White & Solar Amber: ultra-crisp flat hairline confidence */
-[data-palette="pure-white"] .btn-brand-shiny {
-  box-shadow: 0 1px 2px rgba(224, 74, 20, 0.18);
-}
-
-[data-palette="solar-amber"] .btn-brand-shiny {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 @keyframes ds-marquee {
