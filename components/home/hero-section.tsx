@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { siteConfig } from "@/lib/data/site";
 import { tickerTechnologies } from "@/lib/data/technologies";
 import { InlineResumeButton } from "@/components/layout/footer-actions";
+import { Hero3DStage } from "@/components/home/hero-3d-stage";
 
 export function HeroSection() {
   return (
@@ -106,36 +106,12 @@ export function HeroSection() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.98, y: 16 }}
+            initial={{ opacity: 0, scale: 0.97, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.62, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <div className="relative overflow-hidden rounded-[28px] border border-border bg-card shadow-[0_28px_60px_-34px_rgba(35,33,31,0.2)] dark:shadow-[0_28px_60px_-34px_rgba(0,0,0,0.6)]">
-              <div className="relative aspect-[4/5] w-full">
-                <Image
-                  src="/images/hero-editorial.jpg"
-                  alt="Warm sculptural composition in cream, charcoal, and coral orange representing digital product craft"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 44vw"
-                  className="object-cover"
-                />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-white/60 bg-card/90 px-4 py-3.5 backdrop-blur-md dark:border-white/15">
-                  <div>
-                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand-ink">
-                      ~3 Years Building
-                    </p>
-                    <p className="mt-0.5 text-sm font-medium text-foreground">
-                      Web Apps · Real-Time · Applied AI
-                    </p>
-                  </div>
-                  <span className="font-hand shrink-0 text-2xl font-semibold text-brand-ink">
-                    dev.
-                  </span>
-                </div>
-              </div>
-            </div>
+            <Hero3DStage />
           </motion.div>
         </div>
       </div>

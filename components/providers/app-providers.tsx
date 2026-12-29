@@ -12,6 +12,7 @@ import {
 import { MotionConfig } from "framer-motion";
 import { CommandPalette } from "@/components/shared/command-palette";
 import { ResumeDialog } from "@/components/shared/resume-dialog";
+import { AiAssistantWidget } from "@/components/shared/ai-assistant-widget";
 import { siteConfig } from "@/lib/data/site";
 
 interface AppUIContextValue {
@@ -21,6 +22,9 @@ interface AppUIContextValue {
   openResume: () => void;
   closeResume: () => void;
   isResumeOpen: boolean;
+  openAssistant: () => void;
+  closeAssistant: () => void;
+  isAssistantOpen: boolean;
 }
 
 const AppUIContext = createContext<AppUIContextValue | null>(null);
@@ -36,9 +40,11 @@ export function useAppUI(): AppUIContextValue {
 export function AppProviders({ children }: { children: ReactNode }) {
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [isAssistantOpen, setIsAssistantOpen] = useState(false);
 
   const openCommandPalette = useCallback(() => {
     setIsResumeOpen(false);
+    setIsAssistantOpen(false);
     setIsCommandOpen(true);
   }, []);
 
@@ -52,11 +58,22 @@ export function AppProviders({ children }: { children: ReactNode }) {
       return;
     }
     setIsCommandOpen(false);
+    setIsAssistantOpen(false);
     setIsResumeOpen(true);
   }, []);
 
   const closeResume = useCallback(() => {
     setIsResumeOpen(false);
+  }, []);
+
+  const openAssistant = useCallback(() => {
+    setIsCommandOpen(false);
+    setIsResumeOpen(false);
+    setIsAssistantOpen(true);
+  }, []);
+
+  const closeAssistant = useCallback(() => {
+    setIsAssistantOpen(false);
   }, []);
 
   useEffect(() => {
@@ -72,6 +89,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setIsResumeOpen(false);
+        setIsAssistantOpen(false);
         setIsCommandOpen((prev) => !prev);
         return;
       }
@@ -79,10 +97,11 @@ export function AppProviders({ children }: { children: ReactNode }) {
       if (event.key === "Escape") {
         setIsCommandOpen(false);
         setIsResumeOpen(false);
+        setIsAssistantOpen(false);
         return;
       }
 
-      if (event.key === "/" && !isInput && !isCommandOpen && !isResumeOpen) {
+      if (event.key === "/" && !isInput && !isCommandOpen && !isResumeOpen && !isAssistantOpen) {
         event.preventDefault();
         setIsCommandOpen(true);
       }
@@ -90,7 +109,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isCommandOpen, isResumeOpen]);
+  }, [isCommandOpen, isResumeOpen, isAssistantOpen]);
 
   const value = useMemo<AppUIContextValue>(
     () => ({
@@ -100,6 +119,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
       openResume,
       closeResume,
       isResumeOpen,
+      openAssistant,
+      closeAssistant,
+      isAssistantOpen,
     }),
     [
       openCommandPalette,
@@ -108,6 +130,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
       openResume,
       closeResume,
       isResumeOpen,
+      openAssistant,
+      closeAssistant,
+      isAssistantOpen,
     ],
   );
 
@@ -117,6 +142,11 @@ export function AppProviders({ children }: { children: ReactNode }) {
         {children}
         <CommandPalette open={isCommandOpen} onClose={closeCommandPalette} />
         <ResumeDialog open={isResumeOpen} onClose={closeResume} />
+        <AiAssistantWidget
+          open={isAssistantOpen}
+          onOpen={openAssistant}
+          onClose={closeAssistant}
+        />
       </AppUIContext.Provider>
     </MotionConfig>
   );

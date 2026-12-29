@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { projectCategories, projects } from "@/lib/data/projects";
 import { ProjectCover } from "@/components/shared/project-cover";
+import { TiltCard } from "@/components/shared/tilt-card";
 import { cn } from "@/lib/utils";
 
 const ALL_TECHS = Array.from(
@@ -128,53 +129,56 @@ export function ProjectsExplorer() {
         <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => (
-              <motion.article
+              <motion.div
                 key={project.slug}
                 layout
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.22 }}
-                className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all hover:border-brand-border hover:shadow-[0_22px_44px_-26px_rgba(20,83,74,0.2)]"
               >
-                <Link href={`/projects/${project.slug}`} className="block">
-                  <ProjectCover theme={project.visualTheme} />
-                </Link>
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-brand">
-                        {project.category}
-                      </span>
-                      <span className="text-ink-muted">{project.industry}</span>
-                    </div>
-                    <h2 className="mt-2.5 font-editorial text-[28px] leading-[1.15] text-foreground">
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="transition-colors group-hover:text-brand"
-                      >
-                        {project.name}
-                      </Link>
-                    </h2>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand"
-                    >
-                      Read Case Study
-                      <ArrowUpRight className="size-4" />
+                <TiltCard maxTilt={4.5} className="rounded-[24px]">
+                  <article className="shadow-soft group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-colors hover:border-brand-border">
+                    <Link href={`/projects/${project.slug}`} className="block">
+                      <ProjectCover theme={project.visualTheme} />
                     </Link>
-                    <span className="rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">
-                      {project.statusLabel}
-                    </span>
-                  </div>
-                </div>
-              </motion.article>
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="rounded-full bg-brand-soft px-2.5 py-0.5 font-medium text-brand-ink">
+                            {project.category}
+                          </span>
+                          <span className="text-ink-muted">{project.industry}</span>
+                        </div>
+                        <h2 className="mt-2.5 font-editorial text-2xl font-bold leading-tight text-foreground">
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            className="transition-colors group-hover:text-brand-ink"
+                          >
+                            {project.name}
+                          </Link>
+                        </h2>
+                        <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                          {project.summary}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand-ink"
+                        >
+                          Read Case Study
+                          <ArrowUpRight className="size-4" />
+                        </Link>
+                        <span className="text-xs font-medium text-ink-muted">
+                          {project.statusLabel}
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                </TiltCard>
+              </motion.div>
             ))}
           </AnimatePresence>
         </div>

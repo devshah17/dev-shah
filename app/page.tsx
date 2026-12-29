@@ -5,6 +5,7 @@ import { PersonalBento } from "@/components/home/personal-bento";
 import { TechStackMap } from "@/components/home/tech-stack-map";
 import { SolutionShowcase } from "@/components/home/solution-showcase";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
+import { TiltCard } from "@/components/shared/tilt-card";
 import { ServiceIcon } from "@/components/shared/service-icon";
 import { ProjectCover } from "@/components/shared/project-cover";
 import { ArticleCover } from "@/components/shared/article-cover";
@@ -83,48 +84,50 @@ export default function HomePage() {
           <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, idx) => (
               <ScrollReveal key={project.slug} delay={idx * 0.04}>
-                <article className="shadow-soft group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-border">
-                  <Link href={`/projects/${project.slug}`} className="block">
-                    <ProjectCover theme={project.visualTheme} />
-                  </Link>
+                <TiltCard maxTilt={4.5} className="rounded-[24px]">
+                  <article className="shadow-soft group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-colors duration-300 hover:border-brand-border">
+                    <Link href={`/projects/${project.slug}`} className="block">
+                      <ProjectCover theme={project.visualTheme} />
+                    </Link>
 
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="rounded-full bg-brand-soft px-2.5 py-0.5 font-medium text-brand-ink">
-                          {project.category}
-                        </span>
-                        <span className="text-ink-muted">{project.industry}</span>
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="rounded-full bg-brand-soft px-2.5 py-0.5 font-medium text-brand-ink">
+                            {project.category}
+                          </span>
+                          <span className="text-ink-muted">{project.industry}</span>
+                        </div>
+
+                        <h3 className="mt-3 font-editorial text-2xl font-bold leading-tight text-foreground">
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            className="transition-colors group-hover:text-brand-ink"
+                          >
+                            {project.name}
+                          </Link>
+                        </h3>
+
+                        <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                          {project.summary}
+                        </p>
                       </div>
 
-                      <h3 className="mt-3 font-editorial text-2xl font-bold leading-tight text-foreground">
+                      <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
                         <Link
                           href={`/projects/${project.slug}`}
-                          className="transition-colors group-hover:text-brand-ink"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand-ink"
                         >
-                          {project.name}
+                          Read Case Study
+                          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </Link>
-                      </h3>
-
-                      <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                        {project.summary}
-                      </p>
+                        <span className="text-xs font-medium text-ink-muted">
+                          {project.statusLabel}
+                        </span>
+                      </div>
                     </div>
-
-                    <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand-ink"
-                      >
-                        Read Case Study
-                        <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </Link>
-                      <span className="text-xs font-medium text-ink-muted">
-                        {project.statusLabel}
-                      </span>
-                    </div>
-                  </div>
-                </article>
+                  </article>
+                </TiltCard>
               </ScrollReveal>
             ))}
           </div>
@@ -186,38 +189,40 @@ export default function HomePage() {
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service, idx) => (
               <ScrollReveal key={service.id} delay={idx * 0.04}>
-                <Link
-                  href={`/expertise#${service.id}`}
-                  className="shadow-soft group flex h-full flex-col justify-between rounded-[24px] border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-border"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="flex size-11 items-center justify-center rounded-2xl bg-brand-soft text-brand-ink transition-colors group-hover:bg-brand group-hover:text-brand-foreground">
-                        <ServiceIcon icon={service.icon} className="size-5" />
-                      </span>
-                      <span className="font-editorial text-2xl font-bold text-ink-muted/40 group-hover:text-brand-bright">
-                        {service.index}
-                      </span>
+                <TiltCard maxTilt={4} className="rounded-[24px]">
+                  <Link
+                    href={`/expertise#${service.id}`}
+                    className="shadow-soft group flex h-full flex-col justify-between rounded-[24px] border border-border bg-card p-7 transition-colors duration-300 hover:border-brand-border"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="flex size-11 items-center justify-center rounded-2xl bg-brand-soft text-brand-ink transition-colors group-hover:bg-brand group-hover:text-brand-foreground">
+                          <ServiceIcon icon={service.icon} className="size-5" />
+                        </span>
+                        <span className="font-editorial text-2xl font-bold text-ink-muted/40 group-hover:text-brand-bright">
+                          {service.index}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-6 font-editorial text-2xl font-bold leading-tight text-foreground">
+                        {service.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                        {service.summary}
+                      </p>
                     </div>
 
-                    <h3 className="mt-6 font-editorial text-2xl font-bold leading-tight text-foreground">
-                      {service.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                      {service.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-7 flex items-center justify-between border-t border-border pt-4">
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand-ink">
-                      Learn more
-                      <ArrowUpRight className="size-4" />
-                    </span>
-                    <span className="text-xs text-ink-muted">
-                      {service.tags[0]} · {service.tags[1]}
-                    </span>
-                  </div>
-                </Link>
+                    <div className="mt-7 flex items-center justify-between border-t border-border pt-4">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand-ink">
+                        Learn more
+                        <ArrowUpRight className="size-4" />
+                      </span>
+                      <span className="text-xs text-ink-muted">
+                        {service.tags[0]} · {service.tags[1]}
+                      </span>
+                    </div>
+                  </Link>
+                </TiltCard>
               </ScrollReveal>
             ))}
           </div>
