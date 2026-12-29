@@ -34,7 +34,7 @@ export function DsMonogram({ className, variant = "boxed" }: DsMonogramProps) {
   return (
     <span
       className={cn(
-        "relative inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-foreground shadow-sm transition-transform group-hover:scale-[1.03]",
+        "btn-brand-shiny relative inline-flex size-9 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:scale-[1.03]",
         className,
       )}
     >

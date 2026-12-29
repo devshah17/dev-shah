@@ -19,7 +19,7 @@ export function ArticleCover({
       className={cn(
         "relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden border-b border-border p-5",
         variant === "indigo-grid" &&
-          "bg-gradient-to-br from-[#FFF4EF] via-[#FDEBE2] to-[#FBDCD0] text-foreground dark:from-[#261B16] dark:to-[#1E1916]",
+          "bg-gradient-to-br from-[#FFF4EF] via-[#FDEBE2] to-[#FBDCD0] text-foreground dark:from-[#2f1d14] dark:via-[#231712] dark:to-[#1a1512]",
         variant === "slate-flow" && "bg-surface text-foreground",
         variant === "charcoal-node" && "bg-[#2A2724] text-[#F5F0E8]",
         variant === "mono-layers" && "bg-card text-foreground",

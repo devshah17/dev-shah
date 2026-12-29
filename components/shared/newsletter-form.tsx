@@ -83,7 +83,7 @@ export function NewsletterForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-brand px-5 text-sm font-semibold text-brand-foreground shadow-xs transition-all hover:opacity-92 disabled:opacity-60"
+          className="btn-brand-shiny inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 text-sm font-semibold transition-all hover:-translate-y-0.5 disabled:opacity-60"
         >
           {status === "submitting" ? "Joining..." : "Subscribe"}
           <ArrowRight className="size-3.5" />

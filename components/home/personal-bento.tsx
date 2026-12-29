@@ -72,7 +72,7 @@ export function PersonalBento() {
       </div>
 
       {/* Soft warm apricot card — luminous & refined */}
-      <div className="flex flex-col justify-between rounded-[28px] border border-brand-border bg-gradient-to-br from-[#FFF4EF] via-[#FFF0E8] to-[#FDE4D8] p-8 text-foreground md:col-span-5 dark:border-brand-border dark:from-[#261B16] dark:via-[#221814] dark:to-[#1C1714]">
+      <div className="flex flex-col justify-between rounded-[28px] border border-brand-border bg-gradient-to-br from-[#FFF4EF] via-[#FFF0E8] to-[#FDE4D8] p-8 text-foreground md:col-span-5 dark:border-[#ff8a4c]/38 dark:from-[#2e1c13] dark:via-[#241712] dark:to-[#1b1512]">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">
             Currently Into

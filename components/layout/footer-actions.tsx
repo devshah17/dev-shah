@@ -66,7 +66,7 @@ export function InlineResumeButton({
       className={cn(
         "inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         variant === "primary"
-          ? "bg-brand font-semibold text-brand-foreground shadow-xs hover:opacity-92"
+          ? "btn-brand-shiny font-semibold"
           : "border border-border bg-card text-foreground shadow-[0_1px_2px_rgba(35,33,31,0.03)] hover:border-brand-border hover:bg-brand-soft/60",
         className,
       )}

@@ -34,10 +34,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-200",
+        "sticky top-0 z-40 w-full transition-colors duration-200",
         scrolled
-          ? "border-b border-border bg-background/90 backdrop-blur-md"
-          : "border-b border-transparent bg-background/75 backdrop-blur-xs",
+          ? "border-b border-border bg-background/95 backdrop-blur-md"
+          : "border-b border-transparent bg-background/88 backdrop-blur-sm",
       )}
     >
       <div className="mx-auto flex h-[74px] max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
@@ -101,7 +101,7 @@ export function Navbar() {
 
           <Link
             href="/contact"
-            className="hidden h-10 items-center rounded-full bg-brand px-5 text-[13px] font-semibold text-brand-foreground shadow-xs transition-all hover:opacity-92 sm:inline-flex"
+            className="btn-brand-shiny hidden h-10 items-center rounded-full px-5 text-[13px] font-semibold transition-all hover:-translate-y-0.5 sm:inline-flex"
           >
             Say Hello
           </Link>
@@ -160,7 +160,7 @@ export function Navbar() {
                 <Link
                   href="/contact"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-brand px-5 text-sm font-semibold text-brand-foreground"
+                  className="btn-brand-shiny inline-flex h-11 flex-1 items-center justify-center rounded-full px-5 text-sm font-semibold"
                 >
                   Say Hello
                 </Link>

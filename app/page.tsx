@@ -379,10 +379,10 @@ export default function HomePage() {
       <section id="contact" className="py-20 sm:py-28">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <ScrollReveal>
-            <div className="shadow-soft relative overflow-hidden rounded-[32px] border border-brand-border bg-gradient-to-br from-[#FFF6F2] via-[#FFF0E8] to-[#FCE4D7] px-8 py-14 sm:px-14 sm:py-20 dark:border-brand-border dark:from-[#241B17] dark:via-[#1F1814] dark:to-[#1B1916]">
+            <div className="shadow-soft relative overflow-hidden rounded-[32px] border border-brand-border bg-gradient-to-br from-[#FFF6F2] via-[#FFF0E8] to-[#FCE4D7] px-8 py-14 sm:px-14 sm:py-20 dark:border-[#ff8a4c]/38 dark:from-[#2e1c13] dark:via-[#231712] dark:to-[#191613]">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-[#EA6A3E]/16 blur-3xl"
+                className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-[#EA6A3E]/16 blur-3xl dark:bg-[#ff6e24]/25"
               />
               <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-8">
@@ -402,7 +402,7 @@ export default function HomePage() {
                 <div className="flex flex-col gap-3.5 lg:col-span-4 lg:items-end">
                   <Link
                     href="/contact"
-                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-semibold text-brand-foreground shadow-[0_8px_22px_-10px_rgba(200,70,26,0.55)] transition-all hover:-translate-y-0.5 hover:opacity-94 lg:w-auto"
+                    className="btn-brand-shiny inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold transition-all hover:-translate-y-0.5 lg:w-auto"
                   >
                     <Mail className="size-4" />
                     Let&apos;s Talk

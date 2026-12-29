@@ -87,7 +87,7 @@ export function SolutionShowcase() {
               className={cn(
                 "inline-flex cursor-pointer items-center gap-2 rounded-full border px-5 py-2 text-sm font-medium transition-all",
                 isActive
-                  ? "border-brand bg-brand text-brand-foreground shadow-xs"
+                  ? "btn-brand-shiny border-transparent"
                   : "border-border bg-card text-ink-secondary hover:border-brand-border hover:text-foreground",
               )}
             >
@@ -133,7 +133,7 @@ export function SolutionShowcase() {
           <div className="mt-8">
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold text-brand-foreground shadow-xs transition-all hover:opacity-92"
+              className="btn-brand-shiny inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-semibold transition-all hover:-translate-y-0.5"
             >
               {active.ctaLabel}
               <ArrowRight className="size-4" />

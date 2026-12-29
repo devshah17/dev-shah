@@ -69,7 +69,7 @@ export function HeroSection() {
             >
               <Link
                 href="/contact"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-semibold text-brand-foreground shadow-[0_8px_22px_-10px_rgba(200,70,26,0.55)] transition-all hover:-translate-y-0.5 hover:opacity-94 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="btn-brand-shiny inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Start a Project
                 <ArrowRight className="size-4" />
