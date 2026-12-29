@@ -4,7 +4,14 @@ export type AvailabilityMode =
   | "open_to_roles"
   | "booked";
 
-export type SocialKey = "email" | "linkedin" | "github" | "whatsapp" | "calendly";
+export type SocialKey =
+  | "email"
+  | "linkedin"
+  | "github"
+  | "instagram"
+  | "x"
+  | "whatsapp"
+  | "calendly";
 
 export interface SiteConfig {
   name: string;
@@ -35,6 +42,8 @@ export interface SiteConfig {
     emailPlaceholder: string;
     linkedin: string | null;
     github: string | null;
+    instagram: string | null;
+    x: string | null;
     whatsapp: string | null;
     calendly: string | null;
   };
@@ -66,13 +75,13 @@ export interface ServiceItem {
 }
 
 export type TechCategoryId =
+  | "programming"
   | "frontend"
   | "backend"
   | "database"
   | "cloud"
   | "devops"
-  | "state"
-  | "ai";
+  | "other";
 
 export interface TechItem {
   id: string;

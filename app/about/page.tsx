@@ -1,75 +1,64 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Info, MapPin } from "lucide-react";
-import { DsMonogram } from "@/components/brand/ds-monogram";
+import { ArrowRight, Check, MapPin } from "lucide-react";
 import { CareerTimeline } from "@/components/about/career-timeline";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { InlineResumeButton } from "@/components/layout/footer-actions";
 import {
   audienceTracks,
   engineeringPrinciples,
+  professionalSummaryParagraphs,
   siteConfig,
 } from "@/lib/data/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Engineering philosophy, career journey, and dual-audience focus across full-stack software engineering and technology consulting.",
+    "Dev Shah — Software Engineer, Full Stack Developer, and Technology Consultant with approximately 3 years of experience building scalable web, cloud, and AI products.",
 };
 
 export default function AboutPage() {
   return (
     <div className="w-full">
-      {/* Header */}
-      <section className="relative overflow-hidden border-b border-border py-16 sm:py-20 lg:py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-arch-grid mask-radial-fade opacity-60"
-        />
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-border bg-paper-glow py-16 sm:py-24">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand">
-                About · {siteConfig.name}
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
+                About {siteConfig.name} · ~3 Years Experience
               </p>
-              <h1 className="mt-3 font-heading text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-6xl">
-                Turning ambiguous requirements into clean, scalable software.
+              <h1 className="mt-3 font-editorial text-5xl leading-[1.04] text-foreground sm:text-6xl">
+                Building complete software{" "}
+                <em className="italic text-brand">from concept to cloud.</em>
               </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
-                I work across the full lifecycle of digital products—from
-                technical discovery and architecture design through full-stack
-                engineering, cloud delivery, and applied AI integrations.
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-4 text-xs text-ink-muted">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1">
-                  <span className="size-1.5 rounded-full bg-emerald-500 animate-ds-signal" />
+              <div className="mt-6 max-w-2xl space-y-4 text-[15.5px] leading-[1.75] text-ink-secondary">
+                {professionalSummaryParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              <div className="mt-8 flex flex-wrap items-center gap-4 text-xs font-medium text-ink-muted">
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-border/80 bg-brand-soft px-3.5 py-1.5 text-brand">
+                  <span className="size-1.5 rounded-full bg-brand animate-ds-signal" />
                   {siteConfig.availability.label}
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-mono">
-                  <MapPin className="size-3.5 text-brand" />
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="size-3.5 text-brass" />
                   {siteConfig.location} · {siteConfig.timezone}
                 </span>
               </div>
             </div>
 
-            <div className="lg:col-span-4">
-              <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-8 text-center shadow-xs">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-arch-dots opacity-45"
-                />
-                <div className="relative flex flex-col items-center">
-                  <div className="flex size-28 items-center justify-center rounded-2xl border border-border bg-surface shadow-inner">
-                    <DsMonogram variant="bare" className="h-11 text-foreground" />
-                  </div>
-                  <p className="mt-5 font-heading text-xl font-semibold tracking-tight text-foreground">
-                    {siteConfig.name}
-                  </p>
-                  <p className="mt-1 text-xs text-ink-muted">{siteConfig.role}</p>
-                  <p className="mt-4 rounded-lg border border-border bg-background/80 px-3 py-2 text-[11px] leading-snug text-ink-muted">
-                    Portrait slot: replace with your verified headshot in{" "}
-                    <code className="font-mono">public/</code> when ready.
-                  </p>
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-[28px] border border-border bg-surface shadow-[0_24px_50px_-30px_rgba(20,20,19,0.2)]">
+                <div className="relative aspect-[4/5] w-full">
+                  <Image
+                    src="/images/hero-editorial.jpg"
+                    alt="Minimal architectural still life representing structured engineering and calm consulting"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
                 </div>
               </div>
             </div>
@@ -77,31 +66,30 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Philosophy */}
-      <section className="border-b border-border py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-border py-16 sm:py-24">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <ScrollReveal>
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand">
-                Engineering Philosophy
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
+                Working Philosophy
               </p>
-              <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                What shapes my engineering approach.
+              <h2 className="mt-3 font-editorial text-4xl leading-[1.08] text-foreground sm:text-5xl">
+                Four principles that guide <em className="italic text-brand">every engagement.</em>
               </h2>
             </div>
           </ScrollReveal>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
             {engineeringPrinciples.map((principle, idx) => (
               <ScrollReveal key={principle.index} delay={idx * 0.05}>
-                <div className="h-full rounded-2xl border border-border bg-card p-6 sm:p-7">
-                  <span className="font-mono text-xs text-brand">
+                <div className="h-full rounded-[24px] border border-border bg-card p-7 sm:p-8">
+                  <span className="font-editorial text-2xl italic text-brass">
                     {principle.index}
                   </span>
-                  <h3 className="mt-3 font-heading text-xl font-semibold tracking-tight text-foreground">
+                  <h3 className="mt-3 font-editorial text-[28px] leading-tight text-foreground">
                     {principle.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
                     {principle.description}
                   </p>
                 </div>
@@ -111,29 +99,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Career Journey Timeline */}
-      <section className="border-b border-border bg-surface/35 py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-border bg-surface/50 py-16 sm:py-24">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <ScrollReveal>
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand">
-                  Career Journey
-                </p>
-                <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                  Interactive timeline.
-                </h2>
-                <p className="mt-2 text-sm text-ink-secondary">
-                  Select any milestone to expand its focus areas and summary.
-                </p>
-              </div>
-              <div className="flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-800 dark:text-amber-300">
-                <Info className="size-3.5 shrink-0" />
-                <span>
-                  Edit verified dates &amp; roles in{" "}
-                  <code className="font-mono">lib/data/timeline.ts</code>
-                </span>
-              </div>
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
+                Areas of Practice
+              </p>
+              <h2 className="mt-3 font-editorial text-4xl leading-[1.08] text-foreground sm:text-5xl">
+                Experience across product, <em className="italic text-brand">systems &amp; cloud.</em>
+              </h2>
+              <p className="mt-3 text-sm text-ink-secondary">
+                Select any pillar below to read more about my focus and core capabilities.
+              </p>
             </div>
           </ScrollReveal>
 
@@ -143,29 +121,28 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Dual Audience + Resume */}
-      <section id="resume" className="py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+      <section id="resume" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {[
-              audienceTracks.engineeringLeaders,
               audienceTracks.businessClients,
+              audienceTracks.engineeringLeaders,
             ].map((track) => (
               <div
                 key={track.eyebrow}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-card p-7"
+                className="flex flex-col justify-between rounded-[28px] border border-border bg-card p-8"
               >
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">
                     {track.eyebrow}
                   </p>
-                  <h3 className="mt-2 font-heading text-2xl font-semibold tracking-tight text-foreground">
+                  <h3 className="mt-2.5 font-editorial text-3xl text-foreground">
                     {track.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
                     {track.summary}
                   </p>
-                  <ul className="mt-5 space-y-2.5">
+                  <ul className="mt-6 space-y-2.5 border-t border-border pt-5">
                     {track.points.map((point) => (
                       <li
                         key={point}
@@ -180,7 +157,7 @@ export default function AboutPage() {
                 <div className="mt-7">
                   <Link
                     href={track.ctaHref}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-brand"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
                   >
                     {track.ctaLabel}
                     <ArrowRight className="size-4" />
@@ -190,23 +167,23 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl border border-border bg-surface/65 p-7 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-[28px] border border-brand-border/80 bg-brand-soft/65 p-8 sm:flex-row sm:items-center">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
-                Curriculum Vitae
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+                For Recruiters &amp; Teams
               </p>
-              <h3 className="mt-1.5 font-heading text-xl font-semibold text-foreground">
-                Ready to share my resume directly?
+              <h3 className="mt-1.5 font-editorial text-3xl text-foreground">
+                Looking for my full resume?
               </h3>
-              <p className="mt-1 text-sm text-ink-secondary">
-                {siteConfig.resumeUpdatedLabel}
+              <p className="mt-1.5 text-sm text-ink-secondary">
+                Reach out for a tailored PDF resume or to arrange an introductory call.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <InlineResumeButton label="Open Resume Summary" variant="primary" />
+              <InlineResumeButton label="Request Resume" variant="primary" />
               <Link
                 href="/contact"
-                className="inline-flex h-11 items-center rounded-lg border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                className="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 text-sm font-medium text-foreground transition-colors hover:bg-surface"
               >
                 Get in touch
               </Link>

@@ -3,13 +3,13 @@ import { siteConfig } from "@/lib/data/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.name} — ${siteConfig.role}`,
+    name: `${siteConfig.name} — Software Engineer & Technology Consultant`,
     short_name: siteConfig.monogram,
     description: siteConfig.intro,
     start_url: "/",
     display: "standalone",
-    background_color: "#fcfcfd",
-    theme_color: "#4f46e5",
+    background_color: "#faf8f4",
+    theme_color: "#14534a",
     icons: [
       {
         src: "/icon.svg",

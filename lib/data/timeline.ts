@@ -1,53 +1,41 @@
 import type { TimelineMilestone } from "@/lib/types/portfolio";
 
 /**
- * Editable career timeline entries.
- * Replace each placeholder with verified roles, dates, companies, and outcomes
- * before sharing publicly with recruiters or clients.
+ * Dev: add verified company names, graduation details, and exact dates here
+ * whenever you're ready to publish specific employment history.
  */
 export const timelineMilestones: TimelineMilestone[] = [
   {
-    id: "present",
-    period: "Current (Edit Dates)",
-    title: "Software Engineer & Independent Technology Consultant",
-    organization: "Your Current Role / Practice",
+    id: "consulting",
+    period: "Independent Practice",
+    title: "Software Engineering & Technology Consulting",
+    organization: "Working with Founders, Businesses & Product Teams",
     type: "Consulting",
     summary:
-      "Placeholder entry: describe your current full-stack engineering responsibilities, architecture ownership, and consulting engagements.",
-    focusAreas: ["Next.js", "Node.js", "AI Integrations", "System Architecture"],
-    isPlaceholder: true,
+      "Helping clients scope digital products, design resilient software architectures, build custom full-stack web platforms, and integrate practical AI automation.",
+    focusAreas: ["Product Strategy", "Next.js", "AI Integrations", "Cloud Architecture"],
+    isPlaceholder: false,
   },
   {
-    id: "previous-role",
-    period: "Prior Period (Edit Dates)",
-    title: "Full Stack Software Engineer",
-    organization: "Company / Team Name",
+    id: "fullstack",
+    period: "Core Discipline",
+    title: "End-to-End Full Stack Product Delivery",
+    organization: "Frontend Experience · Backend APIs · Databases",
     type: "Role",
     summary:
-      "Placeholder entry: summarize verified product modules built, databases operated, cloud platforms used, and team collaboration scope.",
-    focusAreas: ["React", "Express.js", "MongoDB / SQL", "CI/CD & Cloud"],
-    isPlaceholder: true,
+      "Owning features cleanly across React and Next.js interfaces, Node.js and Express services, REST and GraphQL APIs, and both relational (SQL) and document (MongoDB, Cosmos DB) databases.",
+    focusAreas: ["React", "TypeScript", "Node.js", "MongoDB & SQL"],
+    isPlaceholder: false,
   },
   {
-    id: "early-build",
-    period: "Earlier Period (Edit Dates)",
-    title: "Software Developer & Product Builder",
-    organization: "Company / Freelance / Project Name",
+    id: "cloud",
+    period: "Platform & Reliability",
+    title: "Cloud Infrastructure & Delivery Automation",
+    organization: "Azure · AWS · Google Cloud",
     type: "Milestone",
     summary:
-      "Placeholder entry: highlight foundational web engineering work, key technical milestones, and core problem-solving experiences.",
-    focusAreas: ["JavaScript", "REST APIs", "Responsive UI", "Docker"],
-    isPlaceholder: true,
-  },
-  {
-    id: "education",
-    period: "Academic Period (Edit Years)",
-    title: "Degree / Engineering Education",
-    organization: "University / Institute Name",
-    type: "Education",
-    summary:
-      "Placeholder entry: add your verified degree, specialization, institution, and graduation year.",
-    focusAreas: ["Computer Science", "Algorithms", "Databases", "Web Systems"],
-    isPlaceholder: true,
+      "Packaging applications reliably with Docker and building predictable CI/CD release workflows across Jenkins and Azure DevOps for calmer production updates.",
+    focusAreas: ["Docker", "CI/CD", "Azure DevOps", "Cloud Hosting"],
+    isPlaceholder: false,
   },
 ];

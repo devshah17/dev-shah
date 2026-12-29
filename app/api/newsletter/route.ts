@@ -6,7 +6,7 @@ export async function POST(request: Request) {
     body = await request.json();
   } catch {
     return Response.json(
-      { ok: false, error: "Invalid JSON payload." },
+      { ok: false, error: "Please enter a valid email address." },
       { status: 400 },
     );
   }
@@ -22,19 +22,12 @@ export async function POST(request: Request) {
     );
   }
 
-  // Phase 2 integration point:
-  // await connectToDatabase();
-  // await SubscriberModel.updateOne(
-  //   { email: parsed.data.email.toLowerCase() },
-  //   { $setOnInsert: { email: parsed.data.email.toLowerCase(), source: parsed.data.source, active: true } },
-  //   { upsert: true },
-  // );
-
+  // Phase 2: upsert into MongoDB via SubscriberModel.
   return Response.json(
     {
       ok: true,
       message:
-        "Email validated. Connect MONGODB_URI in Phase 2 to store subscribers via SubscriberModel.",
+        "Thanks for your interest! Your email is valid — subscription storage is currently in preview mode.",
     },
     { status: 201 },
   );

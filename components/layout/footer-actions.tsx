@@ -10,7 +10,7 @@ export function BackToTopButton({ className }: { className?: string }) {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-foreground/25 hover:text-foreground",
+        "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-foreground/25 hover:text-foreground",
         className,
       )}
     >
@@ -26,16 +26,16 @@ export function FooterResumeButton() {
     <button
       type="button"
       onClick={openResume}
-      className="inline-flex cursor-pointer items-center gap-1.5 text-sm text-ink-secondary transition-colors hover:text-foreground"
+      className="inline-flex cursor-pointer items-center gap-1.5 text-sm text-ink-secondary transition-colors hover:text-brand"
     >
       <Download className="size-3.5" />
-      Resume / Profile PDF
+      Request Resume
     </button>
   );
 }
 
 export function InlineResumeButton({
-  label = "Download Resume",
+  label = "Request Resume",
   variant = "secondary",
   className,
 }: {
@@ -64,14 +64,14 @@ export function InlineResumeButton({
       type="button"
       onClick={openResume}
       className={cn(
-        "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         variant === "primary"
-          ? "bg-primary text-primary-foreground hover:bg-primary/90"
-          : "border border-border bg-card text-foreground hover:border-foreground/25 hover:bg-muted/70",
+          ? "bg-brand text-brand-foreground hover:opacity-92"
+          : "border border-border bg-card text-foreground hover:border-brand-border hover:bg-brand-soft/60",
         className,
       )}
     >
-      <Download className="size-4" strokeWidth={1.75} />
+      <FileText className="size-4" strokeWidth={1.75} />
       {label}
     </button>
   );

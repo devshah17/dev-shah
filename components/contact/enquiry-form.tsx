@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { enquirySchema, type EnquiryInput } from "@/lib/validation/schemas";
 
 const SERVICE_OPTIONS: EnquiryInput["service"][] = [
@@ -76,7 +76,7 @@ export function EnquiryForm() {
       }
       setFieldErrors(nextErrors);
       setStatus("error");
-      setServerMessage("Please review the highlighted fields below.");
+      setServerMessage("Please review the highlighted fields before sending.");
       return;
     }
 
@@ -94,56 +94,54 @@ export function EnquiryForm() {
         ok: boolean;
         message?: string;
         error?: string;
-        referenceId?: string;
         fields?: Record<string, string>;
       };
 
       if (!response.ok || !payload.ok) {
         setStatus("error");
         setFieldErrors(payload.fields ?? {});
-        setServerMessage(payload.error ?? "Unable to submit enquiry right now.");
+        setServerMessage(payload.error ?? "Please double-check your details and try again.");
         return;
       }
 
       setStatus("success");
       setServerMessage(
         payload.message ??
-          "Enquiry payload validated successfully. Connect MongoDB + Resend in Phase 2 to persist leads and dispatch email notifications.",
+          "Thank you for reaching out. Your enquiry has been received.",
       );
       setForm(INITIAL_FORM);
     } catch {
       setStatus("error");
-      setServerMessage("Network error while validating enquiry. Please try again.");
+      setServerMessage("We couldn't submit your message just now. Please try again.");
     }
   }
 
   const inputClass =
-    "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/25";
-  const labelClass = "mb-1.5 block text-xs font-medium text-foreground";
+    "h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/20";
+  const labelClass = "mb-1.5 block text-xs font-semibold text-foreground";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-3xl border border-border bg-card p-6 sm:p-8"
+      className="space-y-5 rounded-[28px] border border-border bg-card p-7 sm:p-9"
       noValidate
     >
-      <div className="border-b border-border pb-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
-          Consulting &amp; Opportunity Intake
+      <div className="border-b border-border pb-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brass">
+          Project or Role Inquiry
         </p>
-        <h2 className="mt-1.5 font-heading text-2xl font-semibold tracking-tight text-foreground">
-          Share your project or role details
+        <h2 className="mt-1.5 font-editorial text-3xl text-foreground">
+          Tell me a little about what you&apos;re building
         </h2>
-        <p className="mt-1 text-xs text-ink-muted">
-          Validated client- and server-side with Zod. Phase 2 wires MongoDB lead
-          storage and Resend email alerts.
+        <p className="mt-1.5 text-sm text-ink-muted">
+          Whether it&apos;s a new product, consulting engagement, or engineering role.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="enquiry-name" className={labelClass}>
-            Name <span className="text-brand">*</span>
+            Your Name <span className="text-brand">*</span>
           </label>
           <input
             id="enquiry-name"
@@ -151,7 +149,7 @@ export function EnquiryForm() {
             required
             value={form.name}
             onChange={(event) => updateField("name", event.target.value)}
-            placeholder="Your full name"
+            placeholder="Alex Morgan"
             className={inputClass}
           />
           {fieldErrors.name ? (
@@ -161,7 +159,7 @@ export function EnquiryForm() {
 
         <div>
           <label htmlFor="enquiry-company" className={labelClass}>
-            Company / Organization
+            Company / Team
           </label>
           <input
             id="enquiry-company"
@@ -177,7 +175,7 @@ export function EnquiryForm() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="enquiry-email" className={labelClass}>
-            Email <span className="text-brand">*</span>
+            Work or Personal Email <span className="text-brand">*</span>
           </label>
           <input
             id="enquiry-email"
@@ -195,23 +193,23 @@ export function EnquiryForm() {
 
         <div>
           <label htmlFor="enquiry-phone" className={labelClass}>
-            Phone / WhatsApp
+            Phone or WhatsApp
           </label>
           <input
             id="enquiry-phone"
             type="tel"
             value={form.phone}
             onChange={(event) => updateField("phone", event.target.value)}
-            placeholder="Optional (with country code)"
+            placeholder="Optional"
             className={inputClass}
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="sm:col-span-1">
+        <div>
           <label htmlFor="enquiry-service" className={labelClass}>
-            Service / Topic <span className="text-brand">*</span>
+            How Can I Help? <span className="text-brand">*</span>
           </label>
           <select
             id="enquiry-service"
@@ -231,7 +229,7 @@ export function EnquiryForm() {
 
         <div>
           <label htmlFor="enquiry-budget" className={labelClass}>
-            Budget Range
+            Estimated Budget
           </label>
           <select
             id="enquiry-budget"
@@ -251,7 +249,7 @@ export function EnquiryForm() {
 
         <div>
           <label htmlFor="enquiry-timeline" className={labelClass}>
-            Timeline
+            Target Timeline
           </label>
           <select
             id="enquiry-timeline"
@@ -272,7 +270,7 @@ export function EnquiryForm() {
 
       <div>
         <label htmlFor="enquiry-description" className={labelClass}>
-          Project / Role Description <span className="text-brand">*</span>
+          How Can We Work Together? <span className="text-brand">*</span>
         </label>
         <textarea
           id="enquiry-description"
@@ -280,8 +278,8 @@ export function EnquiryForm() {
           required
           value={form.description}
           onChange={(event) => updateField("description", event.target.value)}
-          placeholder="Outline your goals, current stack or product stage, key deliverables, or role details..."
-          className="w-full resize-y rounded-lg border border-input bg-background p-3 text-sm text-foreground outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/25"
+          placeholder="Share your goals, product stage, role overview, or any context that would help me prepare a useful reply..."
+          className="w-full resize-y rounded-xl border border-input bg-background p-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/20"
         />
         {fieldErrors.description ? (
           <p className="mt-1 text-xs text-destructive">
@@ -291,7 +289,7 @@ export function EnquiryForm() {
       </div>
 
       {status === "success" ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs leading-relaxed text-emerald-800 dark:text-emerald-300">
+        <div className="flex items-start gap-2.5 rounded-2xl border border-brand-border bg-brand-soft p-4 text-sm leading-relaxed text-brand">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
           <span>{serverMessage}</span>
         </div>
@@ -303,17 +301,17 @@ export function EnquiryForm() {
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-        <p className="text-[11px] text-ink-muted">
-          Endpoint: <code className="font-mono">POST /api/enquiries</code>
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <p className="text-xs text-ink-muted">
+          Your information stays private and is never shared.
         </p>
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-92 disabled:opacity-60"
         >
-          <Send className="size-4" />
-          {status === "submitting" ? "Sending..." : "Submit Enquiry"}
+          {status === "submitting" ? "Sending..." : "Send Enquiry"}
+          <ArrowRight className="size-4" />
         </button>
       </div>
     </form>

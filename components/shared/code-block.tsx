@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Terminal } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface CodeBlockProps {
@@ -34,16 +34,15 @@ export function CodeBlock({
   return (
     <figure
       className={cn(
-        "overflow-hidden rounded-xl border border-border bg-[#0E1015] text-zinc-100",
+        "overflow-hidden rounded-2xl border border-border bg-[#17211E] text-[#F2EFE9]",
         className,
       )}
     >
-      <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-2.5">
-        <div className="flex items-center gap-2 font-mono text-xs text-zinc-300">
-          <Terminal className="size-3.5 text-indigo-400" strokeWidth={1.75} />
-          <span>{filename}</span>
+      <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] px-4 py-2.5">
+        <div className="flex items-center gap-2 text-xs text-[#C7D1CD]">
+          <span className="font-medium">{filename}</span>
           {language ? (
-            <span className="rounded bg-white/[0.07] px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-zinc-400">
+            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#B6C2BD]">
               {language}
             </span>
           ) : null}
@@ -52,11 +51,11 @@ export function CodeBlock({
           type="button"
           onClick={handleCopy}
           aria-label={`Copy ${filename}`}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/10 px-2 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-[#E5E0D6] transition-colors hover:bg-white/10"
         >
           {copied ? (
             <>
-              <Check className="size-3 text-emerald-400" />
+              <Check className="size-3 text-[#7FD3C4]" />
               Copied
             </>
           ) : (
@@ -67,11 +66,11 @@ export function CodeBlock({
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto p-4 font-mono text-[12.5px] leading-relaxed text-zinc-200">
+      <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-relaxed text-[#EBE7DF]">
         <code>{code}</code>
       </pre>
       {caption ? (
-        <figcaption className="border-t border-white/10 bg-white/[0.02] px-4 py-2 text-xs text-zinc-400">
+        <figcaption className="border-t border-white/10 bg-white/[0.02] px-4 py-2.5 text-xs text-[#AEBAB5]">
           {caption}
         </figcaption>
       ) : null}

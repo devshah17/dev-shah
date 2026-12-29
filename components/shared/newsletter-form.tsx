@@ -46,12 +46,12 @@ export function NewsletterForm({
       setStatus("success");
       setMessage(
         payload.message ??
-          "Validated! Connect MongoDB in Phase 2 to store subscribers permanently.",
+          "Thank you for subscribing. I'll share occasional practical essays on product engineering and technology.",
       );
       setEmail("");
     } catch {
       setStatus("error");
-      setMessage("Unable to submit right now. Please try again.");
+      setMessage("Unable to submit right now. Please try again in a moment.");
     }
   }
 
@@ -67,7 +67,7 @@ export function NewsletterForm({
       >
         <label className="relative flex-1">
           <span className="sr-only">Email address</span>
-          <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
+          <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
           <input
             type="email"
             required
@@ -77,21 +77,21 @@ export function NewsletterForm({
               if (status === "error") setStatus("idle");
             }}
             placeholder="you@company.com"
-            className="h-10 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-sm text-foreground outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/25"
+            className="h-11 w-full rounded-full border border-input bg-background pl-10 pr-4 text-sm text-foreground outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/20"
           />
         </label>
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+          className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-brand px-5 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-92 disabled:opacity-60"
         >
-          {status === "submitting" ? "Validating..." : "Subscribe"}
+          {status === "submitting" ? "Joining..." : "Subscribe"}
           <ArrowRight className="size-3.5" />
         </button>
       </form>
 
       {status === "success" ? (
-        <p className="mt-2.5 flex items-start gap-1.5 text-xs text-emerald-700 dark:text-emerald-400">
+        <p className="mt-3 flex items-start gap-2 text-xs text-brand">
           <CheckCircle2 className="mt-0.5 size-3.5 shrink-0" />
           <span>{message}</span>
         </p>
@@ -102,8 +102,8 @@ export function NewsletterForm({
       ) : null}
 
       {status === "idle" ? (
-        <p className="mt-2 text-[11px] text-ink-muted">
-          No spam. Validated via <code className="font-mono">/api/newsletter</code> (Phase 2 wires MongoDB persistence).
+        <p className="mt-2.5 text-xs text-ink-muted">
+          Thoughtful essays on building better software. Zero spam, unsubscribe anytime.
         </p>
       ) : null}
     </div>

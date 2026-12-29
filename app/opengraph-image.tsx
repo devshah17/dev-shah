@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/data/site";
 
-export const alt = `${siteConfig.name} — ${siteConfig.role}`;
+export const alt = `${siteConfig.name} — Software Engineer & Technology Consultant`;
 export const size = {
   width: 1200,
   height: 630,
@@ -18,9 +18,9 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "72px",
-          background: "#0B0C0F",
-          color: "#FAFAFA",
+          padding: "76px",
+          background: "#FAF8F4",
+          color: "#181715",
           fontFamily: "sans-serif",
         }}
       >
@@ -31,61 +31,56 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "16px",
-            }}
-          >
+          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
             <div
               style={{
                 width: "56px",
                 height: "56px",
-                borderRadius: "12px",
-                border: "1px solid rgba(255,255,255,0.18)",
-                background: "#13161E",
+                borderRadius: "14px",
+                background: "#14534A",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "24px",
+                fontSize: "22px",
                 fontWeight: 700,
-                color: "#818CF8",
+                color: "#FAF8F4",
               }}
             >
               DS
             </div>
             <div
               style={{
-                fontSize: "20px",
-                color: "#A1A1AA",
-                letterSpacing: "0.08em",
+                fontSize: "19px",
+                color: "#4A4842",
+                letterSpacing: "0.01em",
               }}
             >
-              {siteConfig.role}
+              Software Engineer | Full Stack Developer | Technology Consultant
             </div>
           </div>
           <div
             style={{
-              padding: "10px 18px",
+              padding: "10px 20px",
               borderRadius: "999px",
-              border: "1px solid rgba(129,140,248,0.35)",
-              background: "rgba(99,102,241,0.14)",
-              color: "#A5B4FC",
-              fontSize: "18px",
+              border: "1px solid #C6DDD8",
+              background: "#EBF3F1",
+              color: "#14534A",
+              fontSize: "17px",
+              fontWeight: 600,
             }}
           >
-            {siteConfig.location}
+            Open for Consulting &amp; Roles
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div
             style={{
-              fontSize: "84px",
+              fontSize: "88px",
               fontWeight: 700,
-              letterSpacing: "-0.04em",
-              lineHeight: 1.02,
+              letterSpacing: "-0.03em",
+              lineHeight: 1.0,
+              color: "#141413",
             }}
           >
             {siteConfig.name}
@@ -93,9 +88,9 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "30px",
-              color: "#D4D4D8",
-              maxWidth: "920px",
-              lineHeight: 1.35,
+              color: "#4A4842",
+              maxWidth: "900px",
+              lineHeight: 1.38,
             }}
           >
             {siteConfig.headline}
@@ -107,19 +102,17 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.12)",
+            borderTop: "1px solid #E4DFD5",
             paddingTop: "24px",
-            fontSize: "19px",
-            color: "#A1A1AA",
+            fontSize: "18px",
+            color: "#737067",
           }}
         >
-          <div>Next.js · React · TypeScript · Node.js · MongoDB · SQL</div>
-          <div style={{ color: "#818CF8" }}>Cloud · DevOps · AI Systems</div>
+          <div>Web Platforms · Product Engineering · AI &amp; Cloud Solutions</div>
+          <div style={{ color: "#14534A", fontWeight: 600 }}>India · Working Worldwide</div>
         </div>
       </div>
     ),
-    {
-      ...size,
-    },
+    { ...size },
   );
 }

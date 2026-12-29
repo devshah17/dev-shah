@@ -1,107 +1,76 @@
 import type { InsightArticle, InsightCategory } from "@/lib/types/portfolio";
 
 export const insightCategories: InsightCategory[] = [
-  "JavaScript & TypeScript",
-  "React & Next.js",
-  "Node.js & Backend Engineering",
+  "Software Architecture",
+  "AI Engineering",
   "System Design",
   "Cloud & DevOps",
-  "AI Engineering",
-  "Software Architecture",
+  "React & Next.js",
+  "Node.js & Backend Engineering",
+  "JavaScript & TypeScript",
   "Engineering Experiences",
 ];
 
-/**
- * Starter editorial articles demonstrating the Insights publishing format.
- * Replace or manage dynamically via the Phase 2 Blog CMS (/admin/blogs).
- */
 export const insights: InsightArticle[] = [
   {
-    slug: "architecting-nextjs-app-router-for-scale",
-    title: "Designing Clean Server and Client Boundaries in the Next.js App Router",
+    slug: "five-architecture-questions-before-building-v1",
+    title: "Five Questions Every Founder Should Answer Before Building v1",
     subtitle:
-      "A practical mental model for keeping bundles lean, caching intentional, and interactive UI crisp without fighting the framework.",
+      "How a brief clarity session saves weeks of costly rework and aligns product vision with realistic engineering delivery.",
     excerpt:
-      "How to decide where 'use client' belongs, structure typed data loaders, and combine static shells with focused streaming boundaries.",
-    category: "React & Next.js",
-    tags: ["Next.js", "React", "TypeScript", "Architecture"],
+      "Before writing a single line of software, clarifying core workflows, user roles, integrations, and maintenance ownership sets every launch up for calm momentum.",
+    category: "Software Architecture",
+    tags: ["Product Strategy", "Architecture", "Founders"],
     publishedAt: "2026-12-12",
-    readingTime: "7 min read",
+    readingTime: "5 min read",
     featured: true,
     status: "published",
     coverVariant: "indigo-grid",
     author: {
       name: "Dev Shah",
-      role: "Software Engineer · Technology Consultant",
+      role: "Software Engineer & Technology Consultant",
     },
     seo: {
-      title: "Server and Client Boundaries in Next.js App Router",
+      title: "Five Questions Before Building Software v1",
       description:
-        "Practical patterns for React Server Components, caching, and bundle discipline in Next.js App Router applications.",
+        "A practical discovery checklist helping founders and leaders turn product ideas into durable software roadmaps.",
     },
     blocks: [
       {
         type: "paragraph",
-        text: "Teams adopting the App Router often treat 'use client' as a quick escape hatch when a hook error appears. Placed too high in the tree, it silently pulls data-formatting utilities, icons, and entire layout branches into the browser bundle.",
+        text: "Jumping directly into development feels productive in week one—yet unexamined assumptions about customer workflows, user permissions, or external dependencies almost always resurface later as expensive detours.",
       },
       {
         type: "heading",
-        id: "push-interactivity-to-the-leaves",
-        text: "Push interactivity to the leaves",
-      },
-      {
-        type: "paragraph",
-        text: "Start every route as a Server Component. Keep layouts, editorial copy, SEO metadata, and data fetching on the server. Extract only the interactive control—a filter bar, theme toggle, modal trigger, or command palette—into a focused Client Component.",
-      },
-      {
-        type: "callout",
-        title: "Rule of thumb",
-        text: "If a component only renders props and links, it belongs on the server. Pass serialized props down and keep state local to the smallest interactive wrapper.",
-      },
-      {
-        type: "heading",
-        id: "design-explicit-data-contracts",
-        text: "Keep data access behind domain modules",
+        id: "start-with-the-core-journey",
+        text: "Start with the single workflow that matters most",
       },
       {
         type: "list",
         items: [
-          "Return plain serializable objects from data loaders rather than raw ORM documents.",
-          "Co-locate Zod schemas with API route handlers so client forms and server validation share one contract.",
-          "Wrap genuinely request-specific data in focused Suspense boundaries so static shells paint immediately.",
+          "What single task must feel effortless for your customer on day one?",
+          "Who needs access—customers, staff, partners, or admins—and what can each role change?",
+          "Which third-party services (payments, email, AI, booking) sit on the critical path?",
+          "Where will the platform live, and how will backups and updates stay safe?",
+          "Who will operate and grow the codebase six months after launch?",
         ],
       },
       {
-        type: "code",
-        filename: "lib/data/get-project.ts",
-        language: "typescript",
-        code: `import { cache } from "react";
-import { projects } from "@/lib/data/projects";
-
-export const getProject = cache(async (slug: string) => {
-  return projects.find((project) => project.slug === slug) ?? null;
-});`,
-      },
-      {
-        type: "heading",
-        id: "closing-note",
-        text: "Clarity compounds across releases",
-      },
-      {
-        type: "paragraph",
-        text: "Good App Router architecture is rarely flashy. By keeping data boundaries typed, interactive islands small, and caching explicit, pages stay fast and new engineers can trace where code executes in seconds.",
+        type: "callout",
+        title: "Practical takeaway",
+        text: "Two crisp pages of alignment before kickoff prevent months of unnecessary complexity—giving both founders and engineers a shared definition of success.",
       },
     ],
   },
   {
     slug: "structured-outputs-for-production-ai-features",
-    title: "Making LLM Integrations Reliable with Structured Output Contracts",
+    title: "Turning AI Demos Into Dependable Customer-Facing Products",
     subtitle:
-      "Why product interfaces should validate AI responses at the boundary rather than trusting raw prose.",
+      "Why reliable validation, thoughtful loading states, and clear fallbacks matter more than chasing the newest prompt trick.",
     excerpt:
-      "Patterns for pairing OpenAI and Gemini APIs with runtime schemas, graceful fallbacks, and latency-aware UX.",
+      "How thoughtful product engineering transforms OpenAI and Gemini integrations from fragile experiments into features your customers genuinely trust.",
     category: "AI Engineering",
-    tags: ["AI Engineering", "OpenAI API", "Gemini API", "Zod"],
+    tags: ["AI Strategy", "OpenAI API", "Gemini API", "Product UX"],
     publishedAt: "2026-11-28",
     readingTime: "6 min read",
     featured: false,
@@ -109,248 +78,192 @@ export const getProject = cache(async (slug: string) => {
     coverVariant: "charcoal-node",
     author: {
       name: "Dev Shah",
-      role: "Software Engineer · Technology Consultant",
+      role: "Software Engineer & Technology Consultant",
     },
     seo: {
-      title: "Structured Outputs for Reliable AI Features",
+      title: "Building Dependable AI Product Features",
       description:
-        "How runtime schema validation and clean fallback UX turn generative AI demos into dependable product features.",
+        "Practical patterns that turn generative AI demos into trustworthy customer-facing workflows.",
     },
     blocks: [
       {
         type: "paragraph",
-        text: "A prompt that works in a notebook is only half the engineering job. Once real users enter messy text, rate limits trigger, or a model omits an optional key, fragile string parsing turns straight into broken screens.",
+        text: "Impressive AI prototypes take an afternoon. Dependable AI products—the kind paying customers trust every day—require structured contracts, calm progress feedback, and honest fallback flows whenever an external model slows down.",
       },
       {
         type: "heading",
-        id: "treat-llms-as-untrusted-io",
-        text: "Treat model output like any external API",
+        id: "treat-ai-as-product-infrastructure",
+        text: "Design around real user confidence",
       },
       {
-        type: "paragraph",
-        text: "Every external HTTP payload deserves runtime validation, and LLM output is no exception. Define an explicit Zod schema representing the UI state you actually know how to render, validate immediately on the server, and log schema mismatches separately from transport failures.",
+        type: "list",
+        items: [
+          "Validate every AI response into a predictable structure before showing it to users.",
+          "Show clear step-by-step progress rather than leaving customers guessing behind a spinner.",
+          "Always preserve user edits and offer effortless one-click retries.",
+        ],
       },
       {
         type: "code",
-        filename: "lib/validate-ai-response.ts",
+        filename: "validate-response.ts",
         language: "typescript",
         code: `import { z } from "zod";
 
 const ActionSummarySchema = z.object({
   headline: z.string().min(4).max(120),
   steps: z.array(z.string().min(2)).min(1).max(6),
-  confidence: z.enum(["high", "medium", "low"]),
-});
-
-export function parseSummary(raw: unknown) {
-  return ActionSummarySchema.safeParse(raw);
-}`,
-      },
-      {
-        type: "heading",
-        id: "design-honest-fallback-states",
-        text: "Design honest fallback states",
-      },
-      {
-        type: "list",
-        items: [
-          "Show progressive stages while waiting rather than a blank frozen button.",
-          "Offer one-click retry with preserved user input if an API times out.",
-          "Always keep critical user edits reversible and separate from generated drafts.",
-        ],
+});`,
       },
     ],
   },
   {
     slug: "choosing-sql-vs-mongodb-for-product-teams",
-    title: "Choosing Between PostgreSQL, MySQL, MongoDB, and Cosmos DB",
+    title: "Choosing the Right Database for a Growing Business Platform",
     subtitle:
-      "Match database semantics to actual access patterns rather than hype or habit.",
+      "A clear, jargon-free guide to weighing PostgreSQL, MySQL, MongoDB, and Cosmos DB around your real product needs.",
     excerpt:
-      "A concise trade-off guide covering relational integrity, document flexibility, and operational overhead when scoping new platforms.",
+      "Match data storage to how your business actually reads, filters, and reports information—not industry hype or guesswork.",
     category: "System Design",
-    tags: ["MongoDB", "PostgreSQL", "MySQL", "Cosmos DB"],
+    tags: ["System Design", "SQL", "MongoDB", "Cloud"],
     publishedAt: "2026-11-06",
-    readingTime: "8 min read",
+    readingTime: "7 min read",
     featured: false,
     status: "published",
     coverVariant: "slate-flow",
     author: {
       name: "Dev Shah",
-      role: "Software Engineer · Technology Consultant",
+      role: "Software Engineer & Technology Consultant",
     },
     seo: {
-      title: "SQL vs MongoDB vs Cosmos DB: Practical Trade-offs",
+      title: "SQL vs MongoDB vs Cosmos DB for Product Teams",
       description:
-        "How to evaluate relational and document databases based on consistency needs, query shapes, and team workflow.",
+        "How to evaluate relational and document databases around business consistency, reporting, and growth.",
     },
     blocks: [
       {
         type: "paragraph",
-        text: "Database debates often collapse into slogans. In consulting engagements, the right answer usually falls out quickly once you map the real queries, transactional boundaries, and how frequently the data shape changes.",
+        text: "Picking the right database rarely comes down to which logo is trendier. It becomes straightforward as soon as you examine the five screens and reports your customers rely on most.",
       },
       {
         type: "heading",
         id: "when-relational-wins",
-        text: "When relational databases shine",
+        text: "Where relational databases excel",
       },
       {
         type: "paragraph",
-        text: "Financial ledgers, vehicle inventories with complex multi-facet filters, and strongly normalized reporting platforms benefit enormously from PostgreSQL or MySQL foreign keys, constraints, and predictable joins.",
+        text: "Financial ledgers, vehicle inventories, booking systems, and detailed analytics benefit greatly from PostgreSQL or MySQL guarantees, structured filtering, and reliable cross-table reporting.",
       },
       {
         type: "heading",
         id: "when-document-stores-fit",
-        text: "When document databases are the right fit",
+        text: "Where flexible document stores shine",
       },
       {
         type: "paragraph",
-        text: "CMS content blocks, evolving product configurations, AI session transcripts, and self-contained aggregate documents fit naturally inside MongoDB or Cosmos DB—especially when reads fetch an entire entity by slug or ID.",
-      },
-      {
-        type: "callout",
-        title: "Architecture check",
-        text: "Before finalizing a schema, write down the top five queries your app will execute on every page load. Optimize modeling and indexes for those reads first.",
+        text: "Editorial content, evolving service catalogs, and AI conversation threads map naturally into MongoDB or Cosmos DB—letting product teams iterate quickly without brittle migrations.",
       },
     ],
   },
   {
-    slug: "pragmatic-cicd-for-small-engineering-teams",
-    title: "Pragmatic CI/CD Pipelines That Teams Actually Maintain",
+    slug: "architecting-nextjs-app-router-for-scale",
+    title: "Keeping Modern Web Platforms Fast as Your Product Grows",
     subtitle:
-      "Fast feedback, reproducible Docker builds, and clean promotion stages without over-engineering infrastructure.",
+      "Thoughtful rendering boundaries and lean client bundles directly shape customer satisfaction and search visibility.",
     excerpt:
-      "A blueprint for pairing Docker with Azure DevOps or Jenkins so deployments stay boring, auditable, and easy to roll back.",
-    category: "Cloud & DevOps",
-    tags: ["Docker", "CI/CD", "Azure DevOps", "Jenkins"],
+      "Practical engineering discipline behind snappy React and Next.js experiences that convert visitors on both fast laptops and mobile networks.",
+    category: "React & Next.js",
+    tags: ["Next.js", "React", "Performance", "UX"],
     publishedAt: "2026-10-19",
-    readingTime: "5 min read",
+    readingTime: "6 min read",
     featured: false,
     status: "published",
     coverVariant: "mono-layers",
     author: {
       name: "Dev Shah",
-      role: "Software Engineer · Technology Consultant",
+      role: "Software Engineer & Technology Consultant",
     },
     seo: {
-      title: "Pragmatic CI/CD Pipelines for Product Teams",
+      title: "Keeping Modern Next.js Platforms Fast",
       description:
-        "How to structure Docker builds, automated quality gates, and environment promotion cleanly.",
+        "How clean server and client boundaries sustain speed, SEO, and smooth interaction as web products expand.",
     },
     blocks: [
       {
         type: "paragraph",
-        text: "The best deployment pipeline is the one your team trusts on a Friday afternoon—and understands completely when something fails at 9 AM. Complexity for its own sake slows down shipping.",
+        text: "Speed is a product feature. Visitors judge credibility within seconds, and heavy client-side pages erode both conversion rates and search rankings as features accumulate.",
       },
       {
-        type: "heading",
-        id: "four-essential-gates",
-        text: "Start with four essential gates",
-      },
-      {
-        type: "list",
-        items: [
-          "Type checking and lint validation on every pull request.",
-          "Deterministic production build inside a pinned Docker image or runtime.",
-          "Isolated environment variables injected per stage, never baked into images.",
-          "A documented, repeatable rollback path pointing at the prior immutable artifact.",
-        ],
-      },
-      {
-        type: "paragraph",
-        text: "Once those four steps are rock solid across Azure DevOps, Jenkins, or managed cloud pipelines, you can layer canary checks, smoke tests, and telemetry alerts as traffic genuinely demands them.",
+        type: "callout",
+        title: "Core habit",
+        text: "Keep content, navigation, and metadata lightweight on the server, reserving interactive JavaScript strictly for the controls customers actually tap, filter, or submit.",
       },
     ],
   },
   {
-    slug: "designing-apis-that-survive-product-pivots",
-    title: "Designing Node.js API Contracts That Survive Product Pivots",
+    slug: "pragmatic-cicd-for-small-engineering-teams",
+    title: "Calm Software Releases: Why Delivery Discipline Wins Trust",
     subtitle:
-      "Explicit envelopes, validation layers, and backward-compatible evolution across REST and GraphQL.",
+      "Repeatable deployments across Docker, Jenkins, and Azure DevOps let teams ship improvements weekly without stressful late nights.",
     excerpt:
-      "How disciplined boundaries inside Express and Node.js services prevent small feature changes from rippling unpredictably.",
-    category: "Node.js & Backend Engineering",
-    tags: ["Node.js", "Express.js", "REST APIs", "GraphQL"],
+      "How lean automation and clean staging checks help small product teams move faster while protecting customer reliability.",
+    category: "Cloud & DevOps",
+    tags: ["Cloud", "DevOps", "Docker", "Reliability"],
     publishedAt: "2026-10-02",
-    readingTime: "6 min read",
+    readingTime: "5 min read",
     featured: false,
     status: "published",
     coverVariant: "indigo-grid",
     author: {
       name: "Dev Shah",
-      role: "Software Engineer · Technology Consultant",
+      role: "Software Engineer & Technology Consultant",
     },
     seo: {
-      title: "Designing Resilient Node.js API Contracts",
+      title: "Calm Software Releases with Pragmatic DevOps",
       description:
-        "Practical patterns for validation, error envelopes, and clean domain layering in Node.js backends.",
+        "Building repeatable container builds, staging checks, and safe rollbacks without unnecessary cloud sprawl.",
     },
     blocks: [
       {
         type: "paragraph",
-        text: "Early-stage products change shape constantly. Putting business logic straight inside route handlers makes every tweak risky because HTTP parsing, validation, and database queries become tangled together.",
+        text: "A great launch is only the starting line. Businesses win trust by shipping steady improvements cleanly—without manual guesswork or risky Friday rollouts.",
       },
       {
-        type: "heading",
-        id: "separate-transport-from-domain",
-        text: "Separate HTTP transport from domain services",
-      },
-      {
-        type: "paragraph",
-        text: "Let route handlers parse parameters, verify authentication, validate input schemas, and map errors to HTTP codes. Keep actual business rules inside plain TypeScript service functions that are easy to test and reuse across REST, GraphQL, or background jobs.",
-      },
-      {
-        type: "code",
-        filename: "lib/api-envelope.ts",
-        language: "typescript",
-        code: `export type ApiResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; error: { code: string; message: string; fields?: Record<string, string> } };`,
+        type: "list",
+        items: [
+          "Automated quality checks on every proposed change.",
+          "Identical packaged environments across staging and production.",
+          "Safe secret separation and straightforward rollback paths.",
+        ],
       },
     ],
   },
   {
-    slug: "software-architecture-notes-for-founders",
-    title: "Five Architecture Questions Worth Answering Before Writing v1",
+    slug: "designing-apis-that-survive-product-pivots",
+    title: "Designing Software Foundations That Adapt When Strategy Shifts",
     subtitle:
-      "A checklist for founders and technical leads turning product concepts into durable software roadmaps.",
+      "Clear boundaries inside Node.js services keep new features affordable as customer feedback reshapes your roadmap.",
     excerpt:
-      "Reduce expensive rework by clarifying domain invariants, integration boundaries, security posture, and handover goals up front.",
-    category: "Software Architecture",
-    tags: ["Software Architecture", "Consulting", "System Design"],
+      "Why clean separation of business rules and integrations helps growing companies pivot swiftly without rewriting everything from scratch.",
+    category: "Node.js & Backend Engineering",
+    tags: ["Node.js", "Backend", "Strategy", "Scalability"],
     publishedAt: "2026-09-14",
-    readingTime: "5 min read",
+    readingTime: "6 min read",
     featured: false,
     status: "published",
     coverVariant: "slate-flow",
     author: {
       name: "Dev Shah",
-      role: "Software Engineer · Technology Consultant",
+      role: "Software Engineer & Technology Consultant",
     },
     seo: {
-      title: "Five Architecture Questions Before Building v1",
+      title: "Building Flexible API Foundations",
       description:
-        "A pragmatic discovery checklist for founders and engineering leaders planning new web platforms.",
+        "Separating core business rules from external integrations so products adapt smoothly over time.",
     },
     blocks: [
       {
         type: "paragraph",
-        text: "Jumping directly into code feels productive in week one, but unexamined assumptions about user roles, data ownership, or external APIs almost always resurface as expensive rewrites later.",
-      },
-      {
-        type: "list",
-        items: [
-          "What is the single core workflow that must be rock-solid on day one?",
-          "Who can see, edit, and delete each record—and do multiple tenant roles exist?",
-          "Which third-party dependencies (payments, AI, email, storage) can fail or throttle?",
-          "Where will the application run, and how will secrets and backups be managed?",
-          "Who will maintain this codebase six months after launch?",
-        ],
-      },
-      {
-        type: "callout",
-        title: "Consulting takeaway",
-        text: "Answering those five questions on two clean pages saves weeks of speculative complexity during implementation.",
+        text: "Every successful product evolves based on real customer feedback. Organizing core business rules cleanly makes those refinements quick and affordable—instead of fragile and slow.",
       },
     ],
   },

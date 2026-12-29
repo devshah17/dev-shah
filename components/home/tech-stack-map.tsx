@@ -1,56 +1,42 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Link2 } from "lucide-react";
 import { techCategories } from "@/lib/data/technologies";
-import type { TechCategoryId, TechItem } from "@/lib/types/portfolio";
+import type { TechCategoryId } from "@/lib/types/portfolio";
 import { cn } from "@/lib/utils";
 
 export function TechStackMap() {
   const [selectedCategory, setSelectedCategory] = useState<"all" | TechCategoryId>("all");
+  const allItems = techCategories.flatMap((category) => category.items);
   const [selectedTechId, setSelectedTechId] = useState<string>("nextjs");
 
-  const allItems = useMemo<TechItem[]>(
-    () => techCategories.flatMap((category) => category.items),
-    [],
-  );
+  const activeTech =
+    allItems.find((item) => item.id === selectedTechId) ?? allItems[0];
 
-  const activeTech = useMemo(
-    () => allItems.find((item) => item.id === selectedTechId) ?? allItems[0],
-    [allItems, selectedTechId],
-  );
+  const visibleCategories =
+    selectedCategory === "all"
+      ? techCategories
+      : techCategories.filter((category) => category.id === selectedCategory);
 
-  const visibleCategories = useMemo(
-    () =>
-      selectedCategory === "all"
-        ? techCategories
-        : techCategories.filter((category) => category.id === selectedCategory),
-    [selectedCategory],
-  );
-
-  const pairedNames = useMemo(
-    () =>
-      activeTech.pairsWith
-        .map((id) => allItems.find((item) => item.id === id)?.name)
-        .filter((name): name is string => Boolean(name)),
-    [activeTech, allItems],
-  );
+  const pairedNames = activeTech.pairsWith
+    .map((id) => allItems.find((item) => item.id === id)?.name)
+    .filter((name): name is string => Boolean(name));
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-7">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => setSelectedCategory("all")}
           className={cn(
-            "relative cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+            "cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors",
             selectedCategory === "all"
-              ? "border-brand-border bg-brand-soft text-brand"
-              : "border-border bg-card text-ink-secondary hover:border-foreground/25 hover:text-foreground",
+              ? "border-brand bg-brand text-brand-foreground"
+              : "border-border bg-card text-ink-secondary hover:border-brand-border hover:text-foreground",
           )}
         >
-          All Categories ({allItems.length})
+          All Capabilities
         </button>
         {techCategories.map((category) => {
           const isActive = selectedCategory === category.id;
@@ -65,10 +51,10 @@ export function TechStackMap() {
                 }
               }}
               className={cn(
-                "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+                "cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors",
                 isActive
-                  ? "border-brand-border bg-brand-soft text-brand"
-                  : "border-border bg-card text-ink-secondary hover:border-foreground/25 hover:text-foreground",
+                  ? "border-brand bg-brand text-brand-foreground"
+                  : "border-border bg-card text-ink-secondary hover:border-brand-border hover:text-foreground",
               )}
             >
               {category.shortLabel}
@@ -78,18 +64,18 @@ export function TechStackMap() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-8">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:col-span-8">
           {visibleCategories.map((category) => (
             <div
               key={category.id}
               className="rounded-2xl border border-border bg-card p-5 sm:p-6"
             >
-              <div className="flex flex-col justify-between gap-2 border-b border-border pb-3.5 sm:flex-row sm:items-baseline">
-                <h3 className="font-heading text-base font-semibold text-foreground">
-                  {category.label}
-                </h3>
-                <p className="text-xs text-ink-muted">{category.description}</p>
-              </div>
+              <h3 className="text-base font-semibold text-foreground">
+                {category.label}
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                {category.description}
+              </p>
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {category.items.map((tech) => {
@@ -102,18 +88,15 @@ export function TechStackMap() {
                       onClick={() => setSelectedTechId(tech.id)}
                       onMouseEnter={() => setSelectedTechId(tech.id)}
                       className={cn(
-                        "inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 font-mono text-xs transition-all",
+                        "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all",
                         isSelected
-                          ? "border-brand bg-brand text-brand-foreground shadow-xs"
+                          ? "border-brand bg-brand text-brand-foreground"
                           : isPaired
                             ? "border-brand-border bg-brand-soft text-brand"
-                            : "border-border bg-surface/65 text-foreground hover:border-foreground/25 hover:bg-muted",
+                            : "border-border bg-surface/65 text-ink-secondary hover:border-foreground/20 hover:text-foreground",
                       )}
                     >
-                      <span>{tech.name}</span>
-                      {isPaired && !isSelected ? (
-                        <span className="size-1.5 rounded-full bg-brand" />
-                      ) : null}
+                      {tech.name}
                     </button>
                   );
                 })}
@@ -128,34 +111,26 @@ export function TechStackMap() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
-            className="sticky top-24 rounded-2xl border border-border bg-surface/75 p-6"
+            className="sticky top-24 rounded-2xl border border-border bg-surface/75 p-6 sm:p-7"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-brand">
-                Interactive Stack Map
-              </span>
-              <Link2 className="size-3.5 text-ink-muted" />
-            </div>
-
-            <h3 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-foreground">
-              {activeTech.name}
-            </h3>
-            <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brass">
               {
                 techCategories.find((category) => category.id === activeTech.category)
                   ?.label
               }
             </p>
-
-            <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
+            <h3 className="mt-2 font-editorial text-3xl text-foreground">
+              {activeTech.name}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
               {activeTech.role}
             </p>
 
-            <div className="mt-6 border-t border-border pt-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
-                Commonly paired with
+            <div className="mt-6 border-t border-border pt-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                Frequently paired with
               </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
+              <div className="mt-3 flex flex-wrap gap-2">
                 {pairedNames.map((name) => {
                   const target = allItems.find((item) => item.name === name);
                   return (
@@ -163,7 +138,7 @@ export function TechStackMap() {
                       key={name}
                       type="button"
                       onClick={() => target && setSelectedTechId(target.id)}
-                      className="cursor-pointer rounded-md border border-brand-border bg-brand-soft px-2.5 py-1 font-mono text-[11px] text-brand transition-colors hover:bg-brand hover:text-brand-foreground"
+                      className="cursor-pointer rounded-full border border-brand-border bg-brand-soft px-3 py-1 text-xs font-medium text-brand transition-colors hover:bg-brand hover:text-brand-foreground"
                     >
                       {name}
                     </button>
@@ -171,11 +146,6 @@ export function TechStackMap() {
                 })}
               </div>
             </div>
-
-            <p className="mt-5 text-[11px] leading-relaxed text-ink-muted">
-              Select or hover any technology card to inspect how layers connect
-              in production architectures.
-            </p>
           </motion.div>
         </aside>
       </div>

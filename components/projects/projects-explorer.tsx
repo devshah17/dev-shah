@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Search, X } from "lucide-react";
@@ -17,28 +17,26 @@ export function ProjectsExplorer() {
   const [techFilter, setTechFilter] = useState<string>("All");
   const [query, setQuery] = useState<string>("");
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return projects.filter((project) => {
-      if (category !== "All" && project.category !== category) return false;
-      if (techFilter !== "All" && !project.techStack.includes(techFilter)) {
-        return false;
-      }
-      if (!q) return true;
-      return (
-        project.name.toLowerCase().includes(q) ||
-        project.summary.toLowerCase().includes(q) ||
-        project.industry.toLowerCase().includes(q) ||
-        project.techStack.some((tech) => tech.toLowerCase().includes(q))
-      );
-    });
-  }, [category, techFilter, query]);
+  const q = query.trim().toLowerCase();
+  const filtered = projects.filter((project) => {
+    if (category !== "All" && project.category !== category) return false;
+    if (techFilter !== "All" && !project.techStack.includes(techFilter)) {
+      return false;
+    }
+    if (!q) return true;
+    return (
+      project.name.toLowerCase().includes(q) ||
+      project.summary.toLowerCase().includes(q) ||
+      project.industry.toLowerCase().includes(q) ||
+      project.techStack.some((tech) => tech.toLowerCase().includes(q))
+    );
+  });
 
-  const hasFilters = category !== "All" || techFilter !== "All" || query.trim() !== "";
+  const hasFilters = category !== "All" || techFilter !== "All" || q !== "";
 
   return (
     <div className="space-y-8">
-      <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <div className="rounded-[24px] border border-border bg-card p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             {projectCategories.map((item) => {
@@ -49,10 +47,10 @@ export function ProjectsExplorer() {
                   type="button"
                   onClick={() => setCategory(item)}
                   className={cn(
-                    "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+                    "cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors",
                     active
-                      ? "border-brand-border bg-brand-soft text-brand"
-                      : "border-border bg-surface/60 text-ink-secondary hover:border-foreground/25 hover:text-foreground",
+                      ? "border-brand bg-brand text-brand-foreground"
+                      : "border-border bg-surface/60 text-ink-secondary hover:border-brand-border hover:text-foreground",
                   )}
                 >
                   {item}
@@ -67,9 +65,9 @@ export function ProjectsExplorer() {
               <select
                 value={techFilter}
                 onChange={(event) => setTechFilter(event.target.value)}
-                className="h-9 w-full cursor-pointer rounded-lg border border-input bg-background px-3 text-xs text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-ring/25 sm:w-44"
+                className="h-10 w-full cursor-pointer rounded-full border border-input bg-background px-4 text-xs text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-ring/20 sm:w-44"
               >
-                <option value="All">All technologies</option>
+                <option value="All">All capabilities</option>
                 {ALL_TECHS.map((tech) => (
                   <option key={tech} value={tech}>
                     {tech}
@@ -79,14 +77,14 @@ export function ProjectsExplorer() {
             </label>
 
             <label className="relative">
-              <span className="sr-only">Search projects</span>
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-ink-muted" />
+              <span className="sr-only">Search work</span>
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-ink-muted" />
               <input
                 type="text"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search case studies..."
-                className="h-9 w-full rounded-lg border border-input bg-background pl-8 pr-3 text-xs text-foreground outline-none placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/25 sm:w-52"
+                className="h-10 w-full rounded-full border border-input bg-background pl-9 pr-4 text-xs text-foreground outline-none placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/20 sm:w-52"
               />
             </label>
           </div>
@@ -95,10 +93,10 @@ export function ProjectsExplorer() {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3.5 text-xs text-ink-muted">
           <span>
             Showing{" "}
-            <strong className="font-medium text-foreground">
+            <strong className="font-semibold text-foreground">
               {filtered.length}
             </strong>{" "}
-            of {projects.length} case studies
+            of {projects.length} selected projects
           </span>
           {hasFilters ? (
             <button
@@ -111,23 +109,23 @@ export function ProjectsExplorer() {
               className="inline-flex cursor-pointer items-center gap-1 font-medium text-brand hover:underline"
             >
               <X className="size-3.5" />
-              Clear filters
+              Reset filters
             </button>
           ) : null}
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-surface/40 px-6 py-16 text-center">
-          <p className="font-heading text-lg font-semibold text-foreground">
-            No matching case studies
+        <div className="rounded-[24px] border border-dashed border-border bg-surface/40 px-6 py-16 text-center">
+          <p className="font-editorial text-2xl text-foreground">
+            No matching projects found
           </p>
-          <p className="mt-1 text-sm text-ink-muted">
-            Adjust your category, technology, or search query to view all blueprints.
+          <p className="mt-1.5 text-sm text-ink-muted">
+            Adjust the filters above to explore the full portfolio.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => (
               <motion.article
@@ -137,22 +135,20 @@ export function ProjectsExplorer() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.22 }}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-brand-border"
+                className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all hover:border-brand-border hover:shadow-[0_22px_44px_-26px_rgba(20,83,74,0.2)]"
               >
                 <Link href={`/projects/${project.slug}`} className="block">
-                  <ProjectCover theme={project.visualTheme} index={project.index} />
+                  <ProjectCover theme={project.visualTheme} />
                 </Link>
-                <div className="flex flex-1 flex-col justify-between p-5">
+                <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-brand">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-semibold text-brand">
                         {project.category}
                       </span>
-                      <span className="text-[11px] text-ink-muted">
-                        {project.industry}
-                      </span>
+                      <span className="text-ink-muted">{project.industry}</span>
                     </div>
-                    <h2 className="mt-2 font-heading text-xl font-semibold tracking-tight text-foreground">
+                    <h2 className="mt-2.5 font-editorial text-[28px] leading-[1.15] text-foreground">
                       <Link
                         href={`/projects/${project.slug}`}
                         className="transition-colors group-hover:text-brand"
@@ -160,35 +156,22 @@ export function ProjectsExplorer() {
                         {project.name}
                       </Link>
                     </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                       {project.summary}
                     </p>
                   </div>
 
-                  <div className="mt-5 space-y-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.techStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-[10px] text-ink-muted"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center justify-between border-t border-border pt-3.5">
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-foreground transition-colors group-hover:text-brand"
-                      >
-                        Open case study
-                        <ArrowUpRight className="size-3.5" />
-                      </Link>
-                      <span className="font-mono text-[10px] text-ink-muted">
-                        {project.statusLabel}
-                      </span>
-                    </div>
+                  <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand"
+                    >
+                      Read Case Study
+                      <ArrowUpRight className="size-4" />
+                    </Link>
+                    <span className="rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">
+                      {project.statusLabel}
+                    </span>
                   </div>
                 </div>
               </motion.article>

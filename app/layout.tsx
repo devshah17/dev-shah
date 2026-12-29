@@ -1,50 +1,51 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { siteConfig } from "@/lib/data/site";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.role}`,
-    template: `%s · ${siteConfig.name}`,
+    default: `${siteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.intro,
   keywords: [
     "Dev Shah",
     "Software Engineer",
-    "Technology Consultant",
     "Full Stack Developer",
-    "Next.js",
-    "React",
+    "Technology Consultant",
+    "JavaScript",
     "TypeScript",
+    "Python",
+    "React.js",
+    "Next.js",
     "Node.js",
+    "Express.js",
     "MongoDB",
-    "PostgreSQL",
-    "Cloud Infrastructure",
-    "AI Integration",
-    "System Architecture",
+    "Azure Cosmos DB",
+    "Redis",
+    "Socket.IO",
+    "Kubernetes",
+    "OpenAI API",
+    "Google Gemini API",
   ],
   authors: [{ name: siteConfig.copyrightName }],
   creator: siteConfig.copyrightName,
@@ -52,13 +53,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.role}`,
-    description: siteConfig.headline,
+    title: `${siteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
+    description: siteConfig.intro,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.role}`,
-    description: siteConfig.headline,
+    title: `${siteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
+    description: siteConfig.intro,
   },
   robots: {
     index: true,
@@ -68,8 +69,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfcfd" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0c0f" },
+    { media: "(prefers-color-scheme: light)", color: "#faf8f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#11100e" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -78,28 +79,35 @@ export const viewport: Viewport = {
 const themeInitScript = `(function(){try{var k="ds-theme";var t=localStorage.getItem(k);var d=document.documentElement;if(t==="dark"){d.classList.add("dark");d.dataset.theme="dark";}else{d.classList.remove("dark");d.dataset.theme="light";}}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const sameAs = [
+    siteConfig.contacts.linkedin,
+    siteConfig.contacts.github,
+    siteConfig.contacts.x,
+    siteConfig.contacts.instagram,
+  ].filter((url): url is string => Boolean(url));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: siteConfig.copyrightName,
-    jobTitle: siteConfig.role,
+    jobTitle: "Software Engineer | Full Stack Developer | Technology Consultant",
     description: siteConfig.intro,
+    sameAs,
     address: {
       "@type": "PostalAddress",
       addressCountry: "IN",
     },
     knowsAbout: [
-      "Full Stack Development",
-      "Next.js",
+      "Full Stack Software Engineering",
+      "Technology Consulting",
+      "Web Application Architecture",
       "React",
-      "TypeScript",
+      "Next.js",
       "Node.js",
       "MongoDB",
       "SQL",
       "Cloud Infrastructure",
-      "DevOps",
       "AI Integration",
-      "Software Architecture",
     ],
   };
 
@@ -108,7 +116,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${plusJakarta.variable} ${instrumentSerif.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -121,7 +129,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AppProviders>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
           >
             Skip to content
           </a>

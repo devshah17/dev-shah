@@ -22,54 +22,48 @@ export function CareerTimeline() {
             <span
               aria-hidden="true"
               className={cn(
-                "absolute left-[8px] top-6 flex size-4 items-center justify-center rounded-full border-2 bg-background transition-colors sm:left-[12px]",
+                "absolute left-[8px] top-7 flex size-4 items-center justify-center rounded-full border-2 bg-background transition-colors sm:left-[12px]",
                 isOpen ? "border-brand" : "border-border",
               )}
             >
               <span
                 className={cn(
                   "size-1.5 rounded-full transition-colors",
-                  isOpen ? "bg-brand" : "bg-muted-foreground/40",
+                  isOpen ? "bg-brand" : "bg-muted-foreground/35",
                 )}
               />
             </span>
 
             <div
               className={cn(
-                "overflow-hidden rounded-2xl border bg-card transition-colors",
-                isOpen ? "border-brand-border" : "border-border hover:border-foreground/20",
+                "overflow-hidden rounded-[22px] border bg-card transition-colors",
+                isOpen
+                  ? "border-brand-border"
+                  : "border-border hover:border-foreground/20",
               )}
             >
               <button
                 type="button"
                 onClick={() => setExpandedId(isOpen ? "" : item.id)}
                 aria-expanded={isOpen}
-                className="flex w-full cursor-pointer items-start justify-between gap-4 p-5 text-left sm:p-6"
+                className="flex w-full cursor-pointer items-start justify-between gap-4 p-6 text-left"
               >
                 <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-muted">
-                    <span className="text-brand">
-                      {String(idx + 1).padStart(2, "0")}
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-muted">
+                    <span className="font-editorial text-lg italic text-brass">
+                      0{idx + 1}
                     </span>
                     <span>·</span>
-                    <span>{item.period}</span>
-                    <span className="rounded-md border border-border bg-surface px-1.5 py-0.5 text-[10px] uppercase tracking-wider">
-                      {item.type}
-                    </span>
-                    {item.isPlaceholder ? (
-                      <span className="rounded-md border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-700 dark:text-amber-300">
-                        Editable placeholder
-                      </span>
-                    ) : null}
+                    <span className="text-brand">{item.period}</span>
                   </div>
-                  <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                  <h3 className="font-editorial text-[26px] leading-tight text-foreground">
                     {item.title}
                   </h3>
                   <p className="text-sm text-ink-muted">{item.organization}</p>
                 </div>
                 <ChevronDown
                   className={cn(
-                    "mt-1 size-4 shrink-0 text-ink-muted transition-transform",
+                    "mt-2 size-4 shrink-0 text-ink-muted transition-transform",
                     isOpen && "rotate-180 text-brand",
                   )}
                 />
@@ -84,15 +78,15 @@ export function CareerTimeline() {
                     transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="border-t border-border px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+                    <div className="border-t border-border px-6 pb-6 pt-4">
                       <p className="text-sm leading-relaxed text-ink-secondary">
                         {item.summary}
                       </p>
-                      <div className="mt-4 flex flex-wrap gap-1.5">
+                      <div className="mt-4 flex flex-wrap gap-2">
                         {item.focusAreas.map((area) => (
                           <span
                             key={area}
-                            className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-secondary"
+                            className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink-secondary"
                           >
                             {area}
                           </span>

@@ -307,6 +307,8 @@ export interface ISiteSettingsDoc {
   email?: string | null;
   linkedin?: string | null;
   github?: string | null;
+  instagram?: string | null;
+  x?: string | null;
   whatsapp?: string | null;
   calendly?: string | null;
   seoTitle?: string;
@@ -335,11 +337,57 @@ const SiteSettingsSchema = new Schema<ISiteSettingsDoc>(
     email: { type: String, default: null },
     linkedin: { type: String, default: null },
     github: { type: String, default: null },
+    instagram: { type: String, default: null },
+    x: { type: String, default: null },
     whatsapp: { type: String, default: null },
     calendly: { type: String, default: null },
     seoTitle: { type: String, default: "" },
     seoDescription: { type: String, default: "" },
     ogImageUrl: { type: String, default: null },
+  },
+  { timestamps: true },
+);
+
+export interface ISkillCategoryDoc {
+  categoryId: string;
+  label: string;
+  shortLabel: string;
+  description: string;
+  order: number;
+  items: {
+    id: string;
+    name: string;
+    role: string;
+    pairsWith: string[];
+    featured: boolean;
+    visible: boolean;
+  }[];
+  updatedAt: Date;
+}
+
+const SkillCategorySchema = new Schema<ISkillCategoryDoc>(
+  {
+    categoryId: { type: String, required: true, unique: true, index: true },
+    label: { type: String, required: true },
+    shortLabel: { type: String, required: true },
+    description: { type: String, default: "" },
+    order: { type: Number, default: 0 },
+    items: {
+      type: [
+        new Schema(
+          {
+            id: { type: String, required: true },
+            name: { type: String, required: true },
+            role: { type: String, required: true },
+            pairsWith: { type: [String], default: [] },
+            featured: { type: Boolean, default: true },
+            visible: { type: Boolean, default: true },
+          },
+          { _id: false },
+        ),
+      ],
+      default: [],
+    },
   },
   { timestamps: true },
 );
@@ -355,3 +403,7 @@ export const SubscriberModel = getModel<ISubscriberDoc>("Subscriber", Subscriber
 export const ResumeVersionModel = getModel<IResumeVersionDoc>("ResumeVersion", ResumeVersionSchema);
 export const TestimonialModel = getModel<ITestimonialDoc>("Testimonial", TestimonialSchema);
 export const SiteSettingsModel = getModel<ISiteSettingsDoc>("SiteSettings", SiteSettingsSchema);
+export const SkillCategoryModel = getModel<ISkillCategoryDoc>(
+  "SkillCategory",
+  SkillCategorySchema,
+);

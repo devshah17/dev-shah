@@ -6,7 +6,7 @@ export async function POST(request: Request) {
     body = await request.json();
   } catch {
     return Response.json(
-      { ok: false, error: "Invalid JSON payload." },
+      { ok: false, error: "Unable to read your submission. Please try again." },
       { status: 400 },
     );
   }
@@ -21,24 +21,17 @@ export async function POST(request: Request) {
       }
     }
     return Response.json(
-      { ok: false, error: "Validation failed. Check the form fields.", fields },
+      { ok: false, error: "Please check the highlighted fields.", fields },
       { status: 400 },
     );
   }
 
-  // Phase 2 integration point:
-  // const db = await connectToDatabase();
-  // await EnquiryModel.create({ ...parsed.data, status: "new" });
-  // await sendEnquiryNotification(parsed.data);
-
-  const hasDatabase = Boolean(process.env.MONGODB_URI);
-
+  // Phase 2: persist via connectToDatabase() + EnquiryModel and dispatch Resend alert.
   return Response.json(
     {
       ok: true,
-      mode: hasDatabase ? "configured" : "phase1_validation_only",
       message:
-        "Your enquiry passed server-side validation. Database persistence (MongoDB via lib/models/schemas.ts) and Resend email notifications are ready to wire in Phase 2 — no email was sent yet.",
+        "Thank you for your note — your enquiry details look great. Online inbox delivery is being finalized in preview mode, so no email has been sent just yet.",
     },
     { status: 201 },
   );

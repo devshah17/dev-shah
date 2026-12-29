@@ -52,17 +52,17 @@ export default async function InsightArticlePage(
       <ReadingProgress />
 
       <article className="py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="max-w-3xl">
             <Link
               href="/insights"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />
-              All insights
+              All Insights
             </Link>
 
-            <div className="mt-7 flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-muted">
+            <div className="mt-7 flex flex-wrap items-center gap-2 text-xs font-medium text-ink-muted">
               <span className="text-brand">{article.category}</span>
               <span>·</span>
               <time dateTime={article.publishedAt}>
@@ -72,16 +72,16 @@ export default async function InsightArticlePage(
               <span>{article.readingTime}</span>
             </div>
 
-            <h1 className="mt-3 font-heading text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-5xl">
+            <h1 className="mt-3 font-editorial text-4xl leading-[1.06] text-foreground sm:text-5xl lg:text-[58px]">
               {article.title}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
+            <p className="mt-5 text-base leading-[1.7] text-ink-secondary sm:text-lg">
               {article.subtitle}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
               <div>
-                <p className="text-sm font-medium text-foreground">
+                <p className="text-sm font-semibold text-foreground">
                   {article.author.name}
                 </p>
                 <p className="text-xs text-ink-muted">{article.author.role}</p>
@@ -90,7 +90,7 @@ export default async function InsightArticlePage(
             </div>
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-card">
+          <div className="mt-10 overflow-hidden rounded-[28px] border border-border bg-card">
             <ArticleCover
               variant={article.coverVariant}
               category={article.category}
@@ -107,7 +107,7 @@ export default async function InsightArticlePage(
                     <h2
                       key={block.id}
                       id={block.id}
-                      className="scroll-mt-24 pt-4 font-heading text-2xl font-semibold tracking-tight text-foreground"
+                      className="scroll-mt-24 pt-4 font-editorial text-3xl text-foreground"
                     >
                       {block.text}
                     </h2>
@@ -118,7 +118,7 @@ export default async function InsightArticlePage(
                   return (
                     <p
                       key={index}
-                      className="text-[15.5px] leading-[1.8] text-ink-secondary"
+                      className="text-[16px] leading-[1.85] text-ink-secondary"
                     >
                       {block.text}
                     </p>
@@ -129,11 +129,11 @@ export default async function InsightArticlePage(
                   return (
                     <ul
                       key={index}
-                      className="space-y-2.5 rounded-2xl border border-border bg-surface/60 p-5 text-sm leading-relaxed text-ink-secondary"
+                      className="space-y-3 rounded-[22px] border border-border bg-surface/65 p-6 text-[15px] leading-relaxed text-ink-secondary"
                     >
                       {block.items.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
+                        <li key={item} className="flex items-start gap-3">
+                          <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -145,12 +145,12 @@ export default async function InsightArticlePage(
                   return (
                     <div
                       key={index}
-                      className="rounded-2xl border border-brand-border/80 bg-brand-soft/55 p-5"
+                      className="rounded-[22px] border border-brand-border/80 bg-brand-soft/65 p-6"
                     >
                       <div className="flex items-start gap-3">
                         <Info className="mt-0.5 size-4 shrink-0 text-brand" />
                         <div>
-                          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand">
+                          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">
                             {block.title}
                           </p>
                           <p className="mt-1.5 text-sm leading-relaxed text-foreground">
@@ -180,9 +180,9 @@ export default async function InsightArticlePage(
                 {article.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs text-ink-secondary"
+                    className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink-secondary"
                   >
-                    #{tag}
+                    {tag}
                   </span>
                 ))}
               </div>
@@ -193,12 +193,12 @@ export default async function InsightArticlePage(
                 {headings.length > 0 ? (
                   <nav
                     aria-label="Table of contents"
-                    className="rounded-2xl border border-border bg-card p-5"
+                    className="rounded-[22px] border border-border bg-card p-6"
                   >
-                    <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink-muted">
-                      On this page
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                      In this article
                     </p>
-                    <ul className="mt-3 space-y-2 text-sm">
+                    <ul className="mt-3.5 space-y-2.5 text-sm">
                       {headings.map((heading) => (
                         <li key={heading.id}>
                           <a
@@ -213,14 +213,14 @@ export default async function InsightArticlePage(
                   </nav>
                 ) : null}
 
-                <div className="rounded-2xl border border-brand-border/75 bg-brand-soft/50 p-5">
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-brand">
+                <div className="rounded-[22px] border border-brand-border/80 bg-brand-soft/60 p-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">
                     Stay Updated
                   </p>
-                  <p className="mt-1.5 text-sm font-semibold text-foreground">
-                    Get future architecture notes
+                  <p className="mt-1.5 font-editorial text-2xl text-foreground">
+                    Enjoyed this essay?
                   </p>
-                  <div className="mt-3.5">
+                  <div className="mt-4">
                     <NewsletterForm source="article" compact />
                   </div>
                 </div>
@@ -230,32 +230,31 @@ export default async function InsightArticlePage(
         </div>
       </article>
 
-      {/* Related Articles */}
-      <section className="border-t border-border bg-surface/35 py-16">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
-            Related reading
+      <section className="border-t border-border bg-surface/50 py-16">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+          <h2 className="font-editorial text-3xl text-foreground">
+            Continue reading
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
             {related.map((item) => (
               <Link
                 key={item.slug}
                 href={`/insights/${item.slug}`}
-                className="group rounded-2xl border border-border bg-card p-6 transition-colors hover:border-brand-border"
+                className="group rounded-[24px] border border-border bg-card p-7 transition-colors hover:border-brand-border"
               >
-                <div className="flex items-center justify-between font-mono text-[10.5px] text-ink-muted">
-                  <span className="text-brand">{item.category}</span>
+                <div className="flex items-center justify-between text-xs text-ink-muted">
+                  <span className="font-semibold text-brand">{item.category}</span>
                   <span>{item.readingTime}</span>
                 </div>
-                <h3 className="mt-2 font-heading text-xl font-semibold text-foreground transition-colors group-hover:text-brand">
+                <h3 className="mt-2.5 font-editorial text-2xl text-foreground transition-colors group-hover:text-brand">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                   {item.excerpt}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-foreground group-hover:text-brand">
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-foreground group-hover:text-brand">
                   Read article
-                  <ArrowUpRight className="size-3.5" />
+                  <ArrowUpRight className="size-4" />
                 </span>
               </Link>
             ))}

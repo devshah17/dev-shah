@@ -6,6 +6,7 @@ export {
   ResumeVersionModel,
   TestimonialModel,
   SiteSettingsModel,
+  SkillCategoryModel,
   type IProjectDoc,
   type IBlogPostDoc,
   type IEnquiryDoc,
@@ -13,4 +14,5 @@ export {
   type IResumeVersionDoc,
   type ITestimonialDoc,
   type ISiteSettingsDoc,
+  type ISkillCategoryDoc,
 } from "./schemas";

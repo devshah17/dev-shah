@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import {
   ArrowUpRight,
+  AtSign,
+  Briefcase,
   Calendar,
-  Clock,
+  Camera,
+  CheckCircle2,
   GitBranch,
   Globe,
   Mail,
@@ -13,102 +16,134 @@ import { InlineResumeButton } from "@/components/layout/footer-actions";
 import { siteConfig } from "@/lib/data/site";
 
 export const metadata: Metadata = {
-  title: "Contact & Consulting Enquiry",
+  title: "Contact",
   description:
-    "Start a software engineering, technical architecture, AI integration, or senior full-stack opportunity conversation with Dev Shah.",
+    "Start a consulting project, request a discovery conversation, or reach out regarding senior software engineering opportunities.",
 };
 
 export default function ContactPage() {
-  const channels = [
-    {
-      label: "Email",
-      value: siteConfig.contacts.email ?? siteConfig.contacts.emailPlaceholder,
-      href: siteConfig.contacts.email ? `mailto:${siteConfig.contacts.email}` : null,
-      icon: Mail,
-    },
-    {
-      label: "LinkedIn",
-      value: siteConfig.contacts.linkedin ?? "Configure URL in lib/data/site.ts",
-      href: siteConfig.contacts.linkedin,
-      icon: Globe,
-    },
-    {
-      label: "GitHub",
-      value: siteConfig.contacts.github ?? "Configure URL in lib/data/site.ts",
-      href: siteConfig.contacts.github,
-      icon: GitBranch,
-    },
-    {
-      label: "WhatsApp",
-      value: siteConfig.contacts.whatsapp ?? "Configure number/link in lib/data/site.ts",
-      href: siteConfig.contacts.whatsapp,
-      icon: MessageSquare,
-    },
-    {
-      label: "Consultation Booking",
-      value: siteConfig.contacts.calendly ?? "Connect Calendly URL (Phase 4)",
-      href: siteConfig.contacts.calendly,
-      icon: Calendar,
-    },
-  ];
+  const configuredChannels = [
+    siteConfig.contacts.email
+      ? {
+          label: "Email",
+          value: siteConfig.contacts.email,
+          href: `mailto:${siteConfig.contacts.email}`,
+          icon: Mail,
+        }
+      : null,
+    siteConfig.contacts.linkedin
+      ? {
+          label: "LinkedIn",
+          value: "dev-shah-56ba60218",
+          href: siteConfig.contacts.linkedin,
+          icon: Globe,
+        }
+      : null,
+    siteConfig.contacts.github
+      ? {
+          label: "GitHub",
+          value: "github.com/devshah17",
+          href: siteConfig.contacts.github,
+          icon: GitBranch,
+        }
+      : null,
+    siteConfig.contacts.x
+      ? {
+          label: "X (Twitter)",
+          value: "@devsh17_",
+          href: siteConfig.contacts.x,
+          icon: AtSign,
+        }
+      : null,
+    siteConfig.contacts.instagram
+      ? {
+          label: "Instagram",
+          value: "@itzzzdev_",
+          href: siteConfig.contacts.instagram,
+          icon: Camera,
+        }
+      : null,
+    siteConfig.contacts.whatsapp
+      ? {
+          label: "WhatsApp",
+          value: "Send a direct message",
+          href: siteConfig.contacts.whatsapp,
+          icon: MessageSquare,
+        }
+      : null,
+    siteConfig.contacts.calendly
+      ? {
+          label: "Schedule a Call",
+          value: "Pick an available time",
+          href: siteConfig.contacts.calendly,
+          icon: Calendar,
+        }
+      : null,
+  ].filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
     <div className="w-full">
-      <section className="relative overflow-hidden border-b border-border py-16 sm:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-arch-grid mask-radial-fade opacity-60"
-        />
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand">
-            Contact &amp; Enquiries
+      <section className="relative overflow-hidden border-b border-border bg-paper-glow py-16 sm:py-24">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
+            Get in Touch
           </p>
-          <h1 className="mt-3 max-w-3xl font-heading text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-6xl">
-            Let&apos;s build something together.
+          <h1 className="mt-3 max-w-3xl font-editorial text-5xl leading-[1.04] text-foreground sm:text-6xl">
+            Let&apos;s build something <em className="italic text-brand">worth sharing.</em>
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
-            Open to senior full-stack engineering opportunities and consulting
-            engagements spanning architecture, web platforms, cloud delivery, and
-            applied AI integrations.
+          <p className="mt-4 max-w-2xl text-base leading-[1.7] text-ink-secondary">
+            Open to new consulting engagements, product partnerships, and senior
+            software engineering roles.
           </p>
         </div>
       </section>
 
       <section className="py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <EnquiryForm />
             </div>
 
             <aside className="space-y-6 lg:col-span-5">
-              <div className="rounded-3xl border border-border bg-surface/65 p-6 sm:p-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs text-foreground">
-                  <span className="size-1.5 rounded-full bg-emerald-500 animate-ds-signal" />
+              <div className="rounded-[28px] border border-brand-border/80 bg-brand-soft/65 p-7">
+                <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-background/85 px-3.5 py-1.5 text-xs font-medium text-brand">
+                  <span className="size-1.5 rounded-full bg-brand animate-ds-signal" />
                   <span>{siteConfig.availability.label}</span>
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
                   {siteConfig.availability.detail}
                 </p>
-                <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-border bg-card p-3.5 text-xs text-ink-muted">
-                  <Clock className="mt-0.5 size-3.5 shrink-0 text-brand" />
-                  <span>
-                    <strong className="font-medium text-foreground">
-                      Response expectation:
-                    </strong>{" "}
-                    {siteConfig.responseTimeNote}
-                  </span>
-                </div>
+                <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+                  {siteConfig.responseTimeNote}
+                </p>
               </div>
 
-              <div className="rounded-3xl border border-border bg-card p-6 sm:p-7">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-                  Direct Channels
+              <div className="rounded-[28px] border border-border bg-card p-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                  What You Can Reach Out For
                 </p>
-                <div className="mt-4 space-y-2.5">
-                  {channels.map((channel) => {
-                    const Icon = channel.icon;
-                    if (channel.href) {
+                <ul className="mt-4 space-y-3 text-sm text-ink-secondary">
+                  {[
+                    "Custom web applications, SaaS platforms & digital storefronts",
+                    "AI assistants, smart workflows & business automation",
+                    "Architecture reviews & technology consulting",
+                    "Senior Full Stack Software Engineer roles & collaborations",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {configuredChannels.length > 0 ? (
+                  <div className="mt-6 space-y-2.5 border-t border-border pt-6">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                      Direct Channels
+                    </p>
+                    {configuredChannels.map((channel) => {
+                      const Icon = channel.icon;
                       return (
                         <a
                           key={channel.label}
@@ -119,51 +154,34 @@ export default function ContactPage() {
                               ? "noopener noreferrer"
                               : undefined
                           }
-                          className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-surface/50 px-4 py-3 transition-colors hover:border-brand-border hover:bg-brand-soft/45"
+                          className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface/55 px-4 py-3 transition-colors hover:border-brand-border hover:bg-brand-soft/45"
                         >
-                          <span className="flex min-w-0 items-center gap-3">
-                            <Icon className="size-4 shrink-0 text-brand" />
-                            <span className="min-w-0">
-                              <span className="block text-xs font-medium text-foreground">
+                          <span className="flex items-center gap-3">
+                            <Icon className="size-4 text-brand" />
+                            <span>
+                              <span className="block text-xs font-semibold text-foreground">
                                 {channel.label}
                               </span>
-                              <span className="block truncate font-mono text-[11px] text-ink-muted">
+                              <span className="block text-xs text-ink-muted">
                                 {channel.value}
                               </span>
                             </span>
                           </span>
-                          <ArrowUpRight className="size-4 shrink-0 text-ink-muted transition-colors group-hover:text-brand" />
+                          <ArrowUpRight className="size-4 text-ink-muted transition-colors group-hover:text-brand" />
                         </a>
                       );
-                    }
-                    return (
-                      <div
-                        key={channel.label}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-border bg-surface/35 px-4 py-3"
-                      >
-                        <span className="flex min-w-0 items-center gap-3">
-                          <Icon className="size-4 shrink-0 text-ink-muted" />
-                          <span className="min-w-0">
-                            <span className="block text-xs font-medium text-foreground">
-                              {channel.label}
-                            </span>
-                            <span className="block truncate font-mono text-[11px] text-ink-muted">
-                              {channel.value}
-                            </span>
-                          </span>
-                        </span>
-                        <span className="shrink-0 rounded bg-surface px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
-                          unset
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
+                    })}
+                  </div>
+                ) : null}
 
-                <div className="mt-6 border-t border-border pt-5">
+                <div className="mt-6 space-y-3 border-t border-border pt-6">
+                  <div className="flex items-center gap-2 text-xs text-ink-muted">
+                    <Briefcase className="size-3.5 text-brass" />
+                    <span>Hiring teams &amp; recruiters welcome</span>
+                  </div>
                   <InlineResumeButton
-                    label="Open Resume / Profile Summary"
-                    className="w-full"
+                    label="Request Full Resume"
+                    className="h-11 w-full"
                   />
                 </div>
               </div>

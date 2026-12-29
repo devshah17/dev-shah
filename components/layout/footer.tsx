@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { DsMonogram } from "@/components/brand/ds-monogram";
 import { navItems, siteConfig } from "@/lib/data/site";
 import { services } from "@/lib/data/services";
@@ -8,40 +9,40 @@ import { BackToTopButton, FooterResumeButton } from "./footer-actions";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface/50">
-      <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="border-t border-border bg-surface/65">
+      <div className="mx-auto max-w-[1220px] px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-5">
-            <Link href="/" className="inline-flex items-center gap-3">
+            <Link href="/" className="group inline-flex items-center gap-3">
               <DsMonogram />
               <div>
-                <p className="font-heading text-base font-semibold tracking-tight text-foreground">
+                <p className="font-editorial text-2xl leading-none text-foreground">
                   {siteConfig.name}
                 </p>
-                <p className="text-xs text-ink-muted">{siteConfig.role}</p>
+                <p className="mt-1 text-xs text-ink-muted">{siteConfig.role}</p>
               </div>
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-ink-secondary">
-              Building scalable applications, architecting digital products, and
-              helping teams turn complex requirements into dependable software.
+              Partnering with founders, businesses, and engineering teams to
+              design, architect, and launch dependable digital products.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-ink-secondary">
-              <span className="size-1.5 rounded-full bg-emerald-500 animate-ds-signal" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand-border/70 bg-brand-soft px-3.5 py-1.5 text-xs font-medium text-brand">
+              <span className="size-1.5 rounded-full bg-brand animate-ds-signal" />
               <span>{siteConfig.availability.label}</span>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
-                Navigation
+              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                Explore
               </h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-4 space-y-3">
                 {navItems.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-sm text-ink-secondary transition-colors hover:text-foreground"
+                      className="text-sm text-ink-secondary transition-colors hover:text-brand"
                     >
                       {item.label}
                     </Link>
@@ -51,15 +52,15 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
-                Expertise
+              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                Services
               </h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-4 space-y-3">
                 {services.slice(0, 5).map((service) => (
                   <li key={service.id}>
                     <Link
                       href={`/expertise#${service.id}`}
-                      className="text-sm text-ink-secondary transition-colors hover:text-foreground"
+                      className="text-sm text-ink-secondary transition-colors hover:text-brand"
                     >
                       {service.shortTitle}
                     </Link>
@@ -69,53 +70,83 @@ export function Footer() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
-                Connect
+              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                Get in Touch
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-4 space-y-3 text-sm">
                 <li>
                   <Link
                     href="/contact"
-                    className="text-ink-secondary transition-colors hover:text-foreground"
+                    className="inline-flex items-center gap-1 font-medium text-brand transition-opacity hover:opacity-80"
                   >
-                    Project Enquiry
+                    Start a Conversation
+                    <ArrowUpRight className="size-3.5" />
                   </Link>
                 </li>
                 <li>
                   <FooterResumeButton />
                 </li>
+                {siteConfig.contacts.email ? (
+                  <li>
+                    <a
+                      href={`mailto:${siteConfig.contacts.email}`}
+                      className="text-ink-secondary transition-colors hover:text-brand"
+                    >
+                      {siteConfig.contacts.email}
+                    </a>
+                  </li>
+                ) : null}
                 {siteConfig.contacts.linkedin ? (
                   <li>
                     <a
                       href={siteConfig.contacts.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-ink-secondary transition-colors hover:text-foreground"
+                      className="text-ink-secondary transition-colors hover:text-brand"
                     >
                       LinkedIn
                     </a>
                   </li>
-                ) : (
-                  <li className="text-xs text-ink-muted">
-                    LinkedIn · configurable
-                  </li>
-                )}
+                ) : null}
                 {siteConfig.contacts.github ? (
                   <li>
                     <a
                       href={siteConfig.contacts.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-ink-secondary transition-colors hover:text-foreground"
+                      className="text-ink-secondary transition-colors hover:text-brand"
                     >
                       GitHub
                     </a>
                   </li>
-                ) : (
-                  <li className="text-xs text-ink-muted">
-                    GitHub · configurable
+                ) : null}
+                {siteConfig.contacts.x ? (
+                  <li>
+                    <a
+                      href={siteConfig.contacts.x}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ink-secondary transition-colors hover:text-brand"
+                    >
+                      X (Twitter)
+                    </a>
                   </li>
-                )}
+                ) : null}
+                {siteConfig.contacts.instagram ? (
+                  <li>
+                    <a
+                      href={siteConfig.contacts.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ink-secondary transition-colors hover:text-brand"
+                    >
+                      Instagram
+                    </a>
+                  </li>
+                ) : null}
+                <li className="text-xs text-ink-muted">
+                  Based in {siteConfig.location} · Available worldwide
+                </li>
               </ul>
             </div>
           </div>
@@ -127,14 +158,9 @@ export function Footer() {
             <Suspense fallback={2026}>
               <CopyrightYear />
             </Suspense>{" "}
-            {siteConfig.copyrightName}. All rights reserved. · {siteConfig.location}
+            {siteConfig.copyrightName}. All rights reserved.
           </p>
-          <div className="flex items-center gap-3">
-            <span className="hidden font-mono text-[11px] text-ink-muted sm:inline">
-              Press ⌘K to navigate
-            </span>
-            <BackToTopButton />
-          </div>
+          <BackToTopButton className="rounded-full px-4" />
         </div>
       </div>
     </footer>
