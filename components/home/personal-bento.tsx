@@ -87,7 +87,7 @@ export function PersonalBento() {
       {/* Currently Into luminous card */}
       <div className="md:col-span-5">
         <TiltCard maxTilt={4} className="rounded-[28px]">
-          <div className="flex h-full flex-col justify-between rounded-[28px] border border-brand-border bg-gradient-to-br from-[#FFF4EF] via-[#FFF0E8] to-[#FDE4D8] p-8 text-foreground dark:border-[#ff8a4c]/38 dark:from-[#2e1c13] dark:via-[#241712] dark:to-[#1b1512]">
+          <div className="flex h-full flex-col justify-between rounded-[28px] border border-brand-border bg-brand-soft p-8 text-foreground">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">
                 Currently Into

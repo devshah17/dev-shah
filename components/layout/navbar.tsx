@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { DsMonogram } from "@/components/brand/ds-monogram";
-import { ThemeToggle } from "@/components/brand/theme-toggle";
+import { ThemeSwitcher } from "@/components/brand/theme-toggle";
 import { useAppUI } from "@/components/providers/app-providers";
 import { navItems, siteConfig } from "@/lib/data/site";
 import { cn } from "@/lib/utils";
@@ -106,7 +106,7 @@ export function Navbar() {
             Say Hello
           </Link>
 
-          <ThemeToggle className="size-9 rounded-full" />
+          <ThemeSwitcher />
 
           <button
             type="button"
@@ -156,24 +156,27 @@ export function Navbar() {
                 })}
               </nav>
 
-              <div className="flex gap-3 border-t border-border pt-4">
-                <Link
-                  href="/contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="btn-brand-shiny inline-flex h-11 flex-1 items-center justify-center rounded-full px-5 text-sm font-semibold"
-                >
-                  Say Hello
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    openResume();
-                  }}
-                  className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground"
-                >
-                  Resume
-                </button>
+              <div className="space-y-3 border-t border-border pt-4">
+                <ThemeSwitcher fullWidth />
+                <div className="flex gap-3">
+                  <Link
+                    href="/contact"
+                    onClick={() => setMobileOpen(false)}
+                    className="btn-brand-shiny inline-flex h-11 flex-1 items-center justify-center rounded-full px-5 text-sm font-semibold"
+                  >
+                    Say Hello
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      openResume();
+                    }}
+                    className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground"
+                  >
+                    Resume
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>

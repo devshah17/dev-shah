@@ -111,7 +111,7 @@ export function TechStackMap() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
-            className="shadow-soft sticky top-24 rounded-[26px] border border-brand-border bg-gradient-to-br from-[#FFF6F2] to-[#FFFFFF] p-7 dark:border-[#ff8a4c]/38 dark:from-[#2d1c13] dark:to-[#181613]"
+            className="shadow-soft sticky top-24 rounded-[26px] border border-brand-border bg-brand-soft p-7"
           >
             <p className="font-hand text-2xl font-semibold text-brand-ink">
               {

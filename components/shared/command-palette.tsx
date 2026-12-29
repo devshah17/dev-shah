@@ -19,7 +19,8 @@ import { navItems, siteConfig } from "@/lib/data/site";
 import { projects } from "@/lib/data/projects";
 import { insights } from "@/lib/data/insights";
 import { services } from "@/lib/data/services";
-import { toggleDocumentTheme } from "@/components/brand/theme-toggle";
+import { applyPalette } from "@/components/brand/theme-toggle";
+import { PORTFOLIO_THEMES } from "@/lib/data/themes";
 import { cn } from "@/lib/utils";
 
 interface CommandItem {
@@ -85,18 +86,20 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       href: `/expertise#${service.id}`,
     }));
 
-    const actionItems: CommandItem[] = [
-      {
-        id: "action-theme",
-        group: "Quick Actions",
-        title: "Switch Light / Dark Appearance",
-        subtitle: "Toggle between warm ivory and deep espresso dark mode",
-        keywords: "theme dark light mode",
-        icon: Sun,
-        action: () => {
-          toggleDocumentTheme();
-        },
+    const themeActionItems: CommandItem[] = PORTFOLIO_THEMES.map((theme) => ({
+      id: `action-theme-${theme.id}`,
+      group: "Quick Actions",
+      title: `Theme: ${theme.name}`,
+      subtitle: `${theme.finish} — ${theme.description}`,
+      keywords: `theme color palette ${theme.name} ${theme.finish} orange black white`,
+      icon: theme.isDark ? Moon : Sun,
+      action: () => {
+        applyPalette(theme.id);
       },
+    }));
+
+    const actionItems: CommandItem[] = [
+      ...themeActionItems,
       {
         id: "action-resume",
         group: "Quick Actions",

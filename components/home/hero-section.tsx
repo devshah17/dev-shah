@@ -15,8 +15,8 @@ export function HeroSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-[#FFF1EB] px-3.5 py-1.5 text-xs font-medium text-brand-ink dark:bg-[#2B1911]">
-                <span className="size-1.5 shrink-0 rounded-full bg-brand-bright animate-ds-signal" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-soft px-3.5 py-1.5 text-xs font-medium text-brand-ink">
+                <span className="size-1.5 shrink-0 rounded-full bg-brand animate-ds-signal" />
                 <span>{siteConfig.availability.label}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
@@ -111,16 +111,8 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Soft warm capability ribbon */}
-      <div className="relative overflow-hidden border-y border-border bg-surface/65 py-4">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-background to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-background to-transparent"
-        />
+      {/* Clean capability ribbon — crisp flat edge, zero heavy fade */}
+      <div className="relative overflow-hidden border-y border-border bg-surface py-4">
         <div className="animate-ds-marquee items-center gap-9">
           {[...tickerTechnologies, ...tickerTechnologies].map((tech, idx) => (
             <span

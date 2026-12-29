@@ -80,7 +80,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const themeInitScript = `(function(){try{var k="ds-theme";var t=localStorage.getItem(k);var d=document.documentElement;if(t==="dark"){d.classList.add("dark");d.dataset.theme="dark";}else{d.classList.remove("dark");d.dataset.theme="light";}}catch(e){}})();`;
+const themeInitScript = `(function(){try{var k="ds-palette";var p=localStorage.getItem(k)||"matte-cream";var darkIds={ "obsidian-gloss":1, "matte-carbon":1, "solar-amber":1 };var valid={ "matte-cream":1, "pure-white":1, "obsidian-gloss":1, "matte-carbon":1, "solar-amber":1 };if(!valid[p])p="matte-cream";var d=document.documentElement;d.dataset.palette=p;if(darkIds[p]){d.classList.add("dark");d.dataset.theme="dark";}else{d.classList.remove("dark");d.dataset.theme="light";}}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const sameAs = [
@@ -121,6 +121,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme="light"
+      data-palette="matte-cream"
       suppressHydrationWarning
       className={`${bricolage.variable} ${dmSans.variable} ${caveat.variable} h-full`}
     >

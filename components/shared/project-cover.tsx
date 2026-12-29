@@ -49,16 +49,11 @@ export function ProjectCover({ theme, className }: ProjectCoverProps) {
   return (
     <div
       className={cn(
-        "relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-border bg-gradient-to-br from-[#F7F1E8] to-[#F3E5DB] p-6 dark:from-[#211E1A] dark:to-[#241A15]",
+        "relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-border bg-surface p-6",
         className,
       )}
       aria-label={ALT_TEXT[theme]}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-8 -top-8 size-36 rounded-full bg-[#EA6A3E]/18 blur-2xl"
-      />
-
       {theme === "expense-tracker" ? (
         <div className="relative w-full max-w-[305px] rounded-2xl border border-border/90 bg-white p-5 text-[#23211F] shadow-[0_18px_40px_-22px_rgba(35,33,31,0.22)] transition-transform duration-500 group-hover:-translate-y-0.5">
           <div className="flex items-center justify-between">

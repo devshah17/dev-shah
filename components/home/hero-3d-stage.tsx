@@ -60,7 +60,7 @@ export function Hero3DStage() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-6 top-10 size-44 rounded-full bg-brand-bright/22 blur-3xl dark:bg-[#ff6a24]/30"
+        className="pointer-events-none absolute inset-x-6 bottom-6 top-6 rounded-[32px] border border-brand-border/50"
       />
 
       <motion.div
