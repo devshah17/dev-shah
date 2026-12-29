@@ -25,12 +25,12 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
-                About {siteConfig.name} · ~3 Years Experience
+              <p className="font-hand text-3xl font-semibold text-brand-ink">
+                about me · ~3 yrs in
               </p>
-              <h1 className="mt-3 font-editorial text-5xl leading-[1.04] text-foreground sm:text-6xl">
+              <h1 className="mt-2 font-editorial text-5xl font-bold leading-[1.02] text-foreground sm:text-6xl">
                 Building complete software{" "}
-                <em className="italic text-brand">from concept to cloud.</em>
+                <span className="text-brand">from sketch to cloud.</span>
               </h1>
               <div className="mt-6 max-w-2xl space-y-4 text-[15.5px] leading-[1.75] text-ink-secondary">
                 {professionalSummaryParagraphs.map((paragraph) => (
@@ -50,11 +50,11 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[28px] border border-border bg-surface shadow-[0_24px_50px_-30px_rgba(20,20,19,0.2)]">
+              <div className="overflow-hidden rounded-[28px] border-2 border-foreground bg-card shadow-[8px_8px_0_0_var(--brand)] dark:border-[#F6F2EA]">
                 <div className="relative aspect-[4/5] w-full">
                   <Image
                     src="/images/hero-editorial.jpg"
-                    alt="Minimal architectural still life representing structured engineering and calm consulting"
+                    alt="Sculptural studio artwork in black, cream, and signal orange"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"

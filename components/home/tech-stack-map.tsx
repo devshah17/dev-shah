@@ -30,13 +30,13 @@ export function TechStackMap() {
           type="button"
           onClick={() => setSelectedCategory("all")}
           className={cn(
-            "cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors",
+            "cursor-pointer rounded-full border px-4 py-1.5 text-xs font-bold transition-colors",
             selectedCategory === "all"
-              ? "border-brand bg-brand text-brand-foreground"
-              : "border-border bg-card text-ink-secondary hover:border-brand-border hover:text-foreground",
+              ? "border-foreground bg-brand text-brand-foreground"
+              : "border-border bg-card text-ink-secondary hover:border-foreground hover:text-foreground",
           )}
         >
-          All Capabilities
+          All Skills ({allItems.length})
         </button>
         {techCategories.map((category) => {
           const isActive = selectedCategory === category.id;
@@ -51,10 +51,10 @@ export function TechStackMap() {
                 }
               }}
               className={cn(
-                "cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors",
+                "cursor-pointer rounded-full border px-4 py-1.5 text-xs font-bold transition-colors",
                 isActive
-                  ? "border-brand bg-brand text-brand-foreground"
-                  : "border-border bg-card text-ink-secondary hover:border-brand-border hover:text-foreground",
+                  ? "border-foreground bg-brand text-brand-foreground"
+                  : "border-border bg-card text-ink-secondary hover:border-foreground hover:text-foreground",
               )}
             >
               {category.shortLabel}
@@ -70,7 +70,7 @@ export function TechStackMap() {
               key={category.id}
               className="rounded-2xl border border-border bg-card p-5 sm:p-6"
             >
-              <h3 className="text-base font-semibold text-foreground">
+              <h3 className="font-editorial text-lg font-bold text-foreground">
                 {category.label}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted">
@@ -88,12 +88,12 @@ export function TechStackMap() {
                       onClick={() => setSelectedTechId(tech.id)}
                       onMouseEnter={() => setSelectedTechId(tech.id)}
                       className={cn(
-                        "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all",
+                        "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all",
                         isSelected
-                          ? "border-brand bg-brand text-brand-foreground"
+                          ? "border-foreground bg-brand text-brand-foreground shadow-[2px_2px_0_0_var(--foreground)]"
                           : isPaired
-                            ? "border-brand-border bg-brand-soft text-brand"
-                            : "border-border bg-surface/65 text-ink-secondary hover:border-foreground/20 hover:text-foreground",
+                            ? "border-brand-border bg-brand-soft text-brand-ink"
+                            : "border-border bg-surface/65 text-ink-secondary hover:border-foreground hover:text-foreground",
                       )}
                     >
                       {tech.name}
@@ -111,24 +111,24 @@ export function TechStackMap() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
-            className="sticky top-24 rounded-2xl border border-border bg-surface/75 p-6 sm:p-7"
+            className="sticky top-24 rounded-[26px] border-2 border-foreground bg-ink-block p-7 text-[#F6F2EA] shadow-[6px_6px_0_0_var(--brand)]"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brass">
+            <p className="font-hand text-2xl text-[#FF7A4D]">
               {
                 techCategories.find((category) => category.id === activeTech.category)
                   ?.label
               }
             </p>
-            <h3 className="mt-2 font-editorial text-3xl text-foreground">
+            <h3 className="mt-1 font-editorial text-3xl font-bold text-[#F6F2EA]">
               {activeTech.name}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+            <p className="mt-3 text-sm leading-relaxed text-[#CFC9BC]">
               {activeTech.role}
             </p>
 
-            <div className="mt-6 border-t border-border pt-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                Frequently paired with
+            <div className="mt-6 border-t border-white/12 pt-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A9488]">
+                Pairs well with
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {pairedNames.map((name) => {
@@ -138,7 +138,7 @@ export function TechStackMap() {
                       key={name}
                       type="button"
                       onClick={() => target && setSelectedTechId(target.id)}
-                      className="cursor-pointer rounded-full border border-brand-border bg-brand-soft px-3 py-1 text-xs font-medium text-brand transition-colors hover:bg-brand hover:text-brand-foreground"
+                      className="cursor-pointer rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#F6F2EA] transition-colors hover:bg-brand hover:text-brand-foreground"
                     >
                       {name}
                     </button>

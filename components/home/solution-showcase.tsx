@@ -9,111 +9,63 @@ import { cn } from "@/lib/utils";
 const TRACKS = [
   {
     id: "product",
-    eyebrow: "Product Delivery",
+    eyebrow: "Product Builds",
     title: "From Idea to Launched Web Platform",
     summary:
-      "Ideal for founders and companies building a customer-facing application, marketplace, or internal business platform without juggling disconnected freelancers.",
+      "For founders and businesses building a full web app, PWA marketplace, or customer platform without juggling disconnected freelancers.",
     icon: Compass,
     phases: [
-      {
-        step: "01",
-        label: "Discovery & Scope",
-        detail: "Clarify users, revenue workflows, priorities, and delivery milestones.",
-      },
-      {
-        step: "02",
-        label: "Design & Foundation",
-        detail: "Responsive interface design, secure database structure, and API planning.",
-      },
-      {
-        step: "03",
-        label: "Build & Review",
-        detail: "Ship working features incrementally so stakeholders test early and often.",
-      },
-      {
-        step: "04",
-        label: "Launch & Handover",
-        detail: "Reliable cloud deployment, final polish, and clear team documentation.",
-      },
+      { step: "01", label: "Listen & Scope", detail: "Align on goals, users, timeline, and what matters most in v1." },
+      { step: "02", label: "Plan the Stack", detail: "UI flow, API contracts, database design, and integrations." },
+      { step: "03", label: "Build in Slices", detail: "Working progress shipped early so you can test and steer." },
+      { step: "04", label: "Launch & Support", detail: "Smooth cloud rollout, final polish, and clean handover." },
     ],
     outcomes: [
-      "One accountable partner from strategy through live launch",
-      "Clean, responsive experience tailored to clients and mobile users",
-      "Maintainable codebase your future team can confidently grow",
+      "One accountable builder across frontend, backend & cloud",
+      "Fast, mobile-ready screens tailored to real customers",
+      "Maintainable code your future team can grow easily",
     ],
-    ctaLabel: "Discuss a Product Build",
+    ctaLabel: "Pitch Me Your Idea",
   },
   {
     id: "ai",
-    eyebrow: "AI & Automation",
-    title: "Practical AI Woven Into Daily Operations",
+    eyebrow: "AI & Real-Time",
+    title: "Smart Workflows & Live Experiences",
     summary:
-      "Turn repetitive tasks into streamlined software using OpenAI and Gemini—designed for accuracy, cost control, and effortless customer experience.",
+      "Practical OpenAI & Gemini integrations, Stripe payments, Google Cloud Maps, and real-time Socket.IO features built for real users.",
     icon: Sparkles,
     phases: [
-      {
-        step: "01",
-        label: "Workflow Audit",
-        detail: "Identify high-impact opportunities where AI genuinely saves time.",
-      },
-      {
-        step: "02",
-        label: "Guided Experience",
-        detail: "Design calm chat, planning, or triage interfaces customers understand.",
-      },
-      {
-        step: "03",
-        label: "Safety & Validation",
-        detail: "Verify AI responses into predictable structures with clear fallbacks.",
-      },
-      {
-        step: "04",
-        label: "Rollout & Tuning",
-        detail: "Monitor speed, quality, and API cost as real usage grows.",
-      },
+      { step: "01", label: "Find the Win", detail: "Spot workflows where AI or live updates save real effort." },
+      { step: "02", label: "Shape the UX", detail: "Calm chat, planning, or live views people trust immediately." },
+      { step: "03", label: "Wire Guardrails", detail: "Clean validation, fast reconnects, and sensible fallbacks." },
+      { step: "04", label: "Tune & Scale", detail: "Watch latency, reliability, and API cost as usage climbs." },
     ],
     outcomes: [
-      "Dependable AI capabilities that work reliably beyond a demo",
-      "Clear human control and graceful recovery on slow responses",
-      "Direct time savings across planning, support, or lead handling",
+      "Features that hold up cleanly past the demo stage",
+      "Reliable payments, live notifications & location updates",
+      "Predictable costs and honest fallback handling",
     ],
-    ctaLabel: "Explore AI Opportunities",
+    ctaLabel: "Talk AI & Real-Time",
   },
   {
     id: "cloud",
-    eyebrow: "Scale & Reliability",
-    title: "Cloud Infrastructure & Modernization",
+    eyebrow: "Cloud & Delivery",
+    title: "Shipping Calmly Without Breakage",
     summary:
-      "Bring calm predictability to deployments, scaling, and ongoing product updates across Azure, AWS, and Google Cloud.",
+      "Dockerized builds, Kubernetes readiness, and automated CI/CD across Microsoft Azure, AWS, and Google Cloud.",
     icon: Cloud,
     phases: [
-      {
-        step: "01",
-        label: "System Review",
-        detail: "Pinpoint release bottlenecks, reliability gaps, and hidden costs.",
-      },
-      {
-        step: "02",
-        label: "Clean Environments",
-        detail: "Separate staging and production safely with consistent packaging.",
-      },
-      {
-        step: "03",
-        label: "Automated Delivery",
-        detail: "Repeatable CI/CD workflows through Azure DevOps or Jenkins.",
-      },
-      {
-        step: "04",
-        label: "Confident Growth",
-        detail: "Clear monitoring, backups, and straightforward rollback playbooks.",
-      },
+      { step: "01", label: "Audit", detail: "Find release bottlenecks, config risks, and hidden costs." },
+      { step: "02", label: "Package Cleanly", detail: "Consistent containers across local, staging & prod." },
+      { step: "03", label: "Automate CI/CD", detail: "Repeatable Jenkins or Azure DevOps pipelines." },
+      { step: "04", label: "Grow Steadily", detail: "Backups, safe rollbacks, and clearer visibility." },
     ],
     outcomes: [
-      "Fewer deployment surprises and smoother weekly releases",
-      "Right-sized cloud footprint matched to actual business demand",
-      "Stronger reliability for growing customer bases",
+      "Faster, less stressful weekly product releases",
+      "Right-sized cloud footprint matched to real traffic",
+      "Repeatable setup any engineer can understand",
     ],
-    ctaLabel: "Request an Architecture Review",
+    ctaLabel: "Ask About Cloud Setup",
   },
 ] as const;
 
@@ -122,7 +74,7 @@ export function SolutionShowcase() {
   const active = TRACKS.find((track) => track.id === activeId) ?? TRACKS[0];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-7">
       <div className="flex flex-wrap gap-2.5">
         {TRACKS.map((track) => {
           const Icon = track.icon;
@@ -133,13 +85,13 @@ export function SolutionShowcase() {
               type="button"
               onClick={() => setActiveId(track.id)}
               className={cn(
-                "inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-5 py-2.5 text-sm font-medium transition-all",
+                "inline-flex cursor-pointer items-center gap-2 rounded-full border-2 px-5 py-2 text-sm font-bold transition-all",
                 isActive
-                  ? "border-brand bg-brand text-brand-foreground shadow-xs"
-                  : "border-border bg-card text-ink-secondary hover:border-brand-border hover:text-foreground",
+                  ? "border-foreground bg-brand text-brand-foreground shadow-[3px_3px_0_0_var(--foreground)] dark:border-[#F6F2EA]"
+                  : "border-border bg-card text-ink-secondary hover:border-foreground hover:text-foreground",
               )}
             >
-              <Icon className="size-4" strokeWidth={1.75} />
+              <Icon className="size-4" strokeWidth={2} />
               <span>{track.eyebrow}</span>
             </button>
           );
@@ -148,17 +100,17 @@ export function SolutionShowcase() {
 
       <motion.div
         key={active.id}
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
         className="grid grid-cols-1 gap-8 rounded-[28px] border border-border bg-card p-7 sm:p-10 lg:grid-cols-12"
       >
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
-              {active.eyebrow}
+            <p className="font-hand text-2xl font-semibold text-brand-ink">
+              {active.eyebrow.toLowerCase()}
             </p>
-            <h3 className="mt-3 font-editorial text-3xl leading-[1.12] text-foreground sm:text-4xl">
+            <h3 className="mt-1 font-editorial text-3xl font-bold leading-[1.08] text-foreground sm:text-4xl">
               {active.title}
             </h3>
             <p className="mt-4 text-[15px] leading-[1.7] text-ink-secondary">
@@ -169,9 +121,9 @@ export function SolutionShowcase() {
               {active.outcomes.map((outcome) => (
                 <li
                   key={outcome}
-                  className="flex items-start gap-2.5 text-sm text-ink-secondary"
+                  className="flex items-start gap-2.5 text-sm font-medium text-ink-secondary"
                 >
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand" />
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-ink" />
                   <span>{outcome}</span>
                 </li>
               ))}
@@ -181,7 +133,7 @@ export function SolutionShowcase() {
           <div className="mt-8">
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-6 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-92"
+              className="inline-flex h-11 items-center gap-2 rounded-full border-2 border-foreground bg-brand px-6 text-sm font-bold text-brand-foreground shadow-[3px_3px_0_0_var(--foreground)] transition-all hover:-translate-y-0.5 dark:border-[#F6F2EA]"
             >
               {active.ctaLabel}
               <ArrowRight className="size-4" />
@@ -193,16 +145,16 @@ export function SolutionShowcase() {
           {active.phases.map((phase) => (
             <div
               key={phase.step}
-              className="flex flex-col justify-between rounded-2xl border border-border bg-surface/65 p-5 sm:p-6"
+              className="flex flex-col justify-between rounded-2xl border border-border bg-surface/65 p-6"
             >
-              <span className="font-editorial text-3xl italic text-brand/75">
+              <span className="font-editorial text-3xl font-bold text-brand">
                 {phase.step}
               </span>
               <div className="mt-6">
-                <h4 className="text-base font-semibold text-foreground">
+                <h4 className="text-base font-bold text-foreground">
                   {phase.label}
                 </h4>
-                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                   {phase.detail}
                 </p>
               </div>

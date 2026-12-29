@@ -308,7 +308,7 @@ export function EnquiryForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-92 disabled:opacity-60"
+          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-foreground bg-brand px-7 text-sm font-bold text-brand-foreground shadow-[3px_3px_0_0_var(--foreground)] transition-all hover:-translate-y-0.5 disabled:opacity-60 dark:border-[#F6F2EA]"
         >
           {status === "submitting" ? "Sending..." : "Send Enquiry"}
           <ArrowRight className="size-4" />

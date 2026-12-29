@@ -53,7 +53,7 @@ export function ShareArticleButton() {
     >
       {copied ? (
         <>
-          <Check className="size-3.5 text-emerald-500" />
+          <Check className="size-3.5 text-brand-ink" />
           Link copied
         </>
       ) : (

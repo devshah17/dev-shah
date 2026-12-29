@@ -12,12 +12,12 @@ export default function ProjectsPage() {
     <div className="w-full">
       <section className="relative overflow-hidden border-b border-border bg-paper-glow py-16 sm:py-24">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
-            Selected Work
+          <p className="font-hand text-3xl font-semibold text-brand-ink">
+            selected work
           </p>
-          <h1 className="mt-3 max-w-3xl font-editorial text-5xl leading-[1.04] text-foreground sm:text-6xl">
+          <h1 className="mt-2 max-w-3xl font-editorial text-5xl font-bold leading-[1.02] text-foreground sm:text-6xl">
             Products &amp; platforms crafted for{" "}
-            <em className="italic text-brand">real-world impact.</em>
+            <span className="text-brand">real-world impact.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-[1.7] text-ink-secondary">
             Browse case studies across applied AI, full-stack web products,

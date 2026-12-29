@@ -17,12 +17,12 @@ export default function ExpertisePage() {
     <div className="w-full">
       <section className="relative overflow-hidden border-b border-border bg-paper-glow py-16 sm:py-24">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
-            Services &amp; Capabilities
+          <p className="font-hand text-3xl font-semibold text-brand-ink">
+            services &amp; capabilities
           </p>
-          <h1 className="mt-3 max-w-3xl font-editorial text-5xl leading-[1.04] text-foreground sm:text-6xl">
-            From strategic clarity to{" "}
-            <em className="italic text-brand">finished software.</em>
+          <h1 className="mt-2 max-w-3xl font-editorial text-5xl font-bold leading-[1.02] text-foreground sm:text-6xl">
+            From rough idea to{" "}
+            <span className="text-brand">finished software.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-[1.7] text-ink-secondary sm:text-lg">
             Whether you&apos;re launching a new product, modernizing an existing

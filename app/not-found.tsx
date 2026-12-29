@@ -9,11 +9,11 @@ export default function NotFound() {
         <div className="mx-auto flex justify-center">
           <DsMonogram className="size-12 rounded-2xl" />
         </div>
-        <p className="mt-7 text-xs font-semibold uppercase tracking-[0.18em] text-brass">
-          Page Not Found
+        <p className="mt-7 font-hand text-3xl font-bold text-brand-ink">
+          oops, wrong turn!
         </p>
-        <h1 className="mt-3 font-editorial text-5xl leading-[1.06] text-foreground sm:text-6xl">
-          Let&apos;s get you back <em className="italic text-brand">on track.</em>
+        <h1 className="mt-1 font-editorial text-5xl font-bold leading-[1.04] text-foreground sm:text-6xl">
+          Let&apos;s get you back <span className="text-brand">on track.</span>
         </h1>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink-secondary">
           The page you were looking for may have moved. You can return home or

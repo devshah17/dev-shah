@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/data/site";
 
-export const alt = `${siteConfig.name} — Software Engineer & Technology Consultant`;
+export const alt = `${siteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`;
 export const size = {
   width: 1200,
   height: 630,
@@ -19,8 +19,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "76px",
-          background: "#FAF8F4",
-          color: "#181715",
+          background: "#0F0F0E",
+          color: "#F6F2EA",
           fontFamily: "sans-serif",
         }}
       >
@@ -34,53 +34,51 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
             <div
               style={{
-                width: "56px",
-                height: "56px",
+                width: "58px",
+                height: "58px",
                 borderRadius: "14px",
-                background: "#14534A",
+                background: "#FF5C26",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "22px",
-                fontWeight: 700,
-                color: "#FAF8F4",
+                fontSize: "23px",
+                fontWeight: 800,
+                color: "#111110",
               }}
             >
               DS
             </div>
             <div
               style={{
-                fontSize: "19px",
-                color: "#4A4842",
-                letterSpacing: "0.01em",
+                fontSize: "20px",
+                color: "#CBC5B9",
               }}
             >
-              Software Engineer | Full Stack Developer | Technology Consultant
+              Software Engineer | Full Stack Developer | Consultant
             </div>
           </div>
           <div
             style={{
-              padding: "10px 20px",
+              padding: "10px 22px",
               borderRadius: "999px",
-              border: "1px solid #C6DDD8",
-              background: "#EBF3F1",
-              color: "#14534A",
+              background: "#FF5C26",
+              color: "#111110",
               fontSize: "17px",
-              fontWeight: 600,
+              fontWeight: 700,
             }}
           >
-            Open for Consulting &amp; Roles
+            ~3 Years · India
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "88px",
-              fontWeight: 700,
-              letterSpacing: "-0.03em",
-              lineHeight: 1.0,
-              color: "#141413",
+              fontSize: "96px",
+              fontWeight: 800,
+              letterSpacing: "-0.04em",
+              lineHeight: 0.96,
+              color: "#F6F2EA",
             }}
           >
             {siteConfig.name}
@@ -88,12 +86,12 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "30px",
-              color: "#4A4842",
+              color: "#D7D1C5",
               maxWidth: "900px",
-              lineHeight: 1.38,
+              lineHeight: 1.35,
             }}
           >
-            {siteConfig.headline}
+            Building bold, fast web apps, real-time platforms, and AI products that actually ship.
           </div>
         </div>
 
@@ -102,14 +100,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #E4DFD5",
+            borderTop: "1px solid rgba(246,242,234,0.16)",
             paddingTop: "24px",
             fontSize: "18px",
-            color: "#737067",
+            color: "#A49E92",
           }}
         >
-          <div>Web Platforms · Product Engineering · AI &amp; Cloud Solutions</div>
-          <div style={{ color: "#14534A", fontWeight: 600 }}>India · Working Worldwide</div>
+          <div>React · Next.js · Node.js · MongoDB · Cosmos DB · AI</div>
+          <div style={{ color: "#FF6A3D", fontWeight: 700 }}>Open for projects &amp; roles</div>
         </div>
       </div>
     ),

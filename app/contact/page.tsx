@@ -85,11 +85,11 @@ export default function ContactPage() {
     <div className="w-full">
       <section className="relative overflow-hidden border-b border-border bg-paper-glow py-16 sm:py-24">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
-            Get in Touch
+          <p className="font-hand text-3xl font-semibold text-brand-ink">
+            say hello —
           </p>
-          <h1 className="mt-3 max-w-3xl font-editorial text-5xl leading-[1.04] text-foreground sm:text-6xl">
-            Let&apos;s build something <em className="italic text-brand">worth sharing.</em>
+          <h1 className="mt-2 max-w-3xl font-editorial text-5xl font-bold leading-[1.02] text-foreground sm:text-6xl">
+            Let&apos;s build something <span className="text-brand">worth sharing.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-[1.7] text-ink-secondary">
             Open to new consulting engagements, product partnerships, and senior
