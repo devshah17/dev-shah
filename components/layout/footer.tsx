@@ -83,7 +83,7 @@ export function Footer({ siteConfig }: { siteConfig: SiteConfig }) {
                     href="/contact"
                     className="inline-flex items-center gap-1 font-semibold text-brand-ink transition-opacity hover:opacity-80"
                   >
-                    Say Hello
+                    Send a Message
                     <ArrowUpRight className="size-3.5" />
                   </Link>
                 </li>
