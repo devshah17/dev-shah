@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { projectCategories, projects } from "@/lib/data/projects";
+import { usePortfolioStore } from "@/lib/stores";
 import { ProjectCover } from "@/components/shared/project-cover";
 import { TiltCard } from "@/components/shared/tilt-card";
 import { cn } from "@/lib/utils";
@@ -14,9 +14,13 @@ const ALL_TECHS = Array.from(
 ).sort();
 
 export function ProjectsExplorer() {
-  const [category, setCategory] = useState<string>("All");
-  const [techFilter, setTechFilter] = useState<string>("All");
-  const [query, setQuery] = useState<string>("");
+  const category = usePortfolioStore((s) => s.projectCategory);
+  const techFilter = usePortfolioStore((s) => s.projectTech);
+  const query = usePortfolioStore((s) => s.projectQuery);
+  const setCategory = usePortfolioStore((s) => s.setProjectCategory);
+  const setTechFilter = usePortfolioStore((s) => s.setProjectTech);
+  const setQuery = usePortfolioStore((s) => s.setProjectQuery);
+  const resetProjectFilters = usePortfolioStore((s) => s.resetProjectFilters);
 
   const q = query.trim().toLowerCase();
   const filtered = projects.filter((project) => {
@@ -102,11 +106,7 @@ export function ProjectsExplorer() {
           {hasFilters ? (
             <button
               type="button"
-              onClick={() => {
-                setCategory("All");
-                setTechFilter("All");
-                setQuery("");
-              }}
+              onClick={resetProjectFilters}
               className="inline-flex cursor-pointer items-center gap-1 font-medium text-brand hover:underline"
             >
               <X className="size-3.5" />

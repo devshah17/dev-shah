@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUp, Download, FileText } from "lucide-react";
-import { useAppUI } from "@/components/providers/app-providers";
+import { useUIStore } from "@/lib/stores";
 import { cn } from "@/lib/utils";
 
 export function BackToTopButton({ className }: { className?: string }) {
@@ -21,7 +21,7 @@ export function BackToTopButton({ className }: { className?: string }) {
 }
 
 export function FooterResumeButton() {
-  const { openResume } = useAppUI();
+  const openResume = useUIStore((s) => s.openResume);
   return (
     <button
       type="button"
@@ -43,7 +43,7 @@ export function InlineResumeButton({
   variant?: "primary" | "secondary" | "link";
   className?: string;
 }) {
-  const { openResume } = useAppUI();
+  const openResume = useUIStore((s) => s.openResume);
   if (variant === "link") {
     return (
       <button

@@ -19,7 +19,7 @@ import { navItems, siteConfig } from "@/lib/data/site";
 import { projects } from "@/lib/data/projects";
 import { insights } from "@/lib/data/insights";
 import { services } from "@/lib/data/services";
-import { toggleDocumentTheme } from "@/components/brand/theme-toggle";
+import { useThemeStore } from "@/lib/stores";
 import { cn } from "@/lib/utils";
 
 interface CommandItem {
@@ -94,7 +94,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         keywords: "theme dark light mode pure white obsidian gloss",
         icon: Sun,
         action: () => {
-          toggleDocumentTheme();
+          useThemeStore.getState().togglePalette();
         },
       },
       {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -25,9 +26,10 @@ export function CodeBlock({
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
+      toast.success(`Copied ${filename}`);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Ignore clipboard failures in restricted environments.
+      toast.error("Unable to copy to clipboard.");
     }
   }
 

@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { useForm, useWatch } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Send, X } from "lucide-react";
-import { AiAvatar, type AvatarState } from "@/components/shared/ai-avatar";
+import { ArrowUpRight, RotateCcw, Send, X } from "lucide-react";
+import { AiAvatar } from "@/components/shared/ai-avatar";
+import { useAssistantStore } from "@/lib/stores";
+import {
+  assistantQuestionSchema,
+  type AssistantQuestionInput,
+} from "@/lib/validation/schemas";
 import { cn } from "@/lib/utils";
-
-interface ChatMessage {
-  id: string;
-  role: "assistant" | "user";
-  text: string;
-  links?: { label: string; href: string; external?: boolean }[];
-}
 
 const STARTER_PROMPTS = [
   "Walk me through Dev's career timeline",
@@ -20,16 +20,6 @@ const STARTER_PROMPTS = [
   "Tell me about his projects",
   "How can I contact or hire Dev?",
 ] as const;
-
-const WELCOME_MESSAGE: ChatMessage = {
-  id: "welcome",
-  role: "assistant",
-  text: "Hey! I'm Dev's AI guide. Ask me about his 4+ years at Gateway Group of Companies, career timeline, tech stack, 7 featured projects, or availability.",
-  links: [
-    { label: "Selected Work", href: "/projects" },
-    { label: "Career Journey", href: "/about#journey" },
-  ],
-};
 
 interface AiAssistantWidgetProps {
   open: boolean;
@@ -42,17 +32,20 @@ export function AiAssistantWidget({
   onOpen,
   onClose,
 }: AiAssistantWidgetProps) {
-  const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
-  const [input, setInput] = useState("");
-  const [avatarState, setAvatarState] = useState<AvatarState>("idle");
-  const [sending, setSending] = useState(false);
-  const msgCounterRef = useRef(0);
+  const messages = useAssistantStore((s) => s.messages);
+  const avatarState = useAssistantStore((s) => s.avatarState);
+  const isSending = useAssistantStore((s) => s.isSending);
+  const sendQuestion = useAssistantStore((s) => s.sendQuestion);
+  const resetConversation = useAssistantStore((s) => s.resetConversation);
   const scrollEndRef = useRef<HTMLDivElement>(null);
 
-  function nextMsgId(prefix: string) {
-    msgCounterRef.current += 1;
-    return `${prefix}-${msgCounterRef.current}`;
-  }
+  const { register, handleSubmit, reset, control } =
+    useForm<AssistantQuestionInput>({
+      resolver: zodResolver(assistantQuestionSchema),
+      defaultValues: { question: "" },
+    });
+
+  const questionValue = useWatch({ control, name: "question" }) ?? "";
 
   useEffect(() => {
     if (open) {
@@ -60,65 +53,9 @@ export function AiAssistantWidget({
     }
   }, [messages, open]);
 
-  async function askQuestion(question: string) {
-    const clean = question.trim();
-    if (!clean || sending) return;
-
-    const userMsg: ChatMessage = {
-      id: nextMsgId("u"),
-      role: "user",
-      text: clean,
-    };
-
-    setMessages((prev) => [...prev, userMsg]);
-    setInput("");
-    setSending(true);
-    setAvatarState("thinking");
-
-    try {
-      const response = await fetch("/api/assistant", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: clean }),
-      });
-
-      const data = (await response.json()) as {
-        ok: boolean;
-        answer?: string;
-        links?: ChatMessage["links"];
-      };
-
-      const reply: ChatMessage = {
-        id: nextMsgId("a"),
-        role: "assistant",
-        text:
-          data.answer ??
-          "I couldn't fetch that right now—feel free to explore Selected Work or reach out directly via Contact.",
-        links: data.links,
-      };
-
-      setMessages((prev) => [...prev, reply]);
-      setAvatarState("speaking");
-      window.setTimeout(() => setAvatarState("idle"), 1600);
-    } catch {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: nextMsgId("e"),
-          role: "assistant",
-          text: "Something interrupted the reply—please try again or head to the Contact page.",
-          links: [{ label: "Contact Dev", href: "/contact" }],
-        },
-      ]);
-      setAvatarState("idle");
-    } finally {
-      setSending(false);
-    }
-  }
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    void askQuestion(input);
+  async function onSubmit(values: AssistantQuestionInput) {
+    reset({ question: "" });
+    await sendQuestion(values.question);
   }
 
   return (
@@ -182,14 +119,27 @@ export function AiAssistantWidget({
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close AI assistant"
-                className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-background hover:text-foreground"
-              >
-                <X className="size-4" />
-              </button>
+              <div className="flex items-center gap-1">
+                {messages.length > 1 ? (
+                  <button
+                    type="button"
+                    onClick={resetConversation}
+                    aria-label="Reset conversation"
+                    title="Reset conversation"
+                    className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-background hover:text-foreground"
+                  >
+                    <RotateCcw className="size-3.5" />
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close AI assistant"
+                  className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-background hover:text-foreground"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
             </div>
 
             {/* Messages */}
@@ -253,7 +203,7 @@ export function AiAssistantWidget({
                       <button
                         key={prompt}
                         type="button"
-                        onClick={() => void askQuestion(prompt)}
+                        onClick={() => void sendQuestion(prompt)}
                         className="cursor-pointer rounded-full border border-border bg-background px-3 py-1.5 text-[11.5px] font-medium text-ink-secondary transition-colors hover:border-brand-border hover:text-brand-ink"
                       >
                         {prompt}
@@ -267,20 +217,20 @@ export function AiAssistantWidget({
 
             {/* Composer */}
             <form
-              onSubmit={handleSubmit}
+              onSubmit={handleSubmit(onSubmit)}
               className="flex items-center gap-2 border-t border-border bg-background p-3"
+              noValidate
             >
               <input
                 type="text"
-                value={input}
-                onChange={(event) => setInput(event.target.value)}
                 placeholder="Ask about skills, projects, availability..."
                 className="h-10 flex-1 rounded-full border border-input bg-card px-4 text-[13px] text-foreground outline-none placeholder:text-ink-muted focus:border-brand-bright focus:ring-2 focus:ring-ring/25"
                 aria-label="Ask Dev's AI a question"
+                {...register("question")}
               />
               <button
                 type="submit"
-                disabled={sending || !input.trim()}
+                disabled={isSending || !questionValue.trim()}
                 aria-label="Send question"
                 className="btn-brand-shiny inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full disabled:opacity-50"
               >

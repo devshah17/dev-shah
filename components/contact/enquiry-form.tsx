@@ -1,36 +1,20 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { enquirySchema, type EnquiryInput } from "@/lib/validation/schemas";
+import { useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import {
+  ENQUIRY_BUDGETS,
+  ENQUIRY_SERVICES,
+  ENQUIRY_TIMELINES,
+  enquirySchema,
+  type EnquiryInput,
+} from "@/lib/validation/schemas";
+import { cn } from "@/lib/utils";
 
-const SERVICE_OPTIONS: EnquiryInput["service"][] = [
-  "Full Stack Development",
-  "Frontend Architecture",
-  "Backend & API Engineering",
-  "Cloud Infrastructure & DevOps",
-  "AI Integration & Automation",
-  "Technical Consulting & Architecture",
-  "Engineering Role / Opportunity",
-];
-
-const BUDGET_OPTIONS: EnquiryInput["budget"][] = [
-  "Exploring scope / TBD",
-  "Not applicable (Full-time / Role)",
-  "Under $5k",
-  "$5k – $15k",
-  "$15k – $40k",
-  "$40k+",
-];
-
-const TIMELINE_OPTIONS: EnquiryInput["timeline"][] = [
-  "Immediate / This month",
-  "1 – 3 months",
-  "3 – 6 months",
-  "Flexible / Long-term",
-];
-
-const INITIAL_FORM: EnquiryInput = {
+const INITIAL_VALUES: EnquiryInput = {
   name: "",
   company: "",
   email: "",
@@ -39,90 +23,88 @@ const INITIAL_FORM: EnquiryInput = {
   budget: "Exploring scope / TBD",
   timeline: "1 – 3 months",
   description: "",
+  website: "",
 };
 
+const MAX_DESCRIPTION = 4000;
+
 export function EnquiryForm() {
-  const [form, setForm] = useState<EnquiryInput>(INITIAL_FORM);
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [serverMessage, setServerMessage] = useState("");
+  const [serverBanner, setServerBanner] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
-  function updateField<K extends keyof EnquiryInput>(
-    key: K,
-    value: EnquiryInput[K],
-  ) {
-    setForm((prev) => ({ ...prev, [key]: value }));
-    if (fieldErrors[key]) {
-      setFieldErrors((prev) => {
-        const next = { ...prev };
-        delete next[key];
-        return next;
-      });
-    }
-  }
+  const {
+    register,
+    handleSubmit,
+    setError,
+    reset,
+    control,
+    formState: { errors, isSubmitting },
+  } = useForm<EnquiryInput>({
+    resolver: zodResolver(enquirySchema),
+    defaultValues: INITIAL_VALUES,
+    mode: "onTouched",
+  });
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setServerMessage("");
+  const descriptionValue = useWatch({ control, name: "description" }) ?? "";
 
-    const parsed = enquirySchema.safeParse(form);
-    if (!parsed.success) {
-      const nextErrors: Record<string, string> = {};
-      for (const issue of parsed.error.issues) {
-        const field = String(issue.path[0] ?? "");
-        if (field && !nextErrors[field]) {
-          nextErrors[field] = issue.message;
-        }
-      }
-      setFieldErrors(nextErrors);
-      setStatus("error");
-      setServerMessage("Please review the highlighted fields before sending.");
-      return;
-    }
-
-    setStatus("submitting");
-    setFieldErrors({});
+  async function onSubmit(values: EnquiryInput) {
+    setServerBanner(null);
 
     try {
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify(values),
       });
 
       const payload = (await response.json()) as {
-        ok: boolean;
+        ok?: boolean;
         message?: string;
         error?: string;
         fields?: Record<string, string>;
       };
 
       if (!response.ok || !payload.ok) {
-        setStatus("error");
-        setFieldErrors(payload.fields ?? {});
-        setServerMessage(payload.error ?? "Please double-check your details and try again.");
+        if (payload.fields) {
+          for (const [key, message] of Object.entries(payload.fields)) {
+            if (key in INITIAL_VALUES) {
+              setError(key as keyof EnquiryInput, {
+                type: "server",
+                message,
+              });
+            }
+          }
+        }
+        const errMsg =
+          payload.error ?? "Please double-check your details and try again.";
+        setServerBanner({ type: "error", message: errMsg });
+        toast.error(errMsg);
         return;
       }
 
-      setStatus("success");
-      setServerMessage(
+      const successMsg =
         payload.message ??
-          "Thank you for reaching out. Your enquiry has been received.",
-      );
-      setForm(INITIAL_FORM);
+        "Thank you for reaching out. Your enquiry has been received.";
+      setServerBanner({ type: "success", message: successMsg });
+      toast.success("Enquiry received!");
+      reset(INITIAL_VALUES);
     } catch {
-      setStatus("error");
-      setServerMessage("We couldn't submit your message just now. Please try again.");
+      const networkError =
+        "We couldn't submit your message just now. Please try again.";
+      setServerBanner({ type: "error", message: networkError });
+      toast.error(networkError);
     }
   }
 
   const inputClass =
-    "h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/20";
+    "h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/20 aria-invalid:border-destructive";
   const labelClass = "mb-1.5 block text-xs font-semibold text-foreground";
 
   return (
     <form
-      onSubmit={handleSubmit}
+      onSubmit={handleSubmit(onSubmit)}
       className="space-y-5 rounded-[28px] border border-border bg-card p-7 sm:p-9"
       noValidate
     >
@@ -138,6 +120,18 @@ export function EnquiryForm() {
         </p>
       </div>
 
+      {/* Honeypot field hidden from human visitors */}
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="enquiry-website">Website</label>
+        <input
+          id="enquiry-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("website")}
+        />
+      </div>
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="enquiry-name" className={labelClass}>
@@ -146,14 +140,17 @@ export function EnquiryForm() {
           <input
             id="enquiry-name"
             type="text"
-            required
-            value={form.name}
-            onChange={(event) => updateField("name", event.target.value)}
+            autoComplete="name"
             placeholder="Alex Morgan"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? "enquiry-name-error" : undefined}
             className={inputClass}
+            {...register("name")}
           />
-          {fieldErrors.name ? (
-            <p className="mt-1 text-xs text-destructive">{fieldErrors.name}</p>
+          {errors.name?.message ? (
+            <p id="enquiry-name-error" className="mt-1 text-xs text-destructive">
+              {errors.name.message}
+            </p>
           ) : null}
         </div>
 
@@ -164,11 +161,15 @@ export function EnquiryForm() {
           <input
             id="enquiry-company"
             type="text"
-            value={form.company}
-            onChange={(event) => updateField("company", event.target.value)}
+            autoComplete="organization"
             placeholder="Optional"
+            aria-invalid={Boolean(errors.company)}
             className={inputClass}
+            {...register("company")}
           />
+          {errors.company?.message ? (
+            <p className="mt-1 text-xs text-destructive">{errors.company.message}</p>
+          ) : null}
         </div>
       </div>
 
@@ -180,14 +181,17 @@ export function EnquiryForm() {
           <input
             id="enquiry-email"
             type="email"
-            required
-            value={form.email}
-            onChange={(event) => updateField("email", event.target.value)}
+            autoComplete="email"
             placeholder="you@company.com"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "enquiry-email-error" : undefined}
             className={inputClass}
+            {...register("email")}
           />
-          {fieldErrors.email ? (
-            <p className="mt-1 text-xs text-destructive">{fieldErrors.email}</p>
+          {errors.email?.message ? (
+            <p id="enquiry-email-error" className="mt-1 text-xs text-destructive">
+              {errors.email.message}
+            </p>
           ) : null}
         </div>
 
@@ -198,11 +202,15 @@ export function EnquiryForm() {
           <input
             id="enquiry-phone"
             type="tel"
-            value={form.phone}
-            onChange={(event) => updateField("phone", event.target.value)}
+            autoComplete="tel"
             placeholder="Optional"
+            aria-invalid={Boolean(errors.phone)}
             className={inputClass}
+            {...register("phone")}
           />
+          {errors.phone?.message ? (
+            <p className="mt-1 text-xs text-destructive">{errors.phone.message}</p>
+          ) : null}
         </div>
       </div>
 
@@ -213,13 +221,10 @@ export function EnquiryForm() {
           </label>
           <select
             id="enquiry-service"
-            value={form.service}
-            onChange={(event) =>
-              updateField("service", event.target.value as EnquiryInput["service"])
-            }
-            className={`${inputClass} cursor-pointer`}
+            className={cn(inputClass, "cursor-pointer")}
+            {...register("service")}
           >
-            {SERVICE_OPTIONS.map((option) => (
+            {ENQUIRY_SERVICES.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
@@ -233,13 +238,10 @@ export function EnquiryForm() {
           </label>
           <select
             id="enquiry-budget"
-            value={form.budget}
-            onChange={(event) =>
-              updateField("budget", event.target.value as EnquiryInput["budget"])
-            }
-            className={`${inputClass} cursor-pointer`}
+            className={cn(inputClass, "cursor-pointer")}
+            {...register("budget")}
           >
-            {BUDGET_OPTIONS.map((option) => (
+            {ENQUIRY_BUDGETS.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
@@ -253,13 +255,10 @@ export function EnquiryForm() {
           </label>
           <select
             id="enquiry-timeline"
-            value={form.timeline}
-            onChange={(event) =>
-              updateField("timeline", event.target.value as EnquiryInput["timeline"])
-            }
-            className={`${inputClass} cursor-pointer`}
+            className={cn(inputClass, "cursor-pointer")}
+            {...register("timeline")}
           >
-            {TIMELINE_OPTIONS.map((option) => (
+            {ENQUIRY_TIMELINES.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
@@ -269,35 +268,58 @@ export function EnquiryForm() {
       </div>
 
       <div>
-        <label htmlFor="enquiry-description" className={labelClass}>
-          How Can We Work Together? <span className="text-brand">*</span>
-        </label>
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <label htmlFor="enquiry-description" className="text-xs font-semibold text-foreground">
+            How Can We Work Together? <span className="text-brand">*</span>
+          </label>
+          <span
+            className={cn(
+              "text-[11px] tabular-nums",
+              descriptionValue.length > MAX_DESCRIPTION
+                ? "text-destructive"
+                : "text-ink-muted",
+            )}
+          >
+            {descriptionValue.length}/{MAX_DESCRIPTION}
+          </span>
+        </div>
         <textarea
           id="enquiry-description"
           rows={5}
-          required
-          value={form.description}
-          onChange={(event) => updateField("description", event.target.value)}
           placeholder="Share your goals, product stage, role overview, or any context that would help me prepare a useful reply..."
-          className="w-full resize-y rounded-xl border border-input bg-background p-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/20"
+          aria-invalid={Boolean(errors.description)}
+          aria-describedby={
+            errors.description ? "enquiry-description-error" : undefined
+          }
+          className="w-full resize-y rounded-xl border border-input bg-background p-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-2 focus:ring-ring/20 aria-invalid:border-destructive"
+          {...register("description")}
         />
-        {fieldErrors.description ? (
-          <p className="mt-1 text-xs text-destructive">
-            {fieldErrors.description}
+        {errors.description?.message ? (
+          <p
+            id="enquiry-description-error"
+            className="mt-1 text-xs text-destructive"
+          >
+            {errors.description.message}
           </p>
         ) : null}
       </div>
 
-      {status === "success" ? (
-        <div className="flex items-start gap-2.5 rounded-2xl border border-brand-border bg-brand-soft p-4 text-sm leading-relaxed text-brand">
+      {serverBanner?.type === "success" ? (
+        <div
+          role="status"
+          className="flex items-start gap-2.5 rounded-2xl border border-brand-border bg-brand-soft p-4 text-sm leading-relaxed text-brand-ink"
+        >
           <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
-          <span>{serverMessage}</span>
+          <span>{serverBanner.message}</span>
         </div>
       ) : null}
 
-      {status === "error" && serverMessage ? (
-        <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3.5 text-xs text-destructive">
-          {serverMessage}
+      {serverBanner?.type === "error" ? (
+        <div
+          role="alert"
+          className="rounded-xl border border-destructive/30 bg-destructive/10 p-3.5 text-xs text-destructive"
+        >
+          {serverBanner.message}
         </div>
       ) : null}
 
@@ -307,11 +329,20 @@ export function EnquiryForm() {
         </p>
         <button
           type="submit"
-          disabled={status === "submitting"}
+          disabled={isSubmitting}
           className="btn-brand-shiny inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold transition-all hover:-translate-y-0.5 disabled:opacity-60"
         >
-          {status === "submitting" ? "Sending..." : "Send Enquiry"}
-          <ArrowRight className="size-4" />
+          {isSubmitting ? (
+            <>
+              <Loader2 className="size-4 animate-spin" />
+              Sending...
+            </>
+          ) : (
+            <>
+              Send Enquiry
+              <ArrowRight className="size-4" />
+            </>
+          )}
         </button>
       </div>
     </form>

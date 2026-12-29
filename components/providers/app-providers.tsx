@@ -1,80 +1,38 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { useEffect, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
+import { Toaster } from "sonner";
 import { CommandPalette } from "@/components/shared/command-palette";
 import { ResumeDialog } from "@/components/shared/resume-dialog";
 import { AiAssistantWidget } from "@/components/shared/ai-assistant-widget";
-import { siteConfig } from "@/lib/data/site";
-
-interface AppUIContextValue {
-  openCommandPalette: () => void;
-  closeCommandPalette: () => void;
-  isCommandOpen: boolean;
-  openResume: () => void;
-  closeResume: () => void;
-  isResumeOpen: boolean;
-  openAssistant: () => void;
-  closeAssistant: () => void;
-  isAssistantOpen: boolean;
-}
-
-const AppUIContext = createContext<AppUIContextValue | null>(null);
-
-export function useAppUI(): AppUIContextValue {
-  const ctx = useContext(AppUIContext);
-  if (!ctx) {
-    throw new Error("useAppUI must be used inside AppProviders");
-  }
-  return ctx;
-}
+import {
+  THEME_STORAGE_KEY,
+  useThemeStore,
+  useUIStore,
+} from "@/lib/stores";
 
 export function AppProviders({ children }: { children: ReactNode }) {
-  const [isCommandOpen, setIsCommandOpen] = useState(false);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [isAssistantOpen, setIsAssistantOpen] = useState(false);
+  const isCommandOpen = useUIStore((s) => s.isCommandOpen);
+  const closeCommandPalette = useUIStore((s) => s.closeCommandPalette);
+  const isResumeOpen = useUIStore((s) => s.isResumeOpen);
+  const closeResume = useUIStore((s) => s.closeResume);
+  const isAssistantOpen = useUIStore((s) => s.isAssistantOpen);
+  const openAssistant = useUIStore((s) => s.openAssistant);
+  const closeAssistant = useUIStore((s) => s.closeAssistant);
+  const palette = useThemeStore((s) => s.palette);
+  const syncFromStorage = useThemeStore((s) => s.syncFromStorage);
 
-  const openCommandPalette = useCallback(() => {
-    setIsResumeOpen(false);
-    setIsAssistantOpen(false);
-    setIsCommandOpen(true);
-  }, []);
-
-  const closeCommandPalette = useCallback(() => {
-    setIsCommandOpen(false);
-  }, []);
-
-  const openResume = useCallback(() => {
-    if (siteConfig.resumeUrl) {
-      window.open(siteConfig.resumeUrl, "_blank", "noopener,noreferrer");
-      return;
+  useEffect(() => {
+    syncFromStorage();
+    function handleStorage(event: StorageEvent) {
+      if (event.key === THEME_STORAGE_KEY) {
+        syncFromStorage();
+      }
     }
-    setIsCommandOpen(false);
-    setIsAssistantOpen(false);
-    setIsResumeOpen(true);
-  }, []);
-
-  const closeResume = useCallback(() => {
-    setIsResumeOpen(false);
-  }, []);
-
-  const openAssistant = useCallback(() => {
-    setIsCommandOpen(false);
-    setIsResumeOpen(false);
-    setIsAssistantOpen(true);
-  }, []);
-
-  const closeAssistant = useCallback(() => {
-    setIsAssistantOpen(false);
-  }, []);
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+  }, [syncFromStorage]);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -88,66 +46,53 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setIsResumeOpen(false);
-        setIsAssistantOpen(false);
-        setIsCommandOpen((prev) => !prev);
+        useUIStore.getState().toggleCommandPalette();
         return;
       }
 
       if (event.key === "Escape") {
-        setIsCommandOpen(false);
-        setIsResumeOpen(false);
-        setIsAssistantOpen(false);
+        useUIStore.getState().closeAllOverlays();
         return;
       }
 
-      if (event.key === "/" && !isInput && !isCommandOpen && !isResumeOpen && !isAssistantOpen) {
+      const ui = useUIStore.getState();
+      if (
+        event.key === "/" &&
+        !isInput &&
+        !ui.isCommandOpen &&
+        !ui.isResumeOpen &&
+        !ui.isAssistantOpen
+      ) {
         event.preventDefault();
-        setIsCommandOpen(true);
+        ui.openCommandPalette();
       }
     }
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isCommandOpen, isResumeOpen, isAssistantOpen]);
-
-  const value = useMemo<AppUIContextValue>(
-    () => ({
-      openCommandPalette,
-      closeCommandPalette,
-      isCommandOpen,
-      openResume,
-      closeResume,
-      isResumeOpen,
-      openAssistant,
-      closeAssistant,
-      isAssistantOpen,
-    }),
-    [
-      openCommandPalette,
-      closeCommandPalette,
-      isCommandOpen,
-      openResume,
-      closeResume,
-      isResumeOpen,
-      openAssistant,
-      closeAssistant,
-      isAssistantOpen,
-    ],
-  );
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <AppUIContext.Provider value={value}>
-        {children}
-        <CommandPalette open={isCommandOpen} onClose={closeCommandPalette} />
-        <ResumeDialog open={isResumeOpen} onClose={closeResume} />
-        <AiAssistantWidget
-          open={isAssistantOpen}
-          onOpen={openAssistant}
-          onClose={closeAssistant}
-        />
-      </AppUIContext.Provider>
+      {children}
+      <CommandPalette open={isCommandOpen} onClose={closeCommandPalette} />
+      <ResumeDialog open={isResumeOpen} onClose={closeResume} />
+      <AiAssistantWidget
+        open={isAssistantOpen}
+        onOpen={openAssistant}
+        onClose={closeAssistant}
+      />
+      <Toaster
+        position="bottom-left"
+        theme={palette === "obsidian-gloss" ? "dark" : "light"}
+        richColors
+        closeButton
+        toastOptions={{
+          classNames: {
+            toast: "rounded-2xl border border-border bg-card text-foreground shadow-soft",
+          },
+        }}
+      />
     </MotionConfig>
   );
 }

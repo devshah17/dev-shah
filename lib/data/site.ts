@@ -1,4 +1,5 @@
 import type { ProfileStat, SiteConfig } from "@/lib/types/portfolio";
+import { getPublicSiteUrl } from "@/lib/config/env";
 import { projects } from "./projects";
 
 /**
@@ -31,7 +32,7 @@ export const siteConfig: SiteConfig = {
     "Share your project scope, target timeline, or role details—every enquiry receives a direct, thoughtful follow-up.",
   resumeUrl: null, // Drop PDF at public/resume.pdf and change to "/resume.pdf"
   resumeUpdatedLabel: "Request the latest PDF resume directly or email knshah9429@gmail.com.",
-  siteUrl: "https://example.com",
+  siteUrl: getPublicSiteUrl(),
   contacts: {
     email: "knshah9429@gmail.com",
     emailPlaceholder: "knshah9429@gmail.com",

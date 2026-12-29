@@ -7,15 +7,17 @@ import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { DsMonogram } from "@/components/brand/ds-monogram";
 import { ThemeToggle } from "@/components/brand/theme-toggle";
-import { useAppUI } from "@/components/providers/app-providers";
+import { useUIStore } from "@/lib/stores";
 import { navItems, siteConfig } from "@/lib/data/site";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { openResume } = useAppUI();
+  const openResume = useUIStore((s) => s.openResume);
+  const mobileOpen = useUIStore((s) => s.isMobileMenuOpen);
+  const setMobileOpen = useUIStore((s) => s.setMobileMenuOpen);
+  const toggleMobileMenu = useUIStore((s) => s.toggleMobileMenu);
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     function handleScroll() {
@@ -110,7 +112,7 @@ export function Navbar() {
 
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={toggleMobileMenu}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-surface lg:hidden"

@@ -1,3 +1,4 @@
+import "server-only";
 import mongoose from "mongoose";
 
 declare global {
@@ -35,6 +36,12 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     });
   }
 
-  cache.conn = await cache.promise;
-  return cache.conn;
+  try {
+    cache.conn = await cache.promise;
+    return cache.conn;
+  } catch (error) {
+    // Reset failed promise so subsequent requests can retry cleanly.
+    cache.promise = null;
+    throw error;
+  }
 }

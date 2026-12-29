@@ -11,11 +11,11 @@ import {
 import { ArrowUpRight, Layers, Sparkles } from "lucide-react";
 import { AiAvatar } from "@/components/shared/ai-avatar";
 import { LiveIstClock } from "@/components/home/live-ist-clock";
-import { useAppUI } from "@/components/providers/app-providers";
+import { useUIStore } from "@/lib/stores";
 import { projects } from "@/lib/data/projects";
 
 export function Hero3DStage() {
-  const { openAssistant } = useAppUI();
+  const openAssistant = useUIStore((s) => s.openAssistant);
   const stageRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
 

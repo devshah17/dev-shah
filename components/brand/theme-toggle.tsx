@@ -1,40 +1,18 @@
 "use client";
 
-import { useLayoutEffect } from "react";
 import { Moon, Sun } from "lucide-react";
-import {
-  PORTFOLIO_THEMES,
-  getThemeById,
-  type PaletteId,
-} from "@/lib/data/themes";
+import { THEME_STORAGE_KEY, useThemeStore } from "@/lib/stores";
+import type { PaletteId } from "@/lib/data/themes";
 import { cn } from "@/lib/utils";
 
-export const THEME_STORAGE_KEY = "ds-palette";
+export { THEME_STORAGE_KEY };
 
 export function applyPalette(id: PaletteId) {
-  const theme = getThemeById(id);
-  const root = document.documentElement;
-  root.dataset.palette = theme.id;
-  root.dataset.theme = theme.isDark ? "dark" : "light";
-  if (theme.isDark) {
-    root.classList.add("dark");
-  } else {
-    root.classList.remove("dark");
-  }
-  try {
-    localStorage.setItem(THEME_STORAGE_KEY, theme.id);
-  } catch {
-    // Ignore storage access errors in restricted browsing contexts.
-  }
+  useThemeStore.getState().setPalette(id);
 }
 
 export function toggleDocumentTheme(): PaletteId {
-  const isDark = document.documentElement.classList.contains("dark");
-  const next: PaletteId = isDark
-    ? PORTFOLIO_THEMES[0].id
-    : PORTFOLIO_THEMES[1].id;
-  applyPalette(next);
-  return next;
+  return useThemeStore.getState().togglePalette();
 }
 
 interface ThemeToggleProps {
@@ -42,22 +20,13 @@ interface ThemeToggleProps {
 }
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
-  useLayoutEffect(() => {
-    try {
-      const stored = localStorage.getItem(THEME_STORAGE_KEY);
-      if (stored) {
-        applyPalette(getThemeById(stored).id);
-      }
-    } catch {
-      // Ignore storage access errors.
-    }
-  }, []);
+  const togglePalette = useThemeStore((s) => s.togglePalette);
 
   return (
     <button
       type="button"
       onClick={() => {
-        toggleDocumentTheme();
+        togglePalette();
       }}
       aria-label="Toggle between Pure White light theme and Obsidian Gloss dark theme"
       title="Switch Pure White / Obsidian Gloss"

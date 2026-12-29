@@ -1,16 +1,19 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { insightCategories, insights } from "@/lib/data/insights";
+import { usePortfolioStore } from "@/lib/stores";
 import { ArticleCover } from "@/components/shared/article-cover";
 import { NewsletterForm } from "@/components/shared/newsletter-form";
 import { cn, formatDisplayDate } from "@/lib/utils";
 
 export function InsightsBrowser() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
-  const [query, setQuery] = useState<string>("");
+  const selectedCategory = usePortfolioStore((s) => s.insightCategory);
+  const query = usePortfolioStore((s) => s.insightQuery);
+  const setSelectedCategory = usePortfolioStore((s) => s.setInsightCategory);
+  const setQuery = usePortfolioStore((s) => s.setInsightQuery);
+  const resetInsightFilters = usePortfolioStore((s) => s.resetInsightFilters);
 
   const featured = insights.find((item) => item.featured) ?? insights[0];
   const normalizedQuery = query.trim().toLowerCase();
@@ -109,10 +112,7 @@ export function InsightsBrowser() {
             {selectedCategory !== "All" || query.trim() !== "" ? (
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedCategory("All");
-                  setQuery("");
-                }}
+                onClick={resetInsightFilters}
                 className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-full border border-border px-3.5 text-xs font-medium text-ink-secondary hover:text-foreground"
               >
                 <X className="size-3.5" />
@@ -174,7 +174,7 @@ export function InsightsBrowser() {
           {gridArticles.map((article) => (
             <article
               key={article.slug}
-              className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all hover:border-brand-border hover:shadow-[0_18px_40px_-26px_rgba(20,83,74,0.2)]"
+              className="shadow-soft group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all hover:border-brand-border"
             >
               <Link href={`/insights/${article.slug}`} className="block">
                 <ArticleCover

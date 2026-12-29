@@ -16,10 +16,10 @@ import { siteConfig } from "@/lib/data/site";
 import { TiltCard } from "@/components/shared/tilt-card";
 import { AiAvatar } from "@/components/shared/ai-avatar";
 import { LiveIstClock } from "@/components/home/live-ist-clock";
-import { useAppUI } from "@/components/providers/app-providers";
+import { useUIStore } from "@/lib/stores";
 
 export function PersonalBento() {
-  const { openAssistant } = useAppUI();
+  const openAssistant = useUIStore((s) => s.openAssistant);
 
   const socials = [
     {

@@ -1,12 +1,18 @@
-import { z } from "zod";
+import { assistantQuestionSchema } from "@/lib/validation/schemas";
+import {
+  checkRateLimit,
+  getClientIdentifier,
+  noStoreJson,
+  readJsonWithLimit,
+} from "@/lib/server/api-helpers";
 import { coreExpertiseAreas, siteConfig } from "@/lib/data/site";
 import { projects } from "@/lib/data/projects";
 import { techCategories } from "@/lib/data/technologies";
 import { timelineMilestones } from "@/lib/data/timeline";
 
-const messageSchema = z.object({
-  question: z.string().trim().min(1).max(600),
-});
+const RATE_LIMIT_MAX = 30;
+const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+const MAX_BODY_BYTES = 4 * 1024; // 4 KB
 
 interface AssistantLink {
   label: string;
@@ -199,22 +205,36 @@ function buildGroundedReply(raw: string): AssistantReply {
 }
 
 export async function POST(request: Request) {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ ok: false, error: "Invalid request." }, { status: 400 });
+  const clientId = getClientIdentifier(request);
+  const limit = checkRateLimit(`assistant:${clientId}`, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS);
+  if (!limit.allowed) {
+    return noStoreJson(
+      {
+        ok: false,
+        error: "You're asking pretty quickly! Give it a few seconds and try again.",
+      },
+      429,
+      { "Retry-After": String(limit.retryAfterSeconds) },
+    );
   }
 
-  const parsed = messageSchema.safeParse(body);
+  const body = await readJsonWithLimit(request, MAX_BODY_BYTES);
+  if (!body.ok) {
+    return noStoreJson({ ok: false, error: body.error }, body.status);
+  }
+
+  const parsed = assistantQuestionSchema.safeParse(body.data);
   if (!parsed.success) {
-    return Response.json(
-      { ok: false, error: "Please ask a short question." },
-      { status: 400 },
+    return noStoreJson(
+      {
+        ok: false,
+        error: parsed.error.issues[0]?.message ?? "Please ask a short question.",
+      },
+      400,
     );
   }
 
   // Phase 2 optional upgrade: connect OpenAI or Gemini API using the same verified profile context.
   const reply = buildGroundedReply(parsed.data.question);
-  return Response.json({ ok: true, ...reply });
+  return noStoreJson({ ok: true, ...reply });
 }
