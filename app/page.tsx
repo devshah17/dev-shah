@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { HeroSection } from "@/components/home/hero-section";
 import { PersonalBento } from "@/components/home/personal-bento";
+import { CareerTimeline } from "@/components/about/career-timeline";
 import { TechStackMap } from "@/components/home/tech-stack-map";
 import { SolutionShowcase } from "@/components/home/solution-showcase";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
@@ -67,8 +68,8 @@ export default function HomePage() {
                   <span className="text-brand">case studies.</span>
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-                  From AI-powered products and PWA marketplaces with Stripe to
-                  automotive platforms and real-time Socket.IO social apps.
+                  From two-sided AI marketplaces, healthcare, and Q&amp;A platforms
+                  to finance tools, AI assistants, and real-time Socket.IO apps.
                 </p>
               </div>
               <Link
@@ -160,6 +161,40 @@ export default function HomePage() {
           <ScrollReveal>
             <PersonalBento />
           </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 4b. Professional Journey Timeline */}
+      <section id="journey" className="border-b border-border py-20 sm:py-28">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+            <ScrollReveal className="lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
+                <p className="font-hand text-3xl font-semibold leading-none text-brand-ink">
+                  the journey so far
+                </p>
+                <h2 className="mt-2 font-editorial text-4xl font-bold leading-[1.06] text-foreground sm:text-5xl">
+                  4+ years of <span className="text-brand">building &amp; leading.</span>
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+                  From Associate Software Engineer to Senior Software Engineer at
+                  Gateway Group of Companies—shipping end-to-end web products,
+                  DevOps automation, and collaborative engineering.
+                </p>
+                <Link
+                  href="/about"
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-brand-border decoration-2 underline-offset-4 transition-colors hover:text-brand-ink hover:decoration-brand-bright"
+                >
+                  Read full profile
+                  <ArrowRight className="size-4" />
+                </Link>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal className="lg:col-span-8" delay={0.05}>
+              <CareerTimeline />
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 

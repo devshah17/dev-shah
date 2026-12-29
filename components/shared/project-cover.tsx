@@ -10,11 +10,12 @@ const READY_IMAGES: Partial<Record<ProjectVisualTheme, string>> = {
 
 const ALT_TEXT: Record<ProjectVisualTheme, string> = {
   "trip-planner": "AI Trip Planner travel itinerary platform",
-  "ai-chatbot": "AI Chatbot conversational interface",
-  marketplace: "AI Service Marketplace PWA layout",
+  "ai-chatbot": "AI Chat Bot conversational interface",
+  marketplace: "AI Service Marketplace two-sided platform layout",
   "expense-tracker": "Expense Tracker financial dashboard preview",
-  "car-dealership": "Hercules Car Dealership platform showcase",
-  "social-app": "Real-time Social Application with live location sharing",
+  "social-app": "Real-time Social Application with live location tracking",
+  "healthcare-platform": "Healthcare Platform responsive UI preview",
+  "qa-platform": "Q&A Web Application thread interface preview",
 };
 
 interface ProjectCoverProps {
@@ -81,40 +82,6 @@ export function ProjectCover({ theme, className }: ProjectCoverProps) {
         </div>
       ) : null}
 
-      {theme === "car-dealership" ? (
-        <div className="relative w-full max-w-[310px] rounded-2xl border border-border/90 bg-white p-5 text-[#23211F] shadow-[0_18px_40px_-22px_rgba(35,33,31,0.22)] transition-transform duration-500 group-hover:-translate-y-0.5">
-          <div className="flex items-center justify-between border-b border-[#F0EAE1] pb-2.5">
-            <span className="font-editorial text-lg font-bold tracking-tight text-[#23211F]">
-              Hercules
-            </span>
-            <span className="size-2 rounded-full bg-[#EA6A3E]" />
-          </div>
-          <div className="mt-4 flex items-center justify-center rounded-xl bg-[#FAF7F2] px-4 py-5">
-            <svg viewBox="0 0 200 72" className="h-14 w-full text-[#23211F]">
-              <path
-                d="M16 50 L32 50 L50 26 L112 24 L148 38 L184 42 L184 52 L16 52 Z"
-                fill="#23211F"
-                fillOpacity="0.08"
-                stroke="#23211F"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              />
-              <line x1="66" y1="27" x2="62" y2="39" stroke="#EA6A3E" strokeWidth="2.5" />
-              <circle cx="54" cy="52" r="10" fill="#FFFFFF" stroke="#23211F" strokeWidth="2.2" />
-              <circle cx="148" cy="52" r="10" fill="#FFFFFF" stroke="#23211F" strokeWidth="2.2" />
-              <circle cx="54" cy="52" r="2.6" fill="#EA6A3E" />
-              <circle cx="148" cy="52" r="2.6" fill="#EA6A3E" />
-            </svg>
-          </div>
-          <div className="mt-3.5 flex items-center justify-between">
-            <span className="h-2 w-24 rounded-full bg-[#23211F]/12" />
-            <span className="rounded-full bg-[#FFF1EB] px-3 py-1 text-[9.5px] font-semibold text-[#C8461A]">
-              Explore
-            </span>
-          </div>
-        </div>
-      ) : null}
-
       {theme === "social-app" ? (
         <div className="relative flex w-full max-w-[315px] gap-3 transition-transform duration-500 group-hover:-translate-y-0.5">
           <div className="flex-1 space-y-2.5 rounded-2xl border border-border/90 bg-white p-3.5 text-[#23211F] shadow-[0_18px_40px_-22px_rgba(35,33,31,0.22)]">
@@ -155,6 +122,77 @@ export function ProjectCover({ theme, className }: ProjectCoverProps) {
             <span className="text-center text-[9px] font-semibold text-[#C8461A]">
               Sync
             </span>
+          </div>
+        </div>
+      ) : null}
+
+      {theme === "healthcare-platform" ? (
+        <div className="relative w-full max-w-[310px] rounded-2xl border border-border/90 bg-white p-5 text-[#23211F] shadow-[0_18px_40px_-22px_rgba(35,33,31,0.22)] transition-transform duration-500 group-hover:-translate-y-0.5">
+          <div className="flex items-center justify-between border-b border-[#F0EAE1] pb-3">
+            <div className="flex items-center gap-2">
+              <span className="flex size-6 items-center justify-center rounded-lg bg-[#FFF1EB] text-xs font-bold text-[#C8461A]">
+                +
+              </span>
+              <span className="h-2.5 w-20 rounded-full bg-[#23211F]/18" />
+            </div>
+            <span className="rounded-full bg-[#FFF1EB] px-2.5 py-0.5 text-[9.5px] font-semibold text-[#C8461A]">
+              Active
+            </span>
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-2.5">
+            <div className="rounded-xl bg-[#FAF7F2] p-3">
+              <span className="block h-1.5 w-10 rounded-full bg-[#23211F]/15" />
+              <span className="mt-2.5 block h-3 w-14 rounded-full bg-[#EA6A3E]/85" />
+            </div>
+            <div className="rounded-xl bg-[#FAF7F2] p-3">
+              <span className="block h-1.5 w-12 rounded-full bg-[#23211F]/15" />
+              <span className="mt-2.5 block h-3 w-10 rounded-full bg-[#23211F]/22" />
+            </div>
+          </div>
+          <div className="mt-3.5 space-y-2">
+            <div className="flex items-center justify-between rounded-lg border border-[#F0EAE1] px-2.5 py-2">
+              <span className="h-2 w-24 rounded-full bg-[#23211F]/15" />
+              <span className="size-2 rounded-full bg-[#EA6A3E]" />
+            </div>
+            <div className="flex items-center justify-between rounded-lg border border-[#F0EAE1] px-2.5 py-2">
+              <span className="h-2 w-20 rounded-full bg-[#23211F]/15" />
+              <span className="h-1.5 w-8 rounded-full bg-[#23211F]/15" />
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {theme === "qa-platform" ? (
+        <div className="relative w-full max-w-[310px] space-y-2.5 transition-transform duration-500 group-hover:-translate-y-0.5">
+          <div className="rounded-2xl border border-border/90 bg-white p-4 text-[#23211F] shadow-[0_18px_40px_-22px_rgba(35,33,31,0.22)]">
+            <div className="flex items-start gap-3">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#FFF1EB] text-[10px] font-bold text-[#C8461A]">
+                Q
+              </span>
+              <div className="flex-1 space-y-2">
+                <span className="block h-2.5 w-4/5 rounded-full bg-[#23211F]/20" />
+                <span className="block h-2 w-3/5 rounded-full bg-[#23211F]/10" />
+                <div className="flex gap-1.5 pt-1">
+                  <span className="rounded-full bg-[#FAF7F2] px-2 py-0.5 text-[9px] font-medium text-[#514D46]">
+                    API
+                  </span>
+                  <span className="rounded-full bg-[#FFF1EB] px-2 py-0.5 text-[9px] font-semibold text-[#C8461A]">
+                    React
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="ml-5 rounded-2xl border border-brand-border/70 bg-[#FFF1EB] p-3.5 text-[#23211F] shadow-[0_12px_28px_-18px_rgba(200,70,26,0.28)]">
+            <div className="flex items-center gap-2.5">
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-white text-[10px] font-bold text-[#C8461A] shadow-xs">
+                A
+              </span>
+              <div className="flex-1 space-y-1.5">
+                <span className="block h-2 w-full rounded-full bg-[#EA6A3E]/45" />
+                <span className="block h-2 w-2/3 rounded-full bg-[#EA6A3E]/25" />
+              </div>
+            </div>
           </div>
         </div>
       ) : null}

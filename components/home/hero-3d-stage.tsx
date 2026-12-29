@@ -12,6 +12,7 @@ import { ArrowUpRight, Layers, Sparkles } from "lucide-react";
 import { AiAvatar } from "@/components/shared/ai-avatar";
 import { LiveIstClock } from "@/components/home/live-ist-clock";
 import { useAppUI } from "@/components/providers/app-providers";
+import { projects } from "@/lib/data/projects";
 
 export function Hero3DStage() {
   const { openAssistant } = useAppUI();
@@ -132,7 +133,7 @@ export function Hero3DStage() {
         >
           <div>
             <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-brand-ink">
-              ~3 Years Building
+              4+ Years Building
             </p>
             <p className="mt-0.5 text-xs font-semibold text-foreground">
               Web Apps · Real-Time · AI
@@ -155,7 +156,7 @@ export function Hero3DStage() {
         >
           <Layers className="size-3.5 text-brand-bright" />
           <span className="text-[11px] font-semibold text-foreground">
-            6 Shipped Case Studies
+            {projects.length} Shipped Case Studies
           </span>
           <Sparkles className="size-3 text-brand-bright" />
         </motion.div>

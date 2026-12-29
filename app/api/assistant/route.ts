@@ -2,6 +2,7 @@ import { z } from "zod";
 import { coreExpertiseAreas, siteConfig } from "@/lib/data/site";
 import { projects } from "@/lib/data/projects";
 import { techCategories } from "@/lib/data/technologies";
+import { timelineMilestones } from "@/lib/data/timeline";
 
 const messageSchema = z.object({
   question: z.string().trim().min(1).max(600),
@@ -21,12 +22,35 @@ interface AssistantReply {
 function buildGroundedReply(raw: string): AssistantReply {
   const q = raw.toLowerCase();
 
+  if (
+    q.includes("timeline") ||
+    q.includes("career") ||
+    q.includes("journey") ||
+    q.includes("company") ||
+    q.includes("gateway") ||
+    q.includes("senior") ||
+    q.includes("education") ||
+    q.includes("degree") ||
+    q.includes("mbit")
+  ) {
+    const roles = timelineMilestones
+      .map((m) => `${m.title} at ${m.organization} (${m.period})`)
+      .join(" · ");
+    return {
+      answer: `Dev's journey (4+ years of experience): ${roles}.`,
+      links: [
+        { label: "View Career Timeline", href: "/about#journey" },
+        { label: "Get in Touch", href: "/contact" },
+      ],
+    };
+  }
+
   if (q.includes("skill") || q.includes("stack") || q.includes("tech") || q.includes("language")) {
     const summary = techCategories
       .map((cat) => `${cat.shortLabel}: ${cat.items.map((i) => i.name).join(", ")}`)
       .join(" · ");
     return {
-      answer: `Dev works across the full stack with ~3 years of experience. ${summary}.`,
+      answer: `Dev works across the full stack with 4+ years of experience. ${summary}.`,
       links: [
         { label: "See Services & Expertise", href: "/expertise" },
         { label: "Browse Case Studies", href: "/projects" },
@@ -47,8 +71,8 @@ function buildGroundedReply(raw: string): AssistantReply {
     return {
       answer: `${p.name}: ${p.summary} Dev also integrates AI across the AI Trip Planner and AI Service Marketplace.`,
       links: [
-        { label: "Open AI Chatbot", href: `/projects/${p.slug}` },
-        { label: "View All AI Work", href: "/projects" },
+        { label: "Open AI Chat Bot", href: `/projects/${p.slug}` },
+        { label: "View All Projects", href: "/projects" },
       ],
     };
   }
@@ -61,7 +85,7 @@ function buildGroundedReply(raw: string): AssistantReply {
     };
   }
 
-  if (q.includes("expense") || q.includes("finance") || q.includes("tracker")) {
+  if (q.includes("expense") || q.includes("finance") || q.includes("tracker") || q.includes("split")) {
     const p = projects.find((item) => item.slug === "expense-tracker")!;
     return {
       answer: `${p.name}: ${p.summary}`,
@@ -69,11 +93,19 @@ function buildGroundedReply(raw: string): AssistantReply {
     };
   }
 
-  if (q.includes("hercules") || q.includes("car") || q.includes("dealer") || q.includes("cosmos")) {
-    const p = projects.find((item) => item.slug === "hercules-car-dealership")!;
+  if (q.includes("healthcare") || q.includes("vue") || q.includes("ant design")) {
+    const p = projects.find((item) => item.slug === "healthcare-platform")!;
     return {
       answer: `${p.name}: ${p.summary}`,
-      links: [{ label: "Open Hercules Case Study", href: `/projects/${p.slug}` }],
+      links: [{ label: "Open Healthcare Platform", href: `/projects/${p.slug}` }],
+    };
+  }
+
+  if (q.includes("q&a") || q.includes("qa ") || q.includes("question") || q.includes("bootstrap")) {
+    const p = projects.find((item) => item.slug === "qa-web-application")!;
+    return {
+      answer: `${p.name}: ${p.summary}`,
+      links: [{ label: "Open Q&A Web Application", href: `/projects/${p.slug}` }],
     };
   }
 
@@ -85,18 +117,33 @@ function buildGroundedReply(raw: string): AssistantReply {
     };
   }
 
-  if (q.includes("project") || q.includes("work") || q.includes("portfolio") || q.includes("ai")) {
+  if (
+    q.includes("project") ||
+    q.includes("work") ||
+    q.includes("portfolio") ||
+    /\bai\b/.test(q)
+  ) {
     const names = projects.map((p) => p.name).join(", ");
     return {
-      answer: `Dev's ${projects.length} featured projects cover AI, full-stack platforms, payments, automotive commerce, and real-time apps: ${names}.`,
+      answer: `Dev's ${projects.length} featured projects cover marketplaces, real-time social, healthcare, Q&A, finance, and AI: ${names}.`,
       links: [{ label: "Explore All Case Studies", href: "/projects" }],
     };
   }
 
-  if (q.includes("social") || q.includes("github") || q.includes("linkedin") || q.includes("instagram") || q.includes("twitter") || q.includes("x ")) {
+  if (
+    q.includes("email") ||
+    q.includes("github") ||
+    q.includes("linkedin") ||
+    q.includes("instagram") ||
+    q.includes("twitter") ||
+    q.includes("x ")
+  ) {
     return {
-      answer: "You can connect with Dev directly on GitHub (@devshah17), LinkedIn, X (@devsh17_), and Instagram (@itzzzdev_).",
+      answer: `You can reach Dev at ${siteConfig.contacts.email ?? "the Contact page"}, or connect on GitHub (@devshah17), LinkedIn, X (@devsh17_), and Instagram (@itzzzdev_).`,
       links: [
+        ...(siteConfig.contacts.email
+          ? [{ label: "Email Dev", href: `mailto:${siteConfig.contacts.email}`, external: true }]
+          : []),
         ...(siteConfig.contacts.github ? [{ label: "GitHub", href: siteConfig.contacts.github, external: true }] : []),
         ...(siteConfig.contacts.linkedin ? [{ label: "LinkedIn", href: siteConfig.contacts.linkedin, external: true }] : []),
         ...(siteConfig.contacts.x ? [{ label: "X", href: siteConfig.contacts.x, external: true }] : []),
@@ -107,7 +154,7 @@ function buildGroundedReply(raw: string): AssistantReply {
 
   if (q.includes("resume") || q.includes("cv")) {
     return {
-      answer: "Dev shares tailored copies of his latest resume directly with hiring teams, recruiters, and consulting clients.",
+      answer: `Dev shares his latest resume PDF directly—reach out via Contact or email ${siteConfig.contacts.email ?? "him"}.`,
       links: [{ label: "Request Resume", href: "/contact" }],
     };
   }
@@ -132,22 +179,21 @@ function buildGroundedReply(raw: string): AssistantReply {
     };
   }
 
-  if (q.includes("experience") || q.includes("about") || q.includes("who") || q.includes("dev") || q.includes("india")) {
+  if (q.includes("experience") || q.includes("about") || q.includes("who") || q.includes("dev") || q.includes("india") || q.includes("ahmedabad")) {
     return {
-      answer: `Dev Shah is a Software Engineer, Full Stack Developer, and Technology Consultant based in India with approximately 3 years of experience across ${coreExpertiseAreas.slice(0, 5).join(", ")}, and more.`,
+      answer: `Dev Shah is a Senior Software Engineer, Full-Stack Developer, and Technology Consultant based in ${siteConfig.location} with 4+ years of experience (Nov 2022 – Present at Gateway Group of Companies) across ${coreExpertiseAreas.slice(0, 5).join(", ")}, and more.`,
       links: [
         { label: "Read About Dev", href: "/about" },
-        { label: "Get in Touch", href: "/contact" },
+        { label: "Career Timeline", href: "/about#journey" },
       ],
     };
   }
 
   return {
-    answer:
-      "I'm Dev's portfolio guide! I can share details about his ~3 years of experience, tech stack (JavaScript, TypeScript, Python, React.js, Next.js, Node.js, MongoDB, SQL, Cosmos DB, Redis, Docker, Kubernetes, Socket.IO, OpenAI & Gemini), any of his 6 projects, or how to hire him.",
+    answer: `I'm Dev's portfolio guide! I can share details about his 4+ years at Gateway Group of Companies (Senior Software Engineer, Dec 2026 – Present), tech stack, any of his ${projects.length} projects, education at MBIT, or how to get in touch.`,
     links: [
       { label: "Selected Work", href: "/projects" },
-      { label: "Contact Dev", href: "/contact" },
+      { label: "Career Timeline", href: "/about#journey" },
     ],
   };
 }

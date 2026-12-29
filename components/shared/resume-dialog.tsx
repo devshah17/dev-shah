@@ -84,11 +84,12 @@ export function ResumeDialog({ open, onClose }: ResumeDialogProps) {
                 </p>
                 <ul className="space-y-2 text-sm text-ink-secondary">
                   {[
-                    "Experience — Approximately 3 years · Based in India",
-                    "Languages & Frontend — JavaScript, TypeScript, Python, React.js, Next.js, Redux Toolkit",
-                    "Backend & Real-time — Node.js, Express.js, REST APIs, GraphQL, Socket.IO, WebSockets",
-                    "Data & Cloud — MongoDB, MySQL, PostgreSQL, Azure Cosmos DB, Redis, Azure, AWS, GCP",
-                    "DevOps & AI — Docker, Kubernetes, Jenkins, Azure DevOps, OpenAI & Gemini APIs",
+                    "Experience — 4+ years (Nov 2022 – Present) · Ahmedabad, India",
+                    "Current Role — Senior Software Engineer, Gateway Group of Companies (Dec 2026 – Present)",
+                    "Frontend — JavaScript, TypeScript, React.js, Vue.js, Next.js, Redux Toolkit, MUI, Ant Design",
+                    "Backend & Data — Node.js, Express.js, REST APIs, Socket.IO, PostgreSQL, MySQL, MongoDB, Cosmos DB",
+                    "DevOps & AI — Docker, Jenkins, Azure DevOps, CI/CD, OpenAI & Google Gemini APIs",
+                    "Education — B.E. Computer Engineering, MBIT (Aug 2019 – Aug 2023)",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand" />

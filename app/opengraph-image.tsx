@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/data/site";
 
-export const alt = `${siteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`;
+export const alt = `${siteConfig.name} — Senior Software Engineer | Full-Stack Developer | Technology Consultant`;
 export const size = {
   width: 1200,
   height: 630,
@@ -48,8 +48,8 @@ export default function OpenGraphImage() {
             >
               DS
             </div>
-            <div style={{ fontSize: "20px", color: "#514D46" }}>
-              Software Engineer | Full Stack Developer | Consultant
+            <div style={{ fontSize: "20px", color: "#424240" }}>
+              Senior Software Engineer | Full-Stack Developer | Consultant
             </div>
           </div>
           <div
@@ -63,7 +63,7 @@ export default function OpenGraphImage() {
               fontWeight: 600,
             }}
           >
-            ~3 Years · India
+            4+ Years · Ahmedabad, India
           </div>
         </div>
 

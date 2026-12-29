@@ -15,19 +15,19 @@ interface ChatMessage {
 }
 
 const STARTER_PROMPTS = [
+  "Walk me through Dev's career timeline",
   "What's Dev's tech stack?",
-  "Tell me about his AI projects",
-  "Is Dev open for consulting?",
-  "Share his GitHub & LinkedIn",
+  "Tell me about his projects",
+  "How can I contact or hire Dev?",
 ] as const;
 
 const WELCOME_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
-  text: "Hey! I'm Dev's AI guide. Ask me anything about his ~3 years of experience, tech stack, featured projects, or availability.",
+  text: "Hey! I'm Dev's AI guide. Ask me about his 4+ years at Gateway Group of Companies, career timeline, tech stack, 7 featured projects, or availability.",
   links: [
     { label: "Selected Work", href: "/projects" },
-    { label: "Start a Project", href: "/contact" },
+    { label: "Career Journey", href: "/about#journey" },
   ],
 };
 

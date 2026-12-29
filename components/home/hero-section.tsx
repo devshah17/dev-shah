@@ -21,7 +21,7 @@ export function HeroSection() {
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
                 <MapPin className="size-3.5 text-brand-bright" />
-                India · Working Worldwide
+                {siteConfig.location} · Working Worldwide
               </span>
             </div>
 
@@ -48,11 +48,11 @@ export function HeroSection() {
               </h1>
 
               <p className="mt-6 max-w-xl text-[16px] leading-[1.72] text-ink-secondary sm:text-[17px]">
-                Software Engineer, Full Stack Developer &amp; Technology Consultant
-                with around{" "}
-                <strong className="font-semibold text-foreground">3 years</strong>{" "}
-                of experience turning complex ideas into fast web apps, real-time
-                platforms, cloud backends, and AI products.
+                Senior Software Engineer, Full-Stack Developer &amp; Technology Consultant
+                with{" "}
+                <strong className="font-semibold text-foreground">4+ years</strong>{" "}
+                of experience owning scalable web apps, real-time platforms,
+                DevOps pipelines, and AI products end-to-end.
               </p>
             </motion.div>
 

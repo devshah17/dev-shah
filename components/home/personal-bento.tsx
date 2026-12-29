@@ -73,7 +73,7 @@ export function PersonalBento() {
             <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-border pt-5 text-xs font-medium text-ink-muted">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="size-3.5 text-brand-bright" />
-                India · <LiveIstClock className="font-semibold text-foreground" />
+                {siteConfig.location} · <LiveIstClock className="font-semibold text-foreground" />
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Zap className="size-3.5 text-brand-bright" />

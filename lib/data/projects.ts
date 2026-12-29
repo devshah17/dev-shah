@@ -1,41 +1,213 @@
 import type { ProjectItem } from "@/lib/types/portfolio";
 
 /**
- * Verified project portfolio matching Dev Shah's source-of-truth profile.
+ * Verified project portfolio combining Selected Projects and Professional Experience
+ * from Dev_Shah_CV_Modern.docx (8 case studies total).
  * Add liveUrl, repoUrl, and any verified outcomes once ready to publish publicly.
  */
 export const projects: ProjectItem[] = [
   {
-    slug: "ai-trip-planner",
+    slug: "ai-service-marketplace",
     index: "01",
+    name: "AI Service Marketplace",
+    category: "Full Stack Platform",
+    industry: "Marketplace & Payments",
+    summary:
+      "Two-sided marketplace architected and built with AI-powered recommendations, Stripe payments, real-time chat, and Redux Toolkit state management using React, Node.js, PostgreSQL, and MUI.",
+    visualTheme: "marketplace",
+    statusLabel: "AI · Stripe · PostgreSQL",
+    role: "Software Engineer · Gateway Group of Companies",
+    contributionSummary:
+      "Architected and built the two-sided marketplace end-to-end — combining AI-powered recommendations, Stripe checkout and payments, real-time chat, and centralized Redux Toolkit state management on React, Node.js, PostgreSQL, and MUI.",
+    isContributionEditable: false,
+    techStack: [
+      "React.js",
+      "Node.js",
+      "PostgreSQL",
+      "Redux Toolkit",
+      "MUI",
+      "Stripe",
+      "Real-time Chat",
+      "PWA",
+    ],
+    highlights: [
+      "Two-sided marketplace connecting buyers and service providers with AI-powered recommendations",
+      "End-to-end Stripe payment integration for secure marketplace transactions",
+      "Real-time chat keeping inquiries, updates, and bookings inside the platform",
+      "Centralized Redux Toolkit state management paired with MUI and PostgreSQL",
+    ],
+    problem:
+      "Service marketplaces lose momentum when users have to jump off-platform to message providers, browse irrelevant listings, or settle payments manually.",
+    approach:
+      "Architected a unified two-sided platform uniting AI-powered recommendations, real-time chat, and Stripe payments on React, MUI, Node.js, and PostgreSQL with Redux Toolkit coordinating client state.",
+    challenges: [
+      {
+        title: "Coordinating live chat alongside payment status",
+        challenge:
+          "Buyers and providers need immediate clarity as bookings move from inquiry to paid order without stale UI.",
+        solution:
+          "Centralized booking, notification, and messaging slices in Redux Toolkit driven by real-time updates and verified Stripe status.",
+      },
+      {
+        title: "Relational integrity across two-sided workflows",
+        challenge:
+          "Listings, users, recommendations, messages, and payment states must stay strictly consistent across both sides of the marketplace.",
+        solution:
+          "Modeled transactional entities in PostgreSQL behind structured Node.js APIs with clear status transitions.",
+      },
+    ],
+    architecture: [
+      {
+        id: "ui",
+        label: "Two-Sided Client",
+        layer: "React.js + MUI + Redux Toolkit",
+        detail: "Installable responsive UI managing listings, chat, and synchronized checkout state.",
+      },
+      {
+        id: "chat",
+        label: "Real-Time Messaging",
+        layer: "Real-time Chat",
+        detail: "Direct in-app messaging connecting buyers and service providers instantly.",
+      },
+      {
+        id: "payments",
+        label: "Checkout & Billing",
+        layer: "Stripe Payments",
+        detail: "Secure payment flow with verified transaction state updates.",
+      },
+      {
+        id: "db",
+        label: "Transactional Data",
+        layer: "Node.js API + PostgreSQL",
+        detail: "Coordinates listings, AI recommendations, user roles, orders, and payment records.",
+      },
+    ],
+    codeSnippet: {
+      filename: "booking-flow.ts",
+      language: "typescript",
+      caption: "Explicit booking lifecycle connecting chat inquiries with verified Stripe payments.",
+      code: `export type BookingStatus =
+  | "inquiry"
+  | "awaiting_payment"
+  | "paid"
+  | "in_progress"
+  | "completed";`,
+    },
+    links: { liveUrl: null, repoUrl: null },
+    featured: true,
+  },
+  {
+    slug: "realtime-social-app",
+    index: "02",
+    name: "Real-time Social Application",
+    category: "Real-time App",
+    industry: "Social & Live Location",
+    summary:
+      "Community social platform featuring live location tracking and real-time chat via Socket.IO, delivered end-to-end with React, Node.js, MySQL, and Redux Toolkit.",
+    visualTheme: "social-app",
+    statusLabel: "Socket.IO · MySQL",
+    role: "Software Engineer · Gateway Group of Companies",
+    contributionSummary:
+      "Developed live location tracking, real-time chat via Socket.IO, and community features end-to-end across React, Node.js, MySQL, and Redux Toolkit.",
+    isContributionEditable: false,
+    techStack: ["React.js", "Node.js", "MySQL", "Redux Toolkit", "Socket.IO", "WebSockets"],
+    highlights: [
+      "Live location tracking powered by Socket.IO for instant spatial updates",
+      "Real-time chat and community features built end-to-end",
+      "Predictable state synchronization across React and Redux Toolkit backed by MySQL",
+    ],
+    problem:
+      "Social and location-aware platforms break down when relying on manual refreshes or slow polling—messages lag and live positions fall out of sync.",
+    approach:
+      "Built an event-driven architecture on Socket.IO paired with React, Redux Toolkit, Node.js, and MySQL so community interactions, chat, and live locations update smoothly in real time.",
+    challenges: [
+      {
+        title: "Streaming live location updates cleanly",
+        challenge:
+          "Frequent coordinate broadcasts can overwhelm clients or clutter rooms if scoped carelessly.",
+        solution:
+          "Scoped Socket.IO rooms per session/group and broadcast concise location payloads cleanly on change.",
+      },
+      {
+        title: "Keeping real-time chat and UI state consistent",
+        challenge:
+          "Active community sessions drop and reconnect frequently on mobile networks.",
+        solution:
+          "Wired Socket.IO lifecycle events cleanly into Redux Toolkit slices backed by MySQL persistence so threads re-sync reliably.",
+      },
+    ],
+    architecture: [
+      {
+        id: "client",
+        label: "Live Social Client",
+        layer: "React.js + Redux Toolkit",
+        detail: "Community views, live chat threads, and real-time location tracking UI.",
+      },
+      {
+        id: "realtime",
+        label: "Event & Presence Layer",
+        layer: "Socket.IO / WebSockets",
+        detail: "Low-latency rooms, chat delivery, and live coordinate streams.",
+      },
+      {
+        id: "api",
+        label: "Backend Runtime",
+        layer: "Node.js",
+        detail: "Manages connected sockets, session rooms, and community REST APIs.",
+      },
+      {
+        id: "db",
+        label: "Relational Store",
+        layer: "MySQL",
+        detail: "Persists user profiles, community records, and chat history.",
+      },
+    ],
+    codeSnippet: {
+      filename: "location-socket.ts",
+      language: "typescript",
+      caption: "Room-scoped Socket.IO broadcast for live location tracking updates.",
+      code: `socket.on("location:update", ({ roomId, lat, lng }) => {
+  socket.to(roomId).emit("location:changed", {
+    userId: socket.id,
+    lat,
+    lng,
+  });
+});`,
+    },
+    links: { liveUrl: null, repoUrl: null },
+    featured: true,
+  },
+  {
+    slug: "ai-trip-planner",
+    index: "03",
     name: "AI Trip Planner",
     category: "AI Systems",
     industry: "Travel & Consumer AI",
     summary:
-      "AI-powered travel planning application built with React, Node.js, MongoDB, and Google Cloud Maps integration to turn traveler preferences into mapped, day-by-day itineraries.",
+      "AI-powered trip planner with intelligent location discovery and personalised itinerary generation, built using React.js, Node.js, MongoDB, and Google Maps API.",
     visualTheme: "trip-planner",
-    statusLabel: "AI + Maps",
-    role: "Full Stack Developer",
+    statusLabel: "AI · Google Maps",
+    role: "Full-Stack Software Engineer",
     contributionSummary:
-      "Built the end-to-end trip planning workflow combining React itinerary interfaces, Node.js backend services, MongoDB persistence, and Google Cloud Maps integration.",
+      "Built the end-to-end trip planning workflow combining React.js itinerary interfaces, Node.js backend services, MongoDB persistence, and Google Maps API integration.",
     isContributionEditable: false,
-    techStack: ["React.js", "Node.js", "MongoDB", "Google Cloud Maps"],
+    techStack: ["React.js", "Node.js", "MongoDB", "Google Maps API"],
     highlights: [
-      "Turns travel preferences into structured, day-by-day trip schedules",
-      "Integrates Google Cloud Maps for spatial visualization and route context",
-      "Saves and manages personalized itineraries reliably in MongoDB",
+      "Intelligent location discovery paired with personalised day-by-day itineraries",
+      "Integrates Google Maps API for spatial visualization and route context",
+      "Saves and manages generated travel plans reliably in MongoDB",
     ],
     problem:
       "Travelers juggling destination notes across scattered tabs and raw text suggestions struggle to visualize where stops sit geographically or keep a coherent schedule.",
     approach:
-      "Paired an interactive React planner with Node.js orchestration, MongoDB storage, and Google Cloud Maps so generated itineraries stay organized, navigable, and easy to revisit.",
+      "Paired an interactive React.js planner with Node.js orchestration, MongoDB storage, and Google Maps API so generated itineraries stay organized, navigable, and easy to revisit.",
     challenges: [
       {
         title: "Synchronizing generated schedules with map locations",
         challenge:
           "AI-suggested places must resolve reliably to real geographic coordinates without breaking map views or day groupings.",
         solution:
-          "Separated itinerary generation from Google Cloud Maps lookup and handled unresolved places gracefully inside the day list.",
+          "Separated itinerary generation from Google Maps API lookup and handled unresolved places gracefully inside the day list.",
       },
       {
         title: "Keeping trip data editable across sessions",
@@ -54,9 +226,9 @@ export const projects: ProjectItem[] = [
       },
       {
         id: "maps",
-        label: "Mapping & Places",
-        layer: "Google Cloud Maps",
-        detail: "Location resolution, pins, and spatial journey context.",
+        label: "Location Discovery",
+        layer: "Google Maps API",
+        detail: "Place resolution, map pins, and spatial journey context.",
       },
       {
         id: "api",
@@ -87,28 +259,28 @@ export const projects: ProjectItem[] = [
   },
   {
     slug: "ai-chatbot",
-    index: "02",
-    name: "AI Chatbot",
+    index: "04",
+    name: "AI Chat Bot",
     category: "AI Systems",
     industry: "Conversational AI",
     summary:
-      "Conversational AI application integrating both OpenAI and Google Gemini APIs, built with React, Node.js, and MongoDB for persistent, multi-session dialogue.",
+      "Real-time conversational chatbot integrating OpenAI and Gemini models on a scalable Node.js and MongoDB backend with a responsive React.js interface.",
     visualTheme: "ai-chatbot",
-    statusLabel: "OpenAI + Gemini",
-    role: "Full Stack Developer",
+    statusLabel: "OpenAI · Gemini",
+    role: "Full-Stack Software Engineer",
     contributionSummary:
-      "Engineered the conversational UI, backend orchestration integrating OpenAI API and Google Gemini API, and MongoDB conversation history management.",
+      "Engineered the conversational UI, scalable Node.js backend integrating OpenAI API and Google Gemini API, and MongoDB conversation history management.",
     isContributionEditable: false,
     techStack: ["React.js", "Node.js", "MongoDB", "OpenAI API", "Google Gemini API"],
     highlights: [
-      "Dual-provider AI architecture supporting both OpenAI and Google Gemini APIs",
-      "Persistent conversation threads stored cleanly in MongoDB",
-      "Responsive React chat workspace with dependable error and retry handling",
+      "Real-time conversational interface backed by both OpenAI and Google Gemini APIs",
+      "Persistent multi-session conversation threads stored cleanly in MongoDB",
+      "Scalable backend adapter simplifying model routing, retries, and error handling",
     ],
     problem:
-      "Locking a conversational product to a single AI provider creates fragility around availability, capability differences, and changing API pricing.",
+      "Locking a conversational product to a single AI provider creates fragility around availability, capability differences, and evolving API pricing.",
     approach:
-      "Abstracted both OpenAI and Google Gemini API integrations behind a unified Node.js service layer, storing thread history consistently in MongoDB while keeping the React UI clean and responsive.",
+      "Abstracted both OpenAI and Google Gemini API integrations behind a unified Node.js service layer, storing thread history consistently in MongoDB while keeping the React.js UI responsive.",
     challenges: [
       {
         title: "Normalizing responses across OpenAI and Gemini",
@@ -166,124 +338,43 @@ export interface ChatRequest {
     featured: true,
   },
   {
-    slug: "ai-service-marketplace",
-    index: "03",
-    name: "AI Service Marketplace",
-    category: "Full Stack Platform",
-    industry: "Marketplace & Payments",
-    summary:
-      "Progressive Web Application (PWA) featuring Stripe payment integration, real-time chat between buyers and providers, and structured state management with Redux Toolkit.",
-    visualTheme: "marketplace",
-    statusLabel: "PWA · Stripe · Chat",
-    role: "Full Stack Developer",
-    contributionSummary:
-      "Built the Progressive Web Application experience, Stripe checkout and payment flow, real-time chat messaging, and Redux Toolkit state architecture.",
-    isContributionEditable: false,
-    techStack: ["React.js", "Redux Toolkit", "PWA", "Stripe", "Real-time Chat", "Node.js"],
-    highlights: [
-      "Installable Progressive Web Application (PWA) optimized across desktop and mobile",
-      "End-to-end Stripe payment integration for seamless marketplace transactions",
-      "Real-time chat keeping service buyers and providers connected inside the platform",
-      "Centralized Redux Toolkit state keeping listings, chat, and checkout synchronized",
-    ],
-    problem:
-      "Service marketplaces lose momentum when users have to jump off-platform to message providers or settle payments—especially on mobile browsers where slow apps cause drop-off.",
-    approach:
-      "Delivered an installable PWA uniting discovery, real-time chat, and Stripe payments in one cohesive workflow managed predictably with Redux Toolkit.",
-    challenges: [
-      {
-        title: "Coordinating live chat alongside payment status",
-        challenge:
-          "Buyers and providers need immediate clarity as bookings move from inquiry to paid order without stale UI.",
-        solution:
-          "Centralized booking, notification, and messaging slices in Redux Toolkit driven by real-time updates and verified Stripe status.",
-      },
-      {
-        title: "Mobile-first reliability as a PWA",
-        challenge:
-          "Users on mobile expect app-like responsiveness without installing from an app store.",
-        solution:
-          "Implemented PWA manifest and responsive layouts so the marketplace installs cleanly and stays fast on smaller screens.",
-      },
-    ],
-    architecture: [
-      {
-        id: "pwa",
-        label: "Installable PWA Client",
-        layer: "React.js + Redux Toolkit",
-        detail: "Marketplace browsing, booking views, and synchronized client state.",
-      },
-      {
-        id: "chat",
-        label: "Real-Time Messaging",
-        layer: "WebSockets / Socket.IO",
-        detail: "Direct in-app chat connecting buyers and service providers instantly.",
-      },
-      {
-        id: "payments",
-        label: "Checkout & Billing",
-        layer: "Stripe Payments",
-        detail: "Secure payment flow with verified transaction state updates.",
-      },
-      {
-        id: "api",
-        label: "Marketplace Services",
-        layer: "Node.js API",
-        detail: "Coordinates listings, user roles, orders, and payment confirmations.",
-      },
-    ],
-    codeSnippet: {
-      filename: "booking-flow.ts",
-      language: "typescript",
-      caption: "Explicit booking lifecycle connecting chat inquiries with verified Stripe payments.",
-      code: `export type BookingStatus =
-  | "inquiry"
-  | "awaiting_payment"
-  | "paid"
-  | "in_progress"
-  | "completed";`,
-    },
-    links: { liveUrl: null, repoUrl: null },
-    featured: true,
-  },
-  {
     slug: "expense-tracker",
-    index: "04",
+    index: "05",
     name: "Expense Tracker",
     category: "FinTech Utility",
     industry: "Financial Management",
     summary:
-      "Full-stack financial management application built with Next.js, Node.js, and MongoDB for effortless expense logging, categorization, and spending visibility.",
+      "Full-stack expense tracker built with Next.js, Node.js, and MongoDB featuring transaction tracking, expense splitting, and category-based financial reporting.",
     visualTheme: "expense-tracker",
     statusLabel: "Next.js · MongoDB",
-    role: "Full Stack Developer",
+    role: "Full-Stack Software Engineer",
     contributionSummary:
-      "Developed the full-stack financial workspace using Next.js, Node.js backend APIs, and MongoDB persistence for clean categorization and reporting.",
+      "Developed the full-stack financial application using Next.js, Node.js APIs, and MongoDB covering transaction logging, expense splitting, and category-based reporting.",
     isContributionEditable: false,
     techStack: ["Next.js", "Node.js", "MongoDB"],
     highlights: [
-      "Clean full-stack workflow using Next.js and Node.js APIs backed by MongoDB",
-      "Simple income and expense categorization for clear monthly visibility",
-      "Responsive dashboard tailored for quick everyday tracking on desktop and mobile",
+      "Transaction tracking with quick income and expense logging",
+      "Built-in expense splitting for shared group and household bills",
+      "Category-based financial reporting powered by clean MongoDB aggregations",
     ],
     problem:
-      "Tracking day-to-day income and spending across spreadsheets quickly breaks down on mobile, while overly complex finance apps obscure simple budgeting decisions.",
+      "Tracking day-to-day income, shared expenses, and spending categories across spreadsheets breaks down quickly on mobile and hides clear monthly trends.",
     approach:
-      "Built a focused, fast full-stack application with Next.js, Node.js, and MongoDB prioritizing effortless entry, accurate category rollups, and clear monthly summaries.",
+      "Built a focused full-stack application with Next.js, Node.js, and MongoDB prioritizing effortless entry, accurate expense splits, and readable category-based reports.",
     challenges: [
       {
-        title: "Keeping financial summaries exact",
+        title: "Keeping financial splits and summaries exact",
         challenge:
-          "Floating-point calculations can introduce rounding discrepancies across category totals.",
+          "Floating-point calculations can introduce rounding discrepancies across split balances and category totals.",
         solution:
-          "Normalized monetary entries cleanly and aggregated totals deterministically on the backend.",
+          "Normalized monetary entries cleanly into minor units and aggregated totals deterministically on the backend.",
       },
       {
         title: "Instant clarity after every entry",
         challenge:
-          "Adding or editing an expense must reflect immediately across monthly dashboards.",
+          "Adding or editing an expense must reflect immediately across split balances and category reports.",
         solution:
-          "Structured MongoDB queries around user, date range, and category for snappy reloads and updates.",
+          "Structured MongoDB queries around user, date range, and category for fast reloads and updates.",
       },
     ],
     architecture: [
@@ -291,25 +382,25 @@ export interface ChatRequest {
         id: "ui",
         label: "Financial Dashboard",
         layer: "Next.js",
-        detail: "Fast entry workflows, searchable ledger, and clear spending views.",
+        detail: "Transaction tracking, split breakdowns, and category-based report views.",
       },
       {
         id: "api",
         label: "Transaction Services",
         layer: "Node.js",
-        detail: "Validation, CRUD operations, and monthly summary aggregation.",
+        detail: "Validation, split math, CRUD operations, and category reporting endpoints.",
       },
       {
         id: "db",
         label: "Ledger Database",
         layer: "MongoDB",
-        detail: "Indexed transaction records organized by user, date, and category.",
+        detail: "Indexed transaction and split records organized by user, date, and category.",
       },
     ],
     codeSnippet: {
       filename: "currency-precision.ts",
       language: "typescript",
-      caption: "Minor-unit math prevents rounding drift in financial totals.",
+      caption: "Minor-unit math prevents rounding drift in splits and financial totals.",
       code: `export function toMinorUnits(amount: number): number {
   return Math.round(amount * 100);
 }`,
@@ -318,156 +409,149 @@ export interface ChatRequest {
     featured: true,
   },
   {
-    slug: "hercules-car-dealership",
-    index: "05",
-    name: "Hercules Car Dealership Platform",
-    category: "Commerce & Operations",
-    industry: "Automotive Retail",
+    slug: "healthcare-platform",
+    index: "06",
+    name: "Healthcare Platform",
+    category: "Full Stack Platform",
+    industry: "Healthcare Technology",
     summary:
-      "Automotive dealership platform engineered with React, Next.js, Node.js, Azure Cosmos DB, and MongoDB for structured inventory discovery and customer enquiries.",
-    visualTheme: "car-dealership",
-    statusLabel: "Cosmos DB · Next.js",
-    role: "Full Stack Developer",
+      "Responsive healthcare web platform built across React, Vue.js, Ant Design, and Redux with REST API integrations powering centralised state management.",
+    visualTheme: "healthcare-platform",
+    statusLabel: "React · Vue.js · Redux",
+    role: "Software Engineer · Gateway Group of Companies",
     contributionSummary:
-      "Delivered the dealership web platform across React, Next.js, Node.js APIs, Azure Cosmos DB, and MongoDB for vehicle catalog browsing and buyer enquiries.",
+      "Implemented responsive UI components across React, Vue.js, Ant Design, and Redux, integrating REST APIs to support centralised state management.",
     isContributionEditable: false,
-    techStack: ["React.js", "Next.js", "Node.js", "Azure Cosmos DB", "MongoDB"],
+    techStack: ["React.js", "Vue.js", "Ant Design", "Redux", "REST APIs"],
     highlights: [
-      "Hybrid document architecture leveraging Azure Cosmos DB and MongoDB",
-      "SEO-friendly Next.js showroom and responsive React inventory browsing",
-      "Streamlined vehicle specifications and direct buyer enquiry flows",
+      "Responsive component engineering spanning both React.js and Vue.js views",
+      "Consistent interface design language powered by Ant Design",
+      "REST API integrations wired cleanly into centralised Redux state management",
     ],
     problem:
-      "Car buyers browse inventory and compare trims online before stepping into a showroom. Slow, cluttered dealership sites lose qualified buyer enquiries early.",
+      "Healthcare workflows demand calm, responsive, and dependable interfaces where multi-screen state stays accurate across dense clinical or administrative data.",
     approach:
-      "Engineered a clean, fast digital showroom with Next.js and React backed by Node.js services, Azure Cosmos DB, and MongoDB so vehicle listings load quickly and enquiries flow cleanly.",
+      "Delivered modular, responsive UI components using React, Vue.js, and Ant Design backed by predictable REST API integrations and centralised Redux state.",
     challenges: [
       {
-        title: "Structuring multi-attribute vehicle inventory",
+        title: "Consistency across React and Vue.js modules",
         challenge:
-          "Vehicles vary across make, model, trim, year, and specs—requiring flexible yet fast querying.",
+          "Different product modules evolved across frameworks while needing to feel like one cohesive healthcare application.",
         solution:
-          "Modeled catalog documents cleanly for Azure Cosmos DB and MongoDB with deliberate query indexes.",
+          "Standardized responsive layout patterns and Ant Design UI conventions across screens and API boundaries.",
       },
       {
-        title: "Balancing rich vehicle imagery with speed",
+        title: "Centralised state across interconnected views",
         challenge:
-          "High-resolution automotive photos can weigh down mobile browsing if loaded carelessly.",
+          "Updates triggered on one screen needed to propagate cleanly across dependent views without redundant network calls.",
         solution:
-          "Used Next.js optimization patterns and clean responsive layouts to preserve both clarity and responsiveness.",
+          "Integrated REST API responses through structured Redux state slices for reliable single-source updates.",
       },
     ],
     architecture: [
       {
-        id: "showroom",
-        label: "Dealership Showroom",
-        layer: "React.js + Next.js",
-        detail: "Searchable vehicle catalog, specification pages, and buyer enquiry flow.",
+        id: "ui",
+        label: "Responsive Healthcare UI",
+        layer: "React.js + Vue.js + Ant Design",
+        detail: "Accessible, structured interface components tailored for daily workflows.",
+      },
+      {
+        id: "state",
+        label: "Centralised State",
+        layer: "Redux",
+        detail: "Predictable client state shared across multi-step views and forms.",
       },
       {
         id: "api",
-        label: "Inventory API",
-        layer: "Node.js",
-        detail: "Serves vehicle listings, filtering rules, and customer lead submissions.",
-      },
-      {
-        id: "db",
-        label: "Cloud Document Data",
-        layer: "Azure Cosmos DB & MongoDB",
-        detail: "Scalable storage for vehicle catalogs, metadata, and dealership enquiries.",
+        label: "Service Integration",
+        layer: "REST APIs",
+        detail: "Clean async integration connecting interface modules to platform data.",
       },
     ],
     codeSnippet: {
-      filename: "inventory-query.ts",
+      filename: "api-state-slice.ts",
       language: "typescript",
-      caption: "Structured vehicle filter contract powering fast dealership search.",
-      code: `export interface VehicleQuery {
-  make?: string;
-  bodyStyle?: string;
-  minYear?: number;
-  maxPrice?: number;
+      caption: "Structured async request state keeping healthcare UI feedback predictable.",
+      code: `export interface ResourceState<T> {
+  data: T | null;
+  status: "idle" | "loading" | "succeeded" | "failed";
+  error: string | null;
 }`,
     },
     links: { liveUrl: null, repoUrl: null },
     featured: true,
   },
   {
-    slug: "realtime-social-app",
-    index: "06",
-    name: "Real-time Social Application",
-    category: "Real-time App",
-    industry: "Social & Live Location",
+    slug: "qa-web-application",
+    index: "07",
+    name: "Q&A Web Application",
+    category: "Full Stack Platform",
+    industry: "Knowledge & Community",
     summary:
-      "Interactive social application featuring real-time functionality and live location sharing powered by Socket.IO for instant, bidirectional user updates.",
-    visualTheme: "social-app",
-    statusLabel: "Socket.IO · Live Location",
-    role: "Full Stack Developer",
+      "Full-stack Q&A web application built with Node.js, React, MongoDB, and Bootstrap covering REST API development, database design, and responsive UI.",
+    visualTheme: "qa-platform",
+    statusLabel: "React · Node.js · MongoDB",
+    role: "Associate Software Engineer · Gateway Group of Companies",
     contributionSummary:
-      "Implemented real-time messaging, feed interactions, and live location sharing using Socket.IO and WebSockets across the frontend and backend.",
+      "Built core product features end-to-end using Node.js, React, MongoDB, and Bootstrap — spanning API development, database schema design, and responsive UI.",
     isContributionEditable: false,
-    techStack: ["Socket.IO", "WebSockets", "React.js", "Node.js", "MongoDB"],
+    techStack: ["React.js", "Node.js", "MongoDB", "Bootstrap", "REST APIs"],
     highlights: [
-      "Real-time updates powered by Socket.IO for immediate social interaction",
-      "Live location sharing allowing connected users to stay updated instantaneously",
-      "Smooth bidirectional communication engineered for active multi-user sessions",
+      "Core Q&A workflows delivered end-to-end from API routes to responsive UI",
+      "Clean MongoDB schema design supporting questions, answers, and metadata",
+      "Shipped collaboratively using Git/GitHub version control and CI/CD pipelines",
     ],
     problem:
-      "Social and location-aware apps break down when relying on manual page refreshes or slow polling—interactions feel stale and live positions lag behind reality.",
+      "Growing teams and communities lose institutional answers when discussions stay buried inside chat threads instead of a searchable Q&A space.",
     approach:
-      "Built an event-driven architecture on Socket.IO and WebSockets paired with React.js, Node.js, and MongoDB so social interactions and live location updates arrive smoothly in real time.",
+      "Engineered core Q&A capabilities on Node.js, React, MongoDB, and Bootstrap with clear database modeling, dependable REST endpoints, and mobile-friendly layouts.",
     challenges: [
       {
-        title: "Streaming live location updates cleanly",
+        title: "Structuring questions and nested answers cleanly",
         challenge:
-          "Frequent coordinate broadcasts can overwhelm clients or clutter rooms if scoped carelessly.",
+          "Q&A feeds must stay quick to query while supporting growing answer threads and metadata.",
         solution:
-          "Scoped Socket.IO rooms per session/group and broadcast concise location payloads cleanly on change.",
+          "Designed normalized MongoDB collections and clean REST endpoints tailored to thread retrieval.",
       },
       {
-        title: "Handling reconnects and active state",
+        title: "Shipping consistently in a team pipeline",
         challenge:
-          "Mobile users switching networks drop connections temporarily during active sessions.",
+          "Early-career feature delivery required tight collaboration across engineering, Git workflows, and product reviews.",
         solution:
-          "Designed event listeners with clean connection lifecycle handling so feeds and location views re-sync reliably.",
+          "Maintained modular components with Bootstrap and disciplined Git/GitHub pull requests wired into deployment pipelines.",
       },
     ],
     architecture: [
       {
-        id: "client",
-        label: "Live Social Client",
-        layer: "React.js",
-        detail: "Social feed, live interaction cues, and real-time location sharing view.",
-      },
-      {
-        id: "realtime",
-        label: "Event & Presence Layer",
-        layer: "Socket.IO / WebSockets",
-        detail: "Low-latency rooms, activity broadcasts, and live coordinate streams.",
+        id: "ui",
+        label: "Responsive Q&A Client",
+        layer: "React.js + Bootstrap",
+        detail: "Clean reading experience for posting questions, answers, and browsing threads.",
       },
       {
         id: "api",
-        label: "Backend Runtime",
+        label: "Core REST API",
         layer: "Node.js",
-        detail: "Manages connected sockets, session rooms, and API routes.",
+        detail: "Handles question creation, answers, validation, and retrieval routes.",
       },
       {
         id: "db",
-        label: "Social Store",
+        label: "Document Schema",
         layer: "MongoDB",
-        detail: "Persists user profiles, posts, and conversation records.",
+        detail: "Structured storage for questions, answers, tags, and author references.",
       },
     ],
     codeSnippet: {
-      filename: "location-socket.ts",
+      filename: "qa-thread.ts",
       language: "typescript",
-      caption: "Room-scoped Socket.IO broadcast for live location sharing updates.",
-      code: `socket.on("location:update", ({ roomId, lat, lng }) => {
-  socket.to(roomId).emit("location:changed", {
-    userId: socket.id,
-    lat,
-    lng,
-  });
-});`,
+      caption: "Clear document contract linking questions with threaded answers.",
+      code: `export interface QuestionThread {
+  id: string;
+  title: string;
+  tags: string[];
+  answerCount: number;
+  createdAt: string;
+}`,
     },
     links: { liveUrl: null, repoUrl: null },
     featured: true,

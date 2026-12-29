@@ -21,7 +21,7 @@ export default function ProjectsPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-[1.7] text-ink-secondary">
             Browse case studies across applied AI, full-stack web products,
-            automotive commerce, finance utilities, and live social experiences.
+            healthcare, finance utilities, Q&amp;A platforms, and live social experiences.
           </p>
         </div>
       </section>

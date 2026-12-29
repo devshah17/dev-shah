@@ -111,8 +111,9 @@ export type ProjectVisualTheme =
   | "ai-chatbot"
   | "marketplace"
   | "expense-tracker"
-  | "car-dealership"
-  | "social-app";
+  | "social-app"
+  | "healthcare-platform"
+  | "qa-platform";
 
 export interface ProjectArchitectureNode {
   id: string;
@@ -230,9 +231,12 @@ export interface TimelineMilestone {
   period: string;
   title: string;
   organization: string;
+  location?: string;
   type: "Role" | "Consulting" | "Milestone" | "Education";
   summary: string;
+  highlights?: string[];
   focusAreas: string[];
+  isCurrent?: boolean;
   isPlaceholder: boolean;
 }
 

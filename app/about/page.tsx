@@ -8,6 +8,7 @@ import { InlineResumeButton } from "@/components/layout/footer-actions";
 import {
   audienceTracks,
   engineeringPrinciples,
+  leadershipStrengths,
   professionalSummaryParagraphs,
   siteConfig,
 } from "@/lib/data/site";
@@ -15,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Dev Shah — Software Engineer, Full Stack Developer, and Technology Consultant with approximately 3 years of experience building scalable web, cloud, and AI products.",
+    "Dev Shah — Senior Software Engineer, Full-Stack Developer, and Technology Consultant in Ahmedabad, India with 4+ years of experience building scalable web, DevOps, and AI products.",
 };
 
 export default function AboutPage() {
@@ -26,7 +27,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="font-hand text-3xl font-semibold text-brand-ink">
-                about me · ~3 yrs in
+                about me · 4+ yrs in
               </p>
               <h1 className="mt-2 font-editorial text-5xl font-bold leading-[1.02] text-foreground sm:text-6xl">
                 Building complete software{" "}
@@ -99,24 +100,38 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-surface/50 py-16 sm:py-24">
+      <section id="journey" className="border-b border-border bg-surface/50 py-16 sm:py-24">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <ScrollReveal>
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">
-                Areas of Practice
+                Professional Journey
               </p>
               <h2 className="mt-3 font-editorial text-4xl leading-[1.08] text-foreground sm:text-5xl">
-                Experience across product, <em className="italic text-brand">systems &amp; cloud.</em>
+                Experience, growth &amp; <em className="italic text-brand">education.</em>
               </h2>
               <p className="mt-3 text-sm text-ink-secondary">
-                Select any pillar below to read more about my focus and core capabilities.
+                Select any role or milestone below to view key responsibilities, projects, and technologies.
               </p>
             </div>
           </ScrollReveal>
 
           <div className="mt-10 max-w-3xl">
             <CareerTimeline />
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-2.5">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+              Strengths:
+            </span>
+            {leadershipStrengths.map((strength) => (
+              <span
+                key={strength}
+                className="rounded-full border border-brand-border/80 bg-brand-soft px-3.5 py-1.5 text-xs font-medium text-brand-ink"
+              >
+                {strength}
+              </span>
+            ))}
           </div>
         </div>
       </section>
