@@ -60,8 +60,9 @@ export function HeroSection({
                 Senior Software Engineer, Full-Stack Developer &amp; Technology Consultant
                 with{" "}
                 <strong className="font-semibold text-foreground">4+ years</strong>{" "}
-                of experience owning scalable web apps, real-time platforms,
-                DevOps pipelines, and AI products end-to-end.
+                of experience building thoughtful software that actually ships —
+                scalable web apps, real-time platforms, DevOps pipelines, and AI
+                products owned end-to-end.
               </p>
             </motion.div>
 

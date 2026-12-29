@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Selected Work",
   description:
     "Explore AI products, custom web platforms, digital storefronts, and real-time software engineered for businesses and growing teams.",
+  alternates: { canonical: "/projects" },
 };
 
 export default async function ProjectsPage() {

@@ -55,9 +55,9 @@ export function TechStackMap() {
             key={category.id}
             className="rounded-2xl border border-border bg-card p-5 shadow-[0_1px_2px_rgba(35,33,31,0.03)] sm:p-6"
           >
-            <h3 className="font-editorial text-lg font-bold text-foreground">
+            <p className="font-editorial text-lg font-bold text-foreground">
               {category.label}
-            </h3>
+            </p>
             <p className="mt-1 text-xs leading-relaxed text-ink-muted">
               {category.description}
             </p>

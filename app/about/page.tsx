@@ -20,7 +20,8 @@ import {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Dev Shah — Senior Software Engineer, Full-Stack Developer, and Technology Consultant in Ahmedabad, India with 4+ years of experience building scalable web, DevOps, and AI products.",
+    "Dev Shah — Senior Software Engineer & Technology Consultant (4+ yrs) in Ahmedabad building scalable web, DevOps & AI products.",
+  alternates: { canonical: "/about" },
 };
 
 export default async function AboutPage() {

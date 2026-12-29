@@ -81,9 +81,9 @@ export function CareerTimeline({
                   </div>
 
                   <div>
-                    <h3 className="font-editorial text-[24px] font-bold leading-tight text-foreground sm:text-[26px]">
+                    <p className="font-editorial text-[24px] font-bold leading-tight text-foreground sm:text-[26px]">
                       {item.title}
-                    </h3>
+                    </p>
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-secondary">
                       <span className="font-medium text-foreground">
                         {item.organization}

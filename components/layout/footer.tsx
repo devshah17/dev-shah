@@ -38,9 +38,9 @@ export function Footer({ siteConfig }: { siteConfig: SiteConfig }) {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
                 Explore
-              </h3>
+              </p>
               <ul className="mt-4 space-y-3">
                 {navItems.map((item) => (
                   <li key={item.href}>
@@ -56,9 +56,9 @@ export function Footer({ siteConfig }: { siteConfig: SiteConfig }) {
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
                 What I Build
-              </h3>
+              </p>
               <ul className="mt-4 space-y-3">
                 {services.slice(0, 5).map((service) => (
                   <li key={service.id}>
@@ -74,9 +74,9 @@ export function Footer({ siteConfig }: { siteConfig: SiteConfig }) {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
                 Around the Web
-              </h3>
+              </p>
               <ul className="mt-4 space-y-3 text-sm">
                 <li>
                   <Link

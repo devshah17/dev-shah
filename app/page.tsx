@@ -130,10 +130,8 @@ export default async function HomePage() {
             {projects.map((project, idx) => (
               <ScrollReveal key={project.slug} delay={idx * 0.04}>
                 <TiltCard maxTilt={4.5} className="rounded-[24px]">
-                  <article className="shadow-soft group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-colors duration-300 hover:border-brand-border">
-                    <Link href={`/projects/${project.slug}`} className="block">
-                      <ProjectCover theme={project.visualTheme} />
-                    </Link>
+                  <article className="shadow-soft group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-colors duration-300 hover:border-brand-border">
+                    <ProjectCover theme={project.visualTheme} />
 
                     <div className="flex flex-1 flex-col justify-between p-6">
                       <div>
@@ -147,7 +145,7 @@ export default async function HomePage() {
                         <h3 className="mt-3 font-editorial text-2xl font-bold leading-tight text-foreground">
                           <Link
                             href={`/projects/${project.slug}`}
-                            className="transition-colors group-hover:text-brand-ink"
+                            className="transition-colors after:absolute after:inset-0 group-hover:text-brand-ink"
                           >
                             {project.name}
                           </Link>
@@ -159,13 +157,10 @@ export default async function HomePage() {
                       </div>
 
                       <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-                        <Link
-                          href={`/projects/${project.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand-ink"
-                        >
+                        <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-brand-ink">
                           Read Case Study
                           <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </Link>
+                        </span>
                         <span className="text-xs font-medium text-ink-muted">
                           {project.statusLabel}
                         </span>
@@ -269,10 +264,7 @@ export default async function HomePage() {
             {services.map((service, idx) => (
               <ScrollReveal key={service.id} delay={idx * 0.04}>
                 <TiltCard maxTilt={4} className="rounded-[24px]">
-                  <Link
-                    href={`/expertise#${service.id}`}
-                    className="shadow-soft group flex h-full flex-col justify-between rounded-[24px] border border-border bg-card p-7 transition-colors duration-300 hover:border-brand-border"
-                  >
+                  <article className="shadow-soft group relative flex h-full flex-col justify-between rounded-[24px] border border-border bg-card p-7 transition-colors duration-300 hover:border-brand-border">
                     <div>
                       <div className="flex items-center justify-between">
                         <span className="flex size-11 items-center justify-center rounded-2xl bg-brand-soft text-brand-ink transition-colors group-hover:bg-brand group-hover:text-brand-foreground">
@@ -283,9 +275,14 @@ export default async function HomePage() {
                         </span>
                       </div>
 
-                      <h3 className="mt-6 font-editorial text-2xl font-bold leading-tight text-foreground">
-                        {service.title}
-                      </h3>
+                      <p className="mt-6 font-editorial text-2xl font-bold leading-tight text-foreground">
+                        <Link
+                          href={`/expertise#${service.id}`}
+                          className="transition-colors after:absolute after:inset-0 group-hover:text-brand-ink"
+                        >
+                          {service.title}
+                        </Link>
+                      </p>
                       <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
                         {service.summary}
                       </p>
@@ -300,7 +297,7 @@ export default async function HomePage() {
                         {service.tags[0]} · {service.tags[1]}
                       </span>
                     </div>
-                  </Link>
+                  </article>
                 </TiltCard>
               </ScrollReveal>
             ))}
@@ -381,10 +378,7 @@ export default async function HomePage() {
           <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-12">
             {featuredArticle ? (
               <ScrollReveal className="lg:col-span-7">
-                <Link
-                  href={`/insights/${featuredArticle.slug}`}
-                  className="shadow-soft group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all hover:border-brand-border"
-                >
+                <article className="shadow-soft group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all hover:border-brand-border">
                   <ArticleCover
                     variant={featuredArticle.coverVariant}
                     category={featuredArticle.category}
@@ -399,9 +393,14 @@ export default async function HomePage() {
                           {formatDisplayDate(featuredArticle.publishedAt)}
                         </time>
                       </p>
-                      <h3 className="mt-3 font-editorial text-3xl font-bold leading-[1.12] text-foreground transition-colors group-hover:text-brand-ink">
-                        {featuredArticle.title}
-                      </h3>
+                      <p className="mt-3 font-editorial text-3xl font-bold leading-[1.12] text-foreground transition-colors group-hover:text-brand-ink">
+                        <Link
+                          href={`/insights/${featuredArticle.slug}`}
+                          className="after:absolute after:inset-0"
+                        >
+                          {featuredArticle.title}
+                        </Link>
+                      </p>
                       <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
                         {featuredArticle.excerpt}
                       </p>
@@ -416,30 +415,32 @@ export default async function HomePage() {
                       </span>
                     </div>
                   </div>
-                </Link>
+                </article>
               </ScrollReveal>
             ) : null}
 
             <div className={featuredArticle ? "flex flex-col gap-5 lg:col-span-5" : "flex flex-col gap-5 lg:col-span-12"}>
               {latestArticles.map((article, idx) => (
                 <ScrollReveal key={article.slug} delay={0.05 + idx * 0.05}>
-                  <Link
-                    href={`/insights/${article.slug}`}
-                    className="shadow-soft group block rounded-[22px] border border-border bg-card p-6 transition-all hover:border-brand-border"
-                  >
+                  <article className="shadow-soft group relative block rounded-[22px] border border-border bg-card p-6 transition-all hover:border-brand-border">
                     <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
                       <span className="font-semibold text-brand-ink">
                         {article.category}
                       </span>
                       <span>{article.readingTime}</span>
                     </div>
-                    <h3 className="mt-2 font-editorial text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-brand-ink">
-                      {article.title}
-                    </h3>
+                    <p className="mt-2 font-editorial text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-brand-ink">
+                      <Link
+                        href={`/insights/${article.slug}`}
+                        className="after:absolute after:inset-0"
+                      >
+                        {article.title}
+                      </Link>
+                    </p>
                     <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
                       {article.excerpt}
                     </p>
-                  </Link>
+                  </article>
                 </ScrollReveal>
               ))}
 
@@ -448,9 +449,9 @@ export default async function HomePage() {
                   <p className="font-hand text-2xl font-semibold text-brand-ink">
                     join the mailing list
                   </p>
-                  <h3 className="mt-1 font-editorial text-xl font-bold text-foreground">
+                  <p className="mt-1 font-editorial text-xl font-bold text-foreground">
                     Practical essays, once in a while.
-                  </h3>
+                  </p>
                   <div className="mt-4">
                     <NewsletterForm source="home" compact />
                   </div>

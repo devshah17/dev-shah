@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Services & Consulting",
   description:
     "Custom web platforms, product UI, backend APIs, AI solutions, cloud delivery, and technology consulting for businesses and product teams.",
+  alternates: { canonical: "/expertise" },
 };
 
 export default function ExpertisePage() {

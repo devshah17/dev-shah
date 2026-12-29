@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Insights",
   description:
     "Perspectives on product engineering, software architecture, cloud reliability, and practical AI integration.",
+  alternates: { canonical: "/insights" },
 };
 
 export default async function InsightsPage() {

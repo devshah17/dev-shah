@@ -1,4 +1,4 @@
-const FALLBACK_SITE_URL = "https://example.com";
+const FALLBACK_SITE_URL = "https://dev-shah-lime.vercel.app";
 
 /**
  * Resolves a validated canonical site URL from NEXT_PUBLIC_SITE_URL.

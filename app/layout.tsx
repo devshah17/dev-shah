@@ -29,13 +29,20 @@ const caveat = Caveat({
   display: "swap",
 });
 
+const SEO_TITLE = "Dev Shah — Full-Stack Engineer & Consultant";
+const SEO_DESCRIPTION =
+  "Full-Stack Software Engineer (4+ yrs) building thoughtful React, Next.js, Node.js, DevOps & AI web apps. Available for consulting & senior roles.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(staticSiteConfig.siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: {
-    default: `${staticSiteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
+    default: SEO_TITLE,
     template: `%s | ${staticSiteConfig.name}`,
   },
-  description: staticSiteConfig.intro,
+  description: SEO_DESCRIPTION,
   keywords: [
     "Dev Shah",
     "Software Engineer",
@@ -64,13 +71,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: staticSiteConfig.name,
-    title: `${staticSiteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
-    description: staticSiteConfig.intro,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${staticSiteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
-    description: staticSiteConfig.intro,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
   },
   robots: {
     index: true,

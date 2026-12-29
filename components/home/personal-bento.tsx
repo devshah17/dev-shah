@@ -58,10 +58,10 @@ export function PersonalBento({ siteConfig }: { siteConfig: SiteConfig }) {
               <span className="font-hand text-3xl text-brand-ink">
                 the human behind the code
               </span>
-              <h3 className="mt-2 font-editorial text-3xl font-bold leading-[1.1] text-foreground sm:text-4xl">
+              <p className="mt-2 font-editorial text-3xl font-bold leading-[1.1] text-foreground sm:text-4xl">
                 I care about how software{" "}
                 <span className="text-brand">feels</span>, not just that it compiles.
-              </h3>
+              </p>
               <p className="mt-4 max-w-xl text-[15px] leading-[1.78] text-ink-secondary">
                 Most portfolios read like a stiff brochure. Truth is, I just
                 genuinely enjoy building useful things from scratch—untangling a
@@ -130,9 +130,9 @@ export function PersonalBento({ siteConfig }: { siteConfig: SiteConfig }) {
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink">
                 Interactive AI Avatar
               </p>
-              <h3 className="mt-1.5 font-editorial text-2xl font-bold text-foreground">
+              <p className="mt-1.5 font-editorial text-2xl font-bold text-foreground">
                 Have a quick question?
-              </h3>
+              </p>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
                 Chat with my portfolio guide to ask about my skills, projects, or
                 availability in seconds.

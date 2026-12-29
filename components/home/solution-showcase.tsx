@@ -110,9 +110,9 @@ export function SolutionShowcase() {
             <p className="font-hand text-2xl font-semibold text-brand-ink">
               {active.eyebrow.toLowerCase()}
             </p>
-            <h3 className="mt-1 font-editorial text-3xl font-bold leading-[1.08] text-foreground sm:text-4xl">
+            <p className="mt-1 font-editorial text-3xl font-bold leading-[1.08] text-foreground sm:text-4xl">
               {active.title}
-            </h3>
+            </p>
             <p className="mt-4 text-[15px] leading-[1.7] text-ink-secondary">
               {active.summary}
             </p>
@@ -151,9 +151,9 @@ export function SolutionShowcase() {
                 {phase.step}
               </span>
               <div className="mt-6">
-                <h4 className="text-base font-semibold text-foreground">
+                <p className="text-base font-semibold text-foreground">
                   {phase.label}
-                </h4>
+                </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                   {phase.detail}
                 </p>

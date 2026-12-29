@@ -21,7 +21,8 @@ import { getDbSiteConfig } from "@/lib/server/portfolio-data";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a consulting project, request a discovery conversation, or reach out regarding senior software engineering opportunities.",
+    "Start a consulting project, book a 30-min call, or reach out about senior software engineering opportunities.",
+  alternates: { canonical: "/contact" },
 };
 
 export default async function ContactPage() {
