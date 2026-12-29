@@ -4,7 +4,7 @@ export const architectureBlueprints: ArchitectureBlueprint[] = [
   {
     id: "ai-saas",
     title: "AI Product & Structured Output Pipeline",
-    subtitle: "Streaming web app with validated OpenAI / Gemini orchestration",
+    subtitle: "Streaming web app with provider-agnostic LLM orchestration",
     domain: "Applied AI",
     summary:
       "Reference architecture keeping LLM integrations dependable: strict edge validation, swappable model adapters, fallback states, and durable conversation storage.",
@@ -43,7 +43,7 @@ export const architectureBlueprints: ArchitectureBlueprint[] = [
         id: "llm",
         label: "Model Orchestrator",
         tier: "intelligence",
-        tech: "OpenAI API · Gemini API",
+        tech: "Claude · OpenAI · Gemini · etc.",
         rationale:
           "Provider-agnostic adapter layer shaping context windows and validating structured JSON outputs before return.",
         considerations: [

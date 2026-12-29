@@ -86,15 +86,15 @@ export function HeroSection() {
               className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-2.5 border-t border-border pt-6 text-sm"
             >
               <div>
-                <span className="font-semibold text-foreground">For clients:</span>{" "}
+                <span className="font-semibold text-foreground">Currently:</span>{" "}
                 <span className="text-ink-secondary">
-                  End-to-end apps, AI &amp; consulting
+                  Senior Software Engineer, Gateway Group
                 </span>
               </div>
               <div>
-                <span className="font-semibold text-foreground">For teams:</span>{" "}
+                <span className="font-semibold text-foreground">Shipped across:</span>{" "}
                 <span className="text-ink-secondary">
-                  Full-stack ownership &amp; architecture
+                  Marketplaces, healthcare &amp; AI
                 </span>
               </div>
             </motion.div>

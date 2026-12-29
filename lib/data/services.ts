@@ -98,11 +98,11 @@ export const services: ServiceItem[] = [
     title: "AI Solutions & Automation",
     shortTitle: "AI & Automation",
     summary:
-      "Practical AI assistants, smart intake flows, and workflow automation built safely around OpenAI and Gemini.",
+      "Practical AI assistants, smart intake flows, and workflow automation built with modern AI tools like Claude, OpenAI, Gemini, and more.",
     description:
       "Turn repetitive work into streamlined experiences. I embed generative AI directly into your product or operations with clear guardrails, reliable outputs, and intuitive user interfaces.",
     icon: "sparkles",
-    tags: ["OpenAI API", "Gemini API", "AI Assistants", "Workflow Automation"],
+    tags: ["Claude", "OpenAI", "Gemini", "Workflow Automation"],
     deliverables: [
       "Custom chat assistants, planners, and smart search features",
       "Automated document triage, drafting, and lead qualification",

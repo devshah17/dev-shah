@@ -68,9 +68,9 @@ export const insights: InsightArticle[] = [
     subtitle:
       "Why reliable validation, thoughtful loading states, and clear fallbacks matter more than chasing the newest prompt trick.",
     excerpt:
-      "How thoughtful product engineering transforms OpenAI and Gemini integrations from fragile experiments into features your customers genuinely trust.",
+      "How thoughtful product engineering transforms AI integrations (Claude, OpenAI, Gemini & more) from fragile experiments into features your customers genuinely trust.",
     category: "AI Engineering",
-    tags: ["AI Strategy", "OpenAI API", "Gemini API", "Product UX"],
+    tags: ["AI Strategy", "Claude", "OpenAI", "Gemini", "Product UX"],
     publishedAt: "2026-11-28",
     readingTime: "6 min read",
     featured: false,

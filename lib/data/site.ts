@@ -132,7 +132,7 @@ export const engineeringPrinciples = [
     index: "04",
     title: "Practical AI & leadership",
     description:
-      "Integrating OpenAI and Google Gemini thoughtfully while mentoring teammates and collaborating closely across engineering and product teams.",
+      "Integrating modern AI tools and APIs (Claude, OpenAI, Gemini & more) thoughtfully while mentoring teammates and collaborating closely across engineering and product teams.",
   },
 ] as const;
 
@@ -145,7 +145,7 @@ export const audienceTracks = {
     points: [
       "End-to-end web products using React.js, Vue.js, Next.js, Node.js, and Express.js",
       "Two-sided marketplaces, Stripe payments, Google Maps API & real-time Socket.IO chat",
-      "Practical OpenAI & Google Gemini integrations tailored to your workflow",
+      "Practical AI integrations across Claude, OpenAI, Gemini & more tailored to your workflow",
       "Docker containerization and CI/CD pipelines across Azure DevOps, Jenkins & cloud",
     ],
     ctaLabel: "Start a Project Conversation",

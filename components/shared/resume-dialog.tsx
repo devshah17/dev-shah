@@ -88,7 +88,7 @@ export function ResumeDialog({ open, onClose }: ResumeDialogProps) {
                     "Current Role — Senior Software Engineer, Gateway Group of Companies (Dec 2026 – Present)",
                     "Frontend — JavaScript, TypeScript, React.js, Vue.js, Next.js, Redux Toolkit, MUI, Ant Design",
                     "Backend & Data — Node.js, Express.js, REST APIs, Socket.IO, PostgreSQL, MySQL, MongoDB, Cosmos DB",
-                    "DevOps & AI — Docker, Jenkins, Azure DevOps, CI/CD, OpenAI & Google Gemini APIs",
+                    "DevOps & AI — Docker, Jenkins, Azure DevOps, CI/CD, Claude, OpenAI, Gemini & more",
                     "Education — B.E. Computer Engineering, MBIT (Aug 2019 – Aug 2023)",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">

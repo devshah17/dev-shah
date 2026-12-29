@@ -96,7 +96,7 @@ export function PersonalBento() {
             </div>
             <div className="my-6 space-y-3">
               {[
-                "Building AI-powered apps with OpenAI & Gemini",
+                "Modern AI tools & workflows (Claude, OpenAI, Gemini & more)",
                 "Real-time chat & live location experiences",
                 "Scalable cloud systems & clean architecture",
                 "Helping founders turn rough concepts into v1",

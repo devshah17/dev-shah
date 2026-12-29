@@ -32,7 +32,7 @@ const TRACKS = [
     eyebrow: "AI & Real-Time",
     title: "Smart Workflows & Live Experiences",
     summary:
-      "Practical OpenAI & Gemini integrations, Stripe payments, Google Cloud Maps, and real-time Socket.IO features built for real users.",
+      "Practical AI integrations (Claude, OpenAI, Gemini & more), Stripe payments, Google Cloud Maps, and real-time Socket.IO features built for real users.",
     icon: Sparkles,
     phases: [
       { step: "01", label: "Find the Win", detail: "Spot workflows where AI or live updates save real effort." },
