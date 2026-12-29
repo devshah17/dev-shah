@@ -107,8 +107,8 @@ export default function ContactPage() {
 
             <aside className="space-y-6 lg:col-span-5">
               <div className="rounded-[28px] border border-brand-border/80 bg-brand-soft/65 p-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-background/85 px-3.5 py-1.5 text-xs font-medium text-brand">
-                  <span className="size-1.5 rounded-full bg-brand animate-ds-signal" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-[#FFF1EB] px-3.5 py-1.5 text-xs font-medium text-brand-ink dark:bg-[#2B1911]">
+                  <span className="size-1.5 shrink-0 rounded-full bg-brand-bright animate-ds-signal" />
                   <span>{siteConfig.availability.label}</span>
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-ink-secondary">

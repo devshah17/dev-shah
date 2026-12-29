@@ -38,8 +38,8 @@ export default function AboutPage() {
                 ))}
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-4 text-xs font-medium text-ink-muted">
-                <span className="inline-flex items-center gap-2 rounded-full border border-brand-border/80 bg-brand-soft px-3.5 py-1.5 text-brand">
-                  <span className="size-1.5 rounded-full bg-brand animate-ds-signal" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-border/80 bg-[#FFF1EB] px-3.5 py-1.5 text-brand-ink dark:bg-[#2B1911]">
+                  <span className="size-1.5 shrink-0 rounded-full bg-brand-bright animate-ds-signal" />
                   {siteConfig.availability.label}
                 </span>
                 <span className="inline-flex items-center gap-1.5">

@@ -34,10 +34,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full transition-colors duration-200",
+        "sticky top-0 z-40 w-full bg-background transition-[border-color,box-shadow] duration-200",
         scrolled
-          ? "border-b border-border bg-background/95 backdrop-blur-md"
-          : "border-b border-transparent bg-background/88 backdrop-blur-sm",
+          ? "border-b border-border shadow-[0_1px_12px_-6px_rgba(0,0,0,0.12)]"
+          : "border-b border-transparent",
       )}
     >
       <div className="mx-auto flex h-[74px] max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">

@@ -10,25 +10,20 @@ import { Hero3DStage } from "@/components/home/hero-3d-stage";
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative overflow-hidden bg-paper-glow">
+    <section id="home" className="relative overflow-x-clip bg-paper-glow">
       <div className="mx-auto max-w-[1240px] px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-3"
-            >
-              <span className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-soft px-3.5 py-1.5 text-xs font-medium text-brand-ink">
-                <span className="size-1.5 rounded-full bg-brand-bright animate-ds-signal" />
-                {siteConfig.availability.label}
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-[#FFF1EB] px-3.5 py-1.5 text-xs font-medium text-brand-ink dark:bg-[#2B1911]">
+                <span className="size-1.5 shrink-0 rounded-full bg-brand-bright animate-ds-signal" />
+                <span>{siteConfig.availability.label}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
                 <MapPin className="size-3.5 text-brand-bright" />
                 India · Working Worldwide
               </span>
-            </motion.div>
+            </div>
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -42,7 +37,7 @@ export function HeroSection() {
 
               <h1 className="mt-3 font-editorial text-[48px] font-bold leading-[1.03] tracking-[-0.032em] text-foreground sm:text-[64px] lg:text-[72px]">
                 I build{" "}
-                <span className="relative inline-block text-brand">
+                <span className="relative isolate inline-block text-brand">
                   thoughtful software
                   <span
                     aria-hidden="true"

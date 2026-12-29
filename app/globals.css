@@ -253,17 +253,15 @@
 
 @keyframes ds-pulse-soft {
   0%, 100% {
-    opacity: 0.45;
-    transform: scale(0.92);
+    opacity: 0.4;
   }
   50% {
     opacity: 1;
-    transform: scale(1.08);
   }
 }
 
 .animate-ds-signal {
-  animation: ds-pulse-soft 2.6s ease-in-out infinite;
+  animation: ds-pulse-soft 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
