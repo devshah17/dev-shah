@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   BookOpen,
+  Calendar,
   Compass,
   FileText,
   FolderKanban,
@@ -15,11 +16,10 @@ import {
   Sun,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { navItems, siteConfig } from "@/lib/data/site";
-import { projects } from "@/lib/data/projects";
-import { insights } from "@/lib/data/insights";
+import { navItems } from "@/lib/data/site";
 import { services } from "@/lib/data/services";
-import { useThemeStore } from "@/lib/stores";
+import type { InsightArticle, ProjectItem, SiteConfig } from "@/lib/types/portfolio";
+import { useThemeStore, useUIStore } from "@/lib/stores";
 import { cn } from "@/lib/utils";
 
 interface CommandItem {
@@ -36,9 +36,18 @@ interface CommandItem {
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
+  projects: ProjectItem[];
+  insights: InsightArticle[];
+  siteConfig: SiteConfig;
 }
 
-export function CommandPalette({ open, onClose }: CommandPaletteProps) {
+export function CommandPalette({
+  open,
+  onClose,
+  projects,
+  insights,
+  siteConfig,
+}: CommandPaletteProps) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -112,6 +121,21 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           }
         },
       },
+      ...(siteConfig.contacts.calendly
+        ? [
+            {
+              id: "action-book-meet",
+              group: "Quick Actions" as const,
+              title: "Book a 30-Min Meet",
+              subtitle: "Schedule a free 30-minute video call via Calendly",
+              keywords: "calendly book meet call schedule 30 min",
+              icon: Calendar,
+              action: () => {
+                useUIStore.getState().openBookMeet();
+              },
+            },
+          ]
+        : []),
       {
         id: "action-enquiry",
         group: "Quick Actions",
@@ -130,7 +154,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       ...serviceItems,
       ...insightItems,
     ];
-  }, [router]);
+  }, [router, projects, insights, siteConfig]);
 
   const trimmed = query.trim().toLowerCase();
   const filtered = trimmed

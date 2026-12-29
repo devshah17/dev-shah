@@ -3,12 +3,21 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
-import { siteConfig } from "@/lib/data/site";
+import type { SiteConfig } from "@/lib/types/portfolio";
 import { tickerTechnologies } from "@/lib/data/technologies";
-import { InlineResumeButton } from "@/components/layout/footer-actions";
+import {
+  BookMeetButton,
+  InlineResumeButton,
+} from "@/components/layout/footer-actions";
 import { Hero3DStage } from "@/components/home/hero-3d-stage";
 
-export function HeroSection() {
+export function HeroSection({
+  siteConfig,
+  projectCount,
+}: {
+  siteConfig: SiteConfig;
+  projectCount: number;
+}) {
   return (
     <section id="home" className="relative overflow-x-clip bg-paper-glow">
       <div className="mx-auto max-w-[1240px] px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16">
@@ -69,7 +78,11 @@ export function HeroSection() {
                 Start a Project
                 <ArrowRight className="size-4" />
               </Link>
-              <InlineResumeButton label="Request Resume" />
+              {siteConfig.contacts.calendly ? (
+                <BookMeetButton label="Book 30-min Meet" variant="secondary" />
+              ) : (
+                <InlineResumeButton label="Request Resume" />
+              )}
               <Link
                 href="/projects"
                 className="inline-flex h-12 items-center gap-1.5 px-2 text-sm font-medium text-foreground underline decoration-brand-border decoration-2 underline-offset-4 transition-colors hover:text-brand-ink hover:decoration-brand-bright"
@@ -106,7 +119,10 @@ export function HeroSection() {
             transition={{ duration: 0.62, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <Hero3DStage />
+            <Hero3DStage
+              projectCount={projectCount}
+              experienceValue={siteConfig.experiencePlaceholder.displayValue}
+            />
           </motion.div>
         </div>
       </div>

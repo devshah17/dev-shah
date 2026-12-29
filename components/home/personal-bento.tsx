@@ -12,13 +12,13 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
-import { siteConfig } from "@/lib/data/site";
+import type { SiteConfig } from "@/lib/types/portfolio";
 import { TiltCard } from "@/components/shared/tilt-card";
 import { AiAvatar } from "@/components/shared/ai-avatar";
 import { LiveIstClock } from "@/components/home/live-ist-clock";
 import { useUIStore } from "@/lib/stores";
 
-export function PersonalBento() {
+export function PersonalBento({ siteConfig }: { siteConfig: SiteConfig }) {
   const openAssistant = useUIStore((s) => s.openAssistant);
 
   const socials = [

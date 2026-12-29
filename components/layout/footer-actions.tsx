@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Download, FileText } from "lucide-react";
+import { ArrowUp, Calendar, Download, FileText } from "lucide-react";
 import { useUIStore } from "@/lib/stores";
 import { cn } from "@/lib/utils";
 
@@ -72,6 +72,67 @@ export function InlineResumeButton({
       )}
     >
       <FileText className="size-4" strokeWidth={1.75} />
+      {label}
+    </button>
+  );
+}
+
+export function BookMeetButton({
+  label = "Book a 30-min Meet",
+  variant = "secondary",
+  className,
+}: {
+  label?: string;
+  variant?: "primary" | "secondary" | "link" | "footer";
+  className?: string;
+}) {
+  const openBookMeet = useUIStore((s) => s.openBookMeet);
+
+  if (variant === "footer") {
+    return (
+      <button
+        type="button"
+        onClick={openBookMeet}
+        className={cn(
+          "inline-flex cursor-pointer items-center gap-1.5 text-sm text-ink-secondary transition-colors hover:text-brand-ink",
+          className,
+        )}
+      >
+        <Calendar className="size-3.5" />
+        {label}
+      </button>
+    );
+  }
+
+  if (variant === "link") {
+    return (
+      <button
+        type="button"
+        onClick={openBookMeet}
+        className={cn(
+          "inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-foreground underline decoration-brand-border decoration-2 underline-offset-4 transition-colors hover:text-brand-ink hover:decoration-brand-bright",
+          className,
+        )}
+      >
+        <Calendar className="size-4" />
+        {label}
+      </button>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={openBookMeet}
+      className={cn(
+        "inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        variant === "primary"
+          ? "btn-brand-shiny font-semibold"
+          : "border border-border bg-card text-foreground shadow-[0_1px_2px_rgba(35,33,31,0.03)] hover:border-brand-border hover:bg-brand-soft/60",
+        className,
+      )}
+    >
+      <Calendar className="size-4" strokeWidth={1.75} />
       {label}
     </button>
   );

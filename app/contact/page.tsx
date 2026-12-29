@@ -12,8 +12,11 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { EnquiryForm } from "@/components/contact/enquiry-form";
-import { InlineResumeButton } from "@/components/layout/footer-actions";
-import { siteConfig } from "@/lib/data/site";
+import {
+  BookMeetButton,
+  InlineResumeButton,
+} from "@/components/layout/footer-actions";
+import { getDbSiteConfig } from "@/lib/server/portfolio-data";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -21,7 +24,8 @@ export const metadata: Metadata = {
     "Start a consulting project, request a discovery conversation, or reach out regarding senior software engineering opportunities.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const siteConfig = await getDbSiteConfig();
   const configuredChannels = [
     siteConfig.contacts.email
       ? {
@@ -106,7 +110,41 @@ export default function ContactPage() {
             </div>
 
             <aside className="space-y-6 lg:col-span-5">
-              <div className="rounded-[28px] border border-brand-border/80 bg-brand-soft/65 p-7">
+              {/* Dedicated 30-min Meet / Calendly card */}
+              <div className="shadow-soft rounded-[28px] border border-brand-border bg-brand-soft p-7">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">
+                  <Calendar className="size-4" />
+                  Quick Video Call
+                </div>
+                <h2 className="mt-2 font-editorial text-2xl font-bold text-foreground">
+                  Book a 30-min meet with me
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  {siteConfig.contacts.calendly
+                    ? "Prefer talking live? Pick a 30-minute slot straight on my calendar to discuss your project, architecture, or role."
+                    : "Prefer talking live? Drop a note in the form and I'll reply with available 30-minute video call slots."}
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <BookMeetButton
+                    label="Book a 30-min Meet"
+                    variant="primary"
+                    className="h-11 px-5 text-xs sm:text-sm"
+                  />
+                  {siteConfig.contacts.calendly ? (
+                    <a
+                      href={siteConfig.contacts.calendly}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 items-center gap-1.5 rounded-full border border-brand-border bg-card/90 px-4 text-xs font-semibold text-foreground transition-colors hover:border-brand hover:text-brand-ink"
+                    >
+                      Open Calendly
+                      <ArrowUpRight className="size-3.5" />
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+
+              <div className="rounded-[28px] border border-border bg-card p-7">
                 <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-soft px-3.5 py-1.5 text-xs font-medium text-brand-ink">
                   <span className="size-1.5 shrink-0 rounded-full bg-brand animate-ds-signal" />
                   <span>{siteConfig.availability.label}</span>

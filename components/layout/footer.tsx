@@ -2,12 +2,17 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { DsMonogram } from "@/components/brand/ds-monogram";
-import { navItems, siteConfig } from "@/lib/data/site";
+import { navItems } from "@/lib/data/site";
+import type { SiteConfig } from "@/lib/types/portfolio";
 import { services } from "@/lib/data/services";
 import { CopyrightYear } from "./copyright-year";
-import { BackToTopButton, FooterResumeButton } from "./footer-actions";
+import {
+  BackToTopButton,
+  BookMeetButton,
+  FooterResumeButton,
+} from "./footer-actions";
 
-export function Footer() {
+export function Footer({ siteConfig }: { siteConfig: SiteConfig }) {
   return (
     <footer className="border-t border-border bg-surface/75">
       <div className="mx-auto max-w-[1240px] px-5 pb-12 pt-16 sm:px-8 sm:pt-20">
@@ -82,6 +87,11 @@ export function Footer() {
                     <ArrowUpRight className="size-3.5" />
                   </Link>
                 </li>
+                {siteConfig.contacts.calendly ? (
+                  <li>
+                    <BookMeetButton label="Book a 30-min Meet" variant="footer" />
+                  </li>
+                ) : null}
                 <li>
                   <FooterResumeButton />
                 </li>

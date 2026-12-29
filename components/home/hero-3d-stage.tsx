@@ -12,9 +12,14 @@ import { ArrowUpRight, Layers, Sparkles } from "lucide-react";
 import { AiAvatar } from "@/components/shared/ai-avatar";
 import { LiveIstClock } from "@/components/home/live-ist-clock";
 import { useUIStore } from "@/lib/stores";
-import { projects } from "@/lib/data/projects";
 
-export function Hero3DStage() {
+export function Hero3DStage({
+  projectCount,
+  experienceValue,
+}: {
+  projectCount: number;
+  experienceValue: string;
+}) {
   const openAssistant = useUIStore((s) => s.openAssistant);
   const stageRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -133,7 +138,7 @@ export function Hero3DStage() {
         >
           <div>
             <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-brand-ink">
-              4+ Years Building
+              {experienceValue} Building
             </p>
             <p className="mt-0.5 text-xs font-semibold text-foreground">
               Web Apps · Real-Time · AI
@@ -156,7 +161,7 @@ export function Hero3DStage() {
         >
           <Layers className="size-3.5 text-brand-bright" />
           <span className="text-[11px] font-semibold text-foreground">
-            {projects.length} Shipped Case Studies
+            {projectCount} Shipped Case Studies
           </span>
           <Sparkles className="size-3 text-brand-bright" />
         </motion.div>

@@ -4,14 +4,15 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, FileText, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { siteConfig } from "@/lib/data/site";
+import type { SiteConfig } from "@/lib/types/portfolio";
 
 interface ResumeDialogProps {
   open: boolean;
   onClose: () => void;
+  siteConfig: SiteConfig;
 }
 
-export function ResumeDialog({ open, onClose }: ResumeDialogProps) {
+export function ResumeDialog({ open, onClose, siteConfig }: ResumeDialogProps) {
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;

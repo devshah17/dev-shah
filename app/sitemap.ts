@@ -1,9 +1,17 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/data/site";
-import { projects } from "@/lib/data/projects";
-import { insights } from "@/lib/data/insights";
+import {
+  getDbInsights,
+  getDbProjects,
+  getDbSiteConfig,
+} from "@/lib/server/portfolio-data";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [siteConfig, projects, insights] = await Promise.all([
+    getDbSiteConfig(),
+    getDbProjects(),
+    getDbInsights(),
+  ]);
+
   const staticRoutes = [
     "",
     "/about",
@@ -25,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const insightRoutes = insights.map((article) => ({
     url: `${siteConfig.siteUrl}/insights/${article.slug}`,
-    lastModified: article.publishedAt,
+    lastModified: article.publishedAt || undefined,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

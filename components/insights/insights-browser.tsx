@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { ArrowUpRight, Search, X } from "lucide-react";
-import { insightCategories, insights } from "@/lib/data/insights";
+import { insightCategories } from "@/lib/data/insights";
+import type { InsightArticle } from "@/lib/types/portfolio";
 import { usePortfolioStore } from "@/lib/stores";
 import { ArticleCover } from "@/components/shared/article-cover";
 import { NewsletterForm } from "@/components/shared/newsletter-form";
 import { cn, formatDisplayDate } from "@/lib/utils";
 
-export function InsightsBrowser() {
+export function InsightsBrowser({ insights }: { insights: InsightArticle[] }) {
   const selectedCategory = usePortfolioStore((s) => s.insightCategory);
   const query = usePortfolioStore((s) => s.insightQuery);
   const setSelectedCategory = usePortfolioStore((s) => s.setInsightCategory);
@@ -32,14 +33,14 @@ export function InsightsBrowser() {
   });
 
   const showFeaturedBanner =
-    selectedCategory === "All" && normalizedQuery === "";
-  const gridArticles = showFeaturedBanner
+    Boolean(featured) && selectedCategory === "All" && normalizedQuery === "";
+  const gridArticles = showFeaturedBanner && featured
     ? filtered.filter((article) => article.slug !== featured.slug)
     : filtered;
 
   return (
     <div className="space-y-10">
-      {showFeaturedBanner ? (
+      {showFeaturedBanner && featured ? (
         <Link
           href={`/insights/${featured.slug}`}
           className="group grid grid-cols-1 overflow-hidden rounded-[28px] border border-border bg-card transition-colors hover:border-brand-border lg:grid-cols-12"

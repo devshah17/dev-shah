@@ -11,24 +11,68 @@ import { ServiceIcon } from "@/components/shared/service-icon";
 import { ProjectCover } from "@/components/shared/project-cover";
 import { ArticleCover } from "@/components/shared/article-cover";
 import { NewsletterForm } from "@/components/shared/newsletter-form";
-import { InlineResumeButton } from "@/components/layout/footer-actions";
-import { profileStats, siteConfig } from "@/lib/data/site";
+import {
+  BookMeetButton,
+  InlineResumeButton,
+} from "@/components/layout/footer-actions";
+import { TestimonialsSection } from "@/components/shared/testimonials-section";
+import { coreExpertiseAreas } from "@/lib/data/site";
 import { services } from "@/lib/data/services";
-import { projects } from "@/lib/data/projects";
-import { insights } from "@/lib/data/insights";
+import {
+  getDbInsights,
+  getDbProjects,
+  getDbSiteConfig,
+  getDbTestimonials,
+} from "@/lib/server/portfolio-data";
 import { formatDisplayDate } from "@/lib/utils";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [siteConfig, projects, insights, testimonials] = await Promise.all([
+    getDbSiteConfig(),
+    getDbProjects(),
+    getDbInsights(),
+    getDbTestimonials(),
+  ]);
+
   const featuredArticle =
-    insights.find((article) => article.featured) ?? insights[0];
-  const latestArticles = insights
-    .filter((article) => article.slug !== featuredArticle.slug)
-    .slice(0, 2);
+    insights.find((article) => article.featured) ?? insights[0] ?? null;
+  const latestArticles = featuredArticle
+    ? insights
+        .filter((article) => article.slug !== featuredArticle.slug)
+        .slice(0, 2)
+    : [];
+
+  const profileStats = [
+    {
+      id: "experience",
+      value: siteConfig.experiencePlaceholder.displayValue,
+      label: "Software Engineering",
+      detail: "Nov 2022 – Present · Gateway Group of Companies",
+    },
+    {
+      id: "solutions",
+      value: String(projects.length).padStart(2, "0"),
+      label: "Featured Case Studies",
+      detail: "Marketplace, social, healthcare, Q&A, finance & AI",
+    },
+    {
+      id: "cloud",
+      value: "03",
+      label: "Cloud Ecosystems",
+      detail: "Microsoft Azure, AWS & Google Cloud infrastructure",
+    },
+    {
+      id: "expertise",
+      value: String(coreExpertiseAreas.length).padStart(2, "0"),
+      label: "Core Disciplines",
+      detail: "From frontend architecture & real-time apps to DevOps & AI",
+    },
+  ];
 
   return (
     <div className="w-full">
       {/* 1. Refined New-Age Hero + Soft Ribbon */}
-      <HeroSection />
+      <HeroSection siteConfig={siteConfig} projectCount={projects.length} />
 
       {/* 2. Quick Stats Strip */}
       <section aria-label="Snapshot" className="border-b border-border bg-card/75">
@@ -159,7 +203,7 @@ export default function HomePage() {
           </ScrollReveal>
 
           <ScrollReveal>
-            <PersonalBento />
+            <PersonalBento siteConfig={siteConfig} />
           </ScrollReveal>
         </div>
       </section>
@@ -296,8 +340,8 @@ export default function HomePage() {
                 Technologies I reach for <span className="text-brand">every day.</span>
               </h2>
               <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-                Tap or hover any skill to see how it connects across my full-stack,
-                cloud, real-time, and AI projects.
+                Core tools and platforms I use across full-stack, cloud,
+                real-time, and AI projects.
               </p>
             </div>
           </ScrollReveal>
@@ -335,46 +379,48 @@ export default function HomePage() {
           </ScrollReveal>
 
           <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-12">
-            <ScrollReveal className="lg:col-span-7">
-              <Link
-                href={`/insights/${featuredArticle.slug}`}
-                className="shadow-soft group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all hover:border-brand-border"
-              >
-                <ArticleCover
-                  variant={featuredArticle.coverVariant}
-                  category={featuredArticle.category}
-                  readingTime={featuredArticle.readingTime}
-                />
-                <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
-                  <div>
-                    <p className="text-xs font-medium text-ink-muted">
-                      <span className="font-semibold text-brand-ink">Featured</span>{" "}
-                      ·{" "}
-                      <time dateTime={featuredArticle.publishedAt}>
-                        {formatDisplayDate(featuredArticle.publishedAt)}
-                      </time>
-                    </p>
-                    <h3 className="mt-3 font-editorial text-3xl font-bold leading-[1.12] text-foreground transition-colors group-hover:text-brand-ink">
-                      {featuredArticle.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                      {featuredArticle.excerpt}
-                    </p>
+            {featuredArticle ? (
+              <ScrollReveal className="lg:col-span-7">
+                <Link
+                  href={`/insights/${featuredArticle.slug}`}
+                  className="shadow-soft group flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all hover:border-brand-border"
+                >
+                  <ArticleCover
+                    variant={featuredArticle.coverVariant}
+                    category={featuredArticle.category}
+                    readingTime={featuredArticle.readingTime}
+                  />
+                  <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
+                    <div>
+                      <p className="text-xs font-medium text-ink-muted">
+                        <span className="font-semibold text-brand-ink">Featured</span>{" "}
+                        ·{" "}
+                        <time dateTime={featuredArticle.publishedAt}>
+                          {formatDisplayDate(featuredArticle.publishedAt)}
+                        </time>
+                      </p>
+                      <h3 className="mt-3 font-editorial text-3xl font-bold leading-[1.12] text-foreground transition-colors group-hover:text-brand-ink">
+                        {featuredArticle.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                        {featuredArticle.excerpt}
+                      </p>
+                    </div>
+                    <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
+                      <span className="text-xs font-medium text-ink-secondary">
+                        By {featuredArticle.author.name}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground group-hover:text-brand-ink">
+                        Read article
+                        <ArrowUpRight className="size-4" />
+                      </span>
+                    </div>
                   </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-                    <span className="text-xs font-medium text-ink-secondary">
-                      By {featuredArticle.author.name}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground group-hover:text-brand-ink">
-                      Read article
-                      <ArrowUpRight className="size-4" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </ScrollReveal>
+                </Link>
+              </ScrollReveal>
+            ) : null}
 
-            <div className="flex flex-col gap-5 lg:col-span-5">
+            <div className={featuredArticle ? "flex flex-col gap-5 lg:col-span-5" : "flex flex-col gap-5 lg:col-span-12"}>
               {latestArticles.map((article, idx) => (
                 <ScrollReveal key={article.slug} delay={0.05 + idx * 0.05}>
                   <Link
@@ -415,6 +461,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 8b. Testimonials (rendered only when published in MongoDB) */}
+      <TestimonialsSection testimonials={testimonials} />
+
       {/* 9. Refined Warm Peach-Cream Closing CTA */}
       <section id="contact" className="py-20 sm:py-28">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
@@ -444,6 +493,13 @@ export default function HomePage() {
                     Let&apos;s Talk
                     <ArrowRight className="size-4" />
                   </Link>
+                  {siteConfig.contacts.calendly ? (
+                    <BookMeetButton
+                      label="Book a 30-min Meet"
+                      variant="secondary"
+                      className="h-12 w-full bg-card/90 lg:w-auto"
+                    />
+                  ) : null}
                   <InlineResumeButton
                     label="Request Resume"
                     className="h-12 w-full bg-card/90 lg:w-auto"

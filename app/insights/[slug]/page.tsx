@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Info } from "lucide-react";
 import {
-  getInsightBySlug,
-  getRelatedInsights,
-  insights,
-} from "@/lib/data/insights";
+  getDbInsightBySlug,
+  getDbInsights,
+} from "@/lib/server/portfolio-data";
 import { ArticleCover } from "@/components/shared/article-cover";
 import { CodeBlock } from "@/components/shared/code-block";
 import { NewsletterForm } from "@/components/shared/newsletter-form";
@@ -16,7 +16,8 @@ import {
 } from "@/components/insights/reading-progress";
 import { formatDisplayDate } from "@/lib/utils";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const insights = await getDbInsights();
   return insights.map((article) => ({ slug: article.slug }));
 }
 
@@ -24,7 +25,7 @@ export async function generateMetadata(
   props: PageProps<"/insights/[slug]">,
 ): Promise<Metadata> {
   const { slug } = await props.params;
-  const article = getInsightBySlug(slug);
+  const article = await getDbInsightBySlug(slug);
   if (!article) return { title: "Article not found" };
   return {
     title: article.seo.title,
@@ -32,11 +33,52 @@ export async function generateMetadata(
   };
 }
 
-export default async function InsightArticlePage(
+export default function InsightArticlePage(
   props: PageProps<"/insights/[slug]">,
 ) {
-  const { slug } = await props.params;
-  const article = getInsightBySlug(slug);
+  return (
+    <div className="w-full">
+      <ReadingProgress />
+      <Suspense fallback={<InsightArticleSkeleton />}>
+        <InsightArticleContent params={props.params} />
+      </Suspense>
+    </div>
+  );
+}
+
+function InsightArticleSkeleton() {
+  return (
+    <article className="py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+        <Link
+          href="/insights"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="size-3.5" />
+          All Insights
+        </Link>
+        <div className="mt-7 max-w-3xl animate-pulse space-y-4">
+          <div className="h-4 w-48 rounded-full bg-surface" />
+          <div className="h-12 w-full rounded-2xl bg-surface" />
+          <div className="h-12 w-3/4 rounded-2xl bg-surface" />
+          <div className="h-6 w-2/3 rounded-xl bg-surface" />
+        </div>
+        <div className="mt-10 aspect-[16/9] animate-pulse rounded-[28px] border border-border bg-surface sm:aspect-[21/7]" />
+      </div>
+    </article>
+  );
+}
+
+async function InsightArticleContent({
+  params,
+}: {
+  params: PageProps<"/insights/[slug]">["params"];
+}) {
+  const { slug } = await params;
+  const [article, allInsights] = await Promise.all([
+    getDbInsightBySlug(slug),
+    getDbInsights(),
+  ]);
   if (!article) {
     notFound();
   }
@@ -45,12 +87,16 @@ export default async function InsightArticlePage(
     (block): block is { type: "heading"; id: string; text: string } =>
       block.type === "heading",
   );
-  const related = getRelatedInsights(article.slug, article.category, 2);
+  const sameCategory = allInsights.filter(
+    (item) => item.slug !== article.slug && item.category === article.category,
+  );
+  const others = allInsights.filter(
+    (item) => item.slug !== article.slug && item.category !== article.category,
+  );
+  const related = [...sameCategory, ...others].slice(0, 2);
 
   return (
-    <div className="w-full">
-      <ReadingProgress />
-
+    <>
       <article className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <div className="max-w-3xl">
@@ -261,6 +307,6 @@ export default async function InsightArticlePage(
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

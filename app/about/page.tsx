@@ -5,13 +5,17 @@ import { ArrowRight, Check, MapPin } from "lucide-react";
 import { CareerTimeline } from "@/components/about/career-timeline";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { InlineResumeButton } from "@/components/layout/footer-actions";
+import { TestimonialsSection } from "@/components/shared/testimonials-section";
 import {
   audienceTracks,
   engineeringPrinciples,
   leadershipStrengths,
   professionalSummaryParagraphs,
-  siteConfig,
 } from "@/lib/data/site";
+import {
+  getDbSiteConfig,
+  getDbTestimonials,
+} from "@/lib/server/portfolio-data";
 
 export const metadata: Metadata = {
   title: "About",
@@ -19,7 +23,11 @@ export const metadata: Metadata = {
     "Dev Shah — Senior Software Engineer, Full-Stack Developer, and Technology Consultant in Ahmedabad, India with 4+ years of experience building scalable web, DevOps, and AI products.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [siteConfig, testimonials] = await Promise.all([
+    getDbSiteConfig(),
+    getDbTestimonials(),
+  ]);
   return (
     <div className="w-full">
       <section className="relative overflow-hidden border-b border-border bg-paper-glow py-16 sm:py-24">
@@ -135,6 +143,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <TestimonialsSection testimonials={testimonials} />
 
       <section id="resume" className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">

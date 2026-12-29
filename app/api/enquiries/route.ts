@@ -1,4 +1,7 @@
 import { enquirySchema } from "@/lib/validation/schemas";
+import { connectToDatabase } from "@/lib/db/mongodb";
+import { EnquiryModel } from "@/lib/models";
+import { sendEnquiryEmails } from "@/lib/server/mailer";
 import {
   checkRateLimit,
   collectFieldErrors,
@@ -53,13 +56,58 @@ export async function POST(request: Request) {
     );
   }
 
-  // Phase 2: persist via connectToDatabase() + EnquiryModel and dispatch Resend alert.
-  return noStoreJson(
-    {
-      ok: true,
-      message:
-        "Thank you for your note — your enquiry details look great. Online inbox delivery is being finalized in preview mode, so no email has been sent just yet.",
-    },
-    201,
-  );
+  try {
+    await connectToDatabase();
+    const doc = await EnquiryModel.create({
+      name: parsed.data.name,
+      company: parsed.data.company || "",
+      email: parsed.data.email.toLowerCase(),
+      phone: parsed.data.phone || "",
+      service: parsed.data.service,
+      budget: parsed.data.budget,
+      timeline: parsed.data.timeline,
+      description: parsed.data.description,
+      status: "new",
+      internalNotes: "",
+    });
+
+    const mailResult = await sendEnquiryEmails({
+      id: String(doc._id),
+      name: doc.name,
+      company: doc.company,
+      email: doc.email,
+      phone: doc.phone,
+      service: doc.service,
+      budget: doc.budget,
+      timeline: doc.timeline,
+      description: doc.description,
+    });
+
+    const confirmationSent = mailResult.customer.sent;
+    const message = confirmationSent
+      ? "Thank you for reaching out! Your enquiry has been saved and a confirmation email is on its way."
+      : "Thank you for reaching out! Your enquiry has been saved, and I'll reply directly to your email soon.";
+
+    return noStoreJson(
+      {
+        ok: true,
+        id: String(doc._id),
+        emailSent: {
+          owner: mailResult.owner.sent,
+          customer: mailResult.customer.sent,
+        },
+        message,
+      },
+      201,
+    );
+  } catch (error) {
+    console.error("Failed to save enquiry:", error);
+    return noStoreJson(
+      {
+        ok: false,
+        error: "Unable to save your enquiry right now. Please try again or email directly.",
+      },
+      500,
+    );
+  }
 }

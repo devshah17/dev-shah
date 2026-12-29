@@ -5,10 +5,11 @@ import {
   noStoreJson,
   readJsonWithLimit,
 } from "@/lib/server/api-helpers";
-import { coreExpertiseAreas, siteConfig } from "@/lib/data/site";
-import { projects } from "@/lib/data/projects";
+import { coreExpertiseAreas } from "@/lib/data/site";
+import { getDbProjects, getDbSiteConfig } from "@/lib/server/portfolio-data";
 import { techCategories } from "@/lib/data/technologies";
 import { timelineMilestones } from "@/lib/data/timeline";
+import type { ProjectItem, SiteConfig } from "@/lib/types/portfolio";
 
 const RATE_LIMIT_MAX = 30;
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
@@ -25,7 +26,11 @@ interface AssistantReply {
   links: AssistantLink[];
 }
 
-function buildGroundedReply(raw: string): AssistantReply {
+function buildGroundedReply(
+  raw: string,
+  projects: ProjectItem[],
+  siteConfig: SiteConfig,
+): AssistantReply {
   const q = raw.toLowerCase();
 
   if (
@@ -65,62 +70,76 @@ function buildGroundedReply(raw: string): AssistantReply {
   }
 
   if (q.includes("trip") || q.includes("map")) {
-    const p = projects.find((item) => item.slug === "ai-trip-planner")!;
-    return {
-      answer: `${p.name}: ${p.summary}`,
-      links: [{ label: "Open AI Trip Planner", href: `/projects/${p.slug}` }],
-    };
+    const p = projects.find((item) => item.slug === "ai-trip-planner");
+    if (p) {
+      return {
+        answer: `${p.name}: ${p.summary}`,
+        links: [{ label: "Open AI Trip Planner", href: `/projects/${p.slug}` }],
+      };
+    }
   }
 
-  if (q.includes("chatbot") || q.includes("openai") || q.includes("gemini")) {
-    const p = projects.find((item) => item.slug === "ai-chatbot")!;
-    return {
-      answer: `${p.name}: ${p.summary} Dev also integrates AI across the AI Trip Planner and AI Service Marketplace.`,
-      links: [
-        { label: "Open AI Chat Bot", href: `/projects/${p.slug}` },
-        { label: "View All Projects", href: "/projects" },
-      ],
-    };
+  if (q.includes("chatbot") || q.includes("openai") || q.includes("gemini") || q.includes("claude")) {
+    const p = projects.find((item) => item.slug === "ai-chatbot");
+    if (p) {
+      return {
+        answer: `${p.name}: ${p.summary} Dev works across modern AI tools like Claude, OpenAI, Gemini, and more.`,
+        links: [
+          { label: "Open AI Chat Bot", href: `/projects/${p.slug}` },
+          { label: "View All Projects", href: "/projects" },
+        ],
+      };
+    }
   }
 
   if (q.includes("marketplace") || q.includes("stripe") || q.includes("payment") || q.includes("pwa")) {
-    const p = projects.find((item) => item.slug === "ai-service-marketplace")!;
-    return {
-      answer: `${p.name}: ${p.summary}`,
-      links: [{ label: "Open AI Service Marketplace", href: `/projects/${p.slug}` }],
-    };
+    const p = projects.find((item) => item.slug === "ai-service-marketplace");
+    if (p) {
+      return {
+        answer: `${p.name}: ${p.summary}`,
+        links: [{ label: "Open AI Service Marketplace", href: `/projects/${p.slug}` }],
+      };
+    }
   }
 
   if (q.includes("expense") || q.includes("finance") || q.includes("tracker") || q.includes("split")) {
-    const p = projects.find((item) => item.slug === "expense-tracker")!;
-    return {
-      answer: `${p.name}: ${p.summary}`,
-      links: [{ label: "Open Expense Tracker", href: `/projects/${p.slug}` }],
-    };
+    const p = projects.find((item) => item.slug === "expense-tracker");
+    if (p) {
+      return {
+        answer: `${p.name}: ${p.summary}`,
+        links: [{ label: "Open Expense Tracker", href: `/projects/${p.slug}` }],
+      };
+    }
   }
 
   if (q.includes("healthcare") || q.includes("vue") || q.includes("ant design")) {
-    const p = projects.find((item) => item.slug === "healthcare-platform")!;
-    return {
-      answer: `${p.name}: ${p.summary}`,
-      links: [{ label: "Open Healthcare Platform", href: `/projects/${p.slug}` }],
-    };
+    const p = projects.find((item) => item.slug === "healthcare-platform");
+    if (p) {
+      return {
+        answer: `${p.name}: ${p.summary}`,
+        links: [{ label: "Open Healthcare Platform", href: `/projects/${p.slug}` }],
+      };
+    }
   }
 
   if (q.includes("q&a") || q.includes("qa ") || q.includes("question") || q.includes("bootstrap")) {
-    const p = projects.find((item) => item.slug === "qa-web-application")!;
-    return {
-      answer: `${p.name}: ${p.summary}`,
-      links: [{ label: "Open Q&A Web Application", href: `/projects/${p.slug}` }],
-    };
+    const p = projects.find((item) => item.slug === "qa-web-application");
+    if (p) {
+      return {
+        answer: `${p.name}: ${p.summary}`,
+        links: [{ label: "Open Q&A Web Application", href: `/projects/${p.slug}` }],
+      };
+    }
   }
 
   if (q.includes("social") || q.includes("socket") || q.includes("location") || q.includes("real-time") || q.includes("realtime")) {
-    const p = projects.find((item) => item.slug === "realtime-social-app")!;
-    return {
-      answer: `${p.name}: ${p.summary}`,
-      links: [{ label: "Open Real-time Social App", href: `/projects/${p.slug}` }],
-    };
+    const p = projects.find((item) => item.slug === "realtime-social-app");
+    if (p) {
+      return {
+        answer: `${p.name}: ${p.summary}`,
+        links: [{ label: "Open Real-time Social App", href: `/projects/${p.slug}` }],
+      };
+    }
   }
 
   if (
@@ -234,7 +253,10 @@ export async function POST(request: Request) {
     );
   }
 
-  // Phase 2 optional upgrade: connect OpenAI or Gemini API using the same verified profile context.
-  const reply = buildGroundedReply(parsed.data.question);
+  const [projects, siteConfig] = await Promise.all([
+    getDbProjects(),
+    getDbSiteConfig(),
+  ]);
+  const reply = buildGroundedReply(parsed.data.question, projects, siteConfig);
   return noStoreJson({ ok: true, ...reply });
 }

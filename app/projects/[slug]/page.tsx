@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -8,10 +9,14 @@ import {
   ExternalLink,
   Globe,
 } from "lucide-react";
-import { getProjectBySlug, projects } from "@/lib/data/projects";
+import {
+  getDbProjectBySlug,
+  getDbProjects,
+} from "@/lib/server/portfolio-data";
 import { ProjectCover } from "@/components/shared/project-cover";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const projects = await getDbProjects();
   return projects.map((project) => ({ slug: project.slug }));
 }
 
@@ -19,7 +24,7 @@ export async function generateMetadata(
   props: PageProps<"/projects/[slug]">,
 ): Promise<Metadata> {
   const { slug } = await props.params;
-  const project = getProjectBySlug(slug);
+  const project = await getDbProjectBySlug(slug);
   if (!project) return { title: "Project not found" };
   return {
     title: project.name,
@@ -27,22 +32,61 @@ export async function generateMetadata(
   };
 }
 
-export default async function ProjectDetailPage(
+export default function ProjectDetailPage(
   props: PageProps<"/projects/[slug]">,
 ) {
-  const { slug } = await props.params;
-  const project = getProjectBySlug(slug);
+  return (
+    <div className="w-full">
+      <Suspense fallback={<ProjectDetailSkeleton />}>
+        <ProjectDetailContent params={props.params} />
+      </Suspense>
+    </div>
+  );
+}
+
+function ProjectDetailSkeleton() {
+  return (
+    <section className="border-b border-border bg-paper-glow py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="size-3.5" />
+          All Selected Work
+        </Link>
+        <div className="mt-7 max-w-2xl animate-pulse space-y-4">
+          <div className="h-4 w-40 rounded-full bg-surface" />
+          <div className="h-14 w-3/4 rounded-2xl bg-surface" />
+          <div className="h-6 w-full rounded-xl bg-surface" />
+        </div>
+        <div className="mt-10 aspect-[16/9] animate-pulse rounded-[28px] border border-border bg-surface sm:aspect-[21/9]" />
+      </div>
+    </section>
+  );
+}
+
+async function ProjectDetailContent({
+  params,
+}: {
+  params: PageProps<"/projects/[slug]">["params"];
+}) {
+  const { slug } = await params;
+  const [project, allProjects] = await Promise.all([
+    getDbProjectBySlug(slug),
+    getDbProjects(),
+  ]);
   if (!project) {
     notFound();
   }
 
-  const currentIndex = projects.findIndex((item) => item.slug === project.slug);
+  const currentIndex = allProjects.findIndex((item) => item.slug === project.slug);
   const prevProject =
-    projects[(currentIndex - 1 + projects.length) % projects.length];
-  const nextProject = projects[(currentIndex + 1) % projects.length];
+    allProjects[(currentIndex - 1 + allProjects.length) % allProjects.length];
+  const nextProject = allProjects[(currentIndex + 1) % allProjects.length];
 
   return (
-    <div className="w-full">
+    <>
       <section className="border-b border-border bg-paper-glow py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <Link
@@ -287,6 +331,6 @@ export default async function ProjectDetailPage(
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

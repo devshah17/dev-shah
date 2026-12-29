@@ -5,6 +5,7 @@ interface UIStoreState {
   isCommandOpen: boolean;
   isResumeOpen: boolean;
   isAssistantOpen: boolean;
+  isBookMeetOpen: boolean;
   isMobileMenuOpen: boolean;
   openCommandPalette: () => void;
   closeCommandPalette: () => void;
@@ -13,6 +14,8 @@ interface UIStoreState {
   closeResume: () => void;
   openAssistant: () => void;
   closeAssistant: () => void;
+  openBookMeet: () => void;
+  closeBookMeet: () => void;
   setMobileMenuOpen: (open: boolean) => void;
   toggleMobileMenu: () => void;
   closeAllOverlays: () => void;
@@ -22,6 +25,7 @@ export const useUIStore = create<UIStoreState>((set) => ({
   isCommandOpen: false,
   isResumeOpen: false,
   isAssistantOpen: false,
+  isBookMeetOpen: false,
   isMobileMenuOpen: false,
 
   openCommandPalette: () =>
@@ -29,6 +33,7 @@ export const useUIStore = create<UIStoreState>((set) => ({
       isCommandOpen: true,
       isResumeOpen: false,
       isAssistantOpen: false,
+      isBookMeetOpen: false,
       isMobileMenuOpen: false,
     }),
 
@@ -39,6 +44,7 @@ export const useUIStore = create<UIStoreState>((set) => ({
       isCommandOpen: !state.isCommandOpen,
       isResumeOpen: false,
       isAssistantOpen: false,
+      isBookMeetOpen: false,
       isMobileMenuOpen: false,
     })),
 
@@ -51,6 +57,7 @@ export const useUIStore = create<UIStoreState>((set) => ({
       isResumeOpen: true,
       isCommandOpen: false,
       isAssistantOpen: false,
+      isBookMeetOpen: false,
       isMobileMenuOpen: false,
     });
   },
@@ -62,10 +69,22 @@ export const useUIStore = create<UIStoreState>((set) => ({
       isAssistantOpen: true,
       isCommandOpen: false,
       isResumeOpen: false,
+      isBookMeetOpen: false,
       isMobileMenuOpen: false,
     }),
 
   closeAssistant: () => set({ isAssistantOpen: false }),
+
+  openBookMeet: () =>
+    set({
+      isBookMeetOpen: true,
+      isCommandOpen: false,
+      isResumeOpen: false,
+      isAssistantOpen: false,
+      isMobileMenuOpen: false,
+    }),
+
+  closeBookMeet: () => set({ isBookMeetOpen: false }),
 
   setMobileMenuOpen: (open) => set({ isMobileMenuOpen: open }),
 
@@ -77,6 +96,7 @@ export const useUIStore = create<UIStoreState>((set) => ({
       isCommandOpen: false,
       isResumeOpen: false,
       isAssistantOpen: false,
+      isBookMeetOpen: false,
       isMobileMenuOpen: false,
     }),
 }));

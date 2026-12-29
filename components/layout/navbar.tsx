@@ -8,10 +8,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { DsMonogram } from "@/components/brand/ds-monogram";
 import { ThemeToggle } from "@/components/brand/theme-toggle";
 import { useUIStore } from "@/lib/stores";
-import { navItems, siteConfig } from "@/lib/data/site";
+import { navItems } from "@/lib/data/site";
+import type { SiteConfig } from "@/lib/types/portfolio";
 import { cn } from "@/lib/utils";
 
-export function Navbar() {
+export function Navbar({ siteConfig }: { siteConfig: SiteConfig }) {
   const pathname = usePathname();
   const openResume = useUIStore((s) => s.openResume);
   const mobileOpen = useUIStore((s) => s.isMobileMenuOpen);

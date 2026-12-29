@@ -1,4 +1,6 @@
 import { newsletterSchema } from "@/lib/validation/schemas";
+import { connectToDatabase } from "@/lib/db/mongodb";
+import { SubscriberModel } from "@/lib/models";
 import {
   checkRateLimit,
   getClientIdentifier,
@@ -51,13 +53,34 @@ export async function POST(request: Request) {
     );
   }
 
-  // Phase 2: upsert into MongoDB via SubscriberModel.
-  return noStoreJson(
-    {
-      ok: true,
-      message:
-        "Thanks for your interest! Your email is valid — subscription storage is currently in preview mode.",
-    },
-    201,
-  );
+  try {
+    await connectToDatabase();
+    const email = parsed.data.email.toLowerCase();
+    const existing = await SubscriberModel.findOne({ email }).lean();
+
+    await SubscriberModel.findOneAndUpdate(
+      { email },
+      { $set: { source: parsed.data.source, active: true } },
+      { upsert: true, new: true },
+    );
+
+    return noStoreJson(
+      {
+        ok: true,
+        message: existing?.active
+          ? "You're already subscribed — thanks for sticking around!"
+          : "You're subscribed! Thanks for joining the mailing list.",
+      },
+      201,
+    );
+  } catch (error) {
+    console.error("Failed to store newsletter subscriber:", error);
+    return noStoreJson(
+      {
+        ok: false,
+        error: "Unable to save your subscription right now. Please try again later.",
+      },
+      500,
+    );
+  }
 }

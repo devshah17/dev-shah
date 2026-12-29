@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectsExplorer } from "@/components/projects/projects-explorer";
+import { getDbProjects } from "@/lib/server/portfolio-data";
 
 export const metadata: Metadata = {
   title: "Selected Work",
@@ -7,7 +8,8 @@ export const metadata: Metadata = {
     "Explore AI products, custom web platforms, digital storefronts, and real-time software engineered for businesses and growing teams.",
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getDbProjects();
   return (
     <div className="w-full">
       <section className="relative overflow-hidden border-b border-border bg-paper-glow py-16 sm:py-24">
@@ -28,7 +30,7 @@ export default function ProjectsPage() {
 
       <section className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-          <ProjectsExplorer />
+          <ProjectsExplorer projects={projects} />
         </div>
       </section>
     </div>

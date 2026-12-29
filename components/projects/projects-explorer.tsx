@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Search, X } from "lucide-react";
-import { projectCategories, projects } from "@/lib/data/projects";
+import { projectCategories } from "@/lib/data/projects";
+import type { ProjectItem } from "@/lib/types/portfolio";
 import { usePortfolioStore } from "@/lib/stores";
 import { ProjectCover } from "@/components/shared/project-cover";
 import { TiltCard } from "@/components/shared/tilt-card";
 import { cn } from "@/lib/utils";
 
-const ALL_TECHS = Array.from(
-  new Set(projects.flatMap((project) => project.techStack)),
-).sort();
-
-export function ProjectsExplorer() {
+export function ProjectsExplorer({ projects }: { projects: ProjectItem[] }) {
+  const allTechs = Array.from(
+    new Set(projects.flatMap((project) => project.techStack)),
+  ).sort();
   const category = usePortfolioStore((s) => s.projectCategory);
   const techFilter = usePortfolioStore((s) => s.projectTech);
   const query = usePortfolioStore((s) => s.projectQuery);
@@ -73,7 +73,7 @@ export function ProjectsExplorer() {
                 className="h-10 w-full cursor-pointer rounded-full border border-input bg-background px-4 text-xs text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-ring/20 sm:w-44"
               >
                 <option value="All">All capabilities</option>
-                {ALL_TECHS.map((tech) => (
+                {allTechs.map((tech) => (
                   <option key={tech} value={tech}>
                     {tech}
                   </option>

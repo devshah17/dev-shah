@@ -3,7 +3,12 @@ import { Bricolage_Grotesque, Caveat, DM_Sans } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { siteConfig } from "@/lib/data/site";
+import {
+  getDbInsights,
+  getDbProjects,
+  getDbSiteConfig,
+} from "@/lib/server/portfolio-data";
+import { siteConfig as staticSiteConfig } from "@/lib/data/site";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -25,12 +30,12 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
+  metadataBase: new URL(staticSiteConfig.siteUrl),
   title: {
-    default: `${siteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
-    template: `%s | ${siteConfig.name}`,
+    default: `${staticSiteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
+    template: `%s | ${staticSiteConfig.name}`,
   },
-  description: siteConfig.intro,
+  description: staticSiteConfig.intro,
   keywords: [
     "Dev Shah",
     "Software Engineer",
@@ -53,19 +58,19 @@ export const metadata: Metadata = {
     "Google Gemini API",
     "AI Workflows",
   ],
-  authors: [{ name: siteConfig.copyrightName }],
-  creator: siteConfig.copyrightName,
+  authors: [{ name: staticSiteConfig.copyrightName }],
+  creator: staticSiteConfig.copyrightName,
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
-    description: siteConfig.intro,
+    siteName: staticSiteConfig.name,
+    title: `${staticSiteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
+    description: staticSiteConfig.intro,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
-    description: siteConfig.intro,
+    title: `${staticSiteConfig.name} — Software Engineer | Full Stack Developer | Technology Consultant`,
+    description: staticSiteConfig.intro,
   },
   robots: {
     index: true,
@@ -84,7 +89,13 @@ export const viewport: Viewport = {
 
 const themeInitScript = `(function(){try{var p=localStorage.getItem("ds-palette");var isDark=p==="obsidian-gloss";var d=document.documentElement;d.dataset.palette=isDark?"obsidian-gloss":"pure-white";if(isDark){d.classList.add("dark");d.dataset.theme="dark";}else{d.classList.remove("dark");d.dataset.theme="light";}}catch(e){}})();`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const [siteConfig, projects, insights] = await Promise.all([
+    getDbSiteConfig(),
+    getDbProjects(),
+    getDbInsights(),
+  ]);
+
   const sameAs = [
     siteConfig.contacts.linkedin,
     siteConfig.contacts.github,
@@ -135,18 +146,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <AppProviders>
+        <AppProviders
+          projects={projects}
+          insights={insights}
+          siteConfig={siteConfig}
+        >
           <a
             href="#main-content"
             className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-full focus-visible:bg-brand focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-brand-foreground"
           >
             Skip to content
           </a>
-          <Navbar />
+          <Navbar siteConfig={siteConfig} />
           <main id="main-content" className="flex-1">
             {children}
           </main>
-          <Footer />
+          <Footer siteConfig={siteConfig} />
         </AppProviders>
       </body>
     </html>
